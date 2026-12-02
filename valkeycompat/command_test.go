@@ -29,6 +29,7 @@ package valkeycompat
 import (
 	"errors"
 	"fmt"
+	"net"
 	"reflect"
 	"strings"
 	"testing"
@@ -2120,5 +2121,63 @@ func TestCacheHitFromCachedResult(t *testing.T) {
 	}
 	if !newSliceCmd(cached(mock.ValkeyArray(mock.ValkeyArray(mock.ValkeyString("a")))), true).IsCacheHit() {
 		t.Error("SliceCmd (JSONObjKeys): expected IsCacheHit to be true")
+	}
+}
+
+func TestStringCmdScan(t *testing.T) {
+	ok := func(val string) *StringCmd { return &StringCmd{baseCmd[string]{val: val}} }
+	check := func(err error) {
+		t.Helper()
+		if err != nil {
+			t.Fatal(err)
+		}
+	}
+	var s string
+	check(ok("hello").Scan(&s))
+	var b []byte
+	check(ok("hello").Scan(&b))
+	var i int
+	check(ok("-42").Scan(&i))
+	var i8 int8
+	check(ok("-8").Scan(&i8))
+	var i64 int64
+	check(ok("-64").Scan(&i64))
+	var u uint
+	check(ok("7").Scan(&u))
+	var u64 uint64
+	check(ok("18446744073709551615").Scan(&u64))
+	var f32 float32
+	check(ok("1.5").Scan(&f32))
+	var f64 float64
+	check(ok("2.25").Scan(&f64))
+	var yes, no bool
+	check(ok("1").Scan(&yes))
+	check(ok("0").Scan(&no))
+	var tm time.Time
+	check(ok("2006-01-02T15:04:05.999999999Z").Scan(&tm))
+	var d time.Duration
+	check(ok("1500").Scan(&d))
+	var ip net.IP
+	check(ok("abcd").Scan(&ip))
+	if s != "hello" || string(b) != "hello" || i != -42 || i8 != -8 || i64 != -64 || u != 7 || u64 != 18446744073709551615 ||
+		f32 != 1.5 || f64 != 2.25 || !yes || no || !tm.Equal(time.Date(2006, 1, 2, 15, 4, 5, 999999999, time.UTC)) || d != 1500 ||
+		string(ip) != "abcd" {
+		t.Fatalf("unexpected values: %q %q %d %d %d %d %d %v %v %v %v %v %v %q", s, b, i, i8, i64, u, u64, f32, f64, yes, no, tm, d, ip)
+	}
+
+	if err := ok("300").Scan(&i8); err == nil {
+		t.Fatal("expected an out-of-range error for int8")
+	}
+	if err := ok("x").Scan(nil); err == nil || err.Error() != "valkey: Scan(nil)" {
+		t.Fatalf("unexpected error for nil: %v", err)
+	}
+	var c complex64
+	if err := ok("1").Scan(&c); err == nil || err.Error() != "valkey: can't unmarshal *complex64 (consider implementing BinaryUnmarshaler)" {
+		t.Fatalf("unexpected error for an unsupported type: %v", err)
+	}
+	failed := &StringCmd{}
+	failed.SetErr(errors.New("boom"))
+	if err := failed.Scan(&s); err == nil || err.Error() != "boom" {
+		t.Fatalf("expected the command error, got %v", err)
 	}
 }
