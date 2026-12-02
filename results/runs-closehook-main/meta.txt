@@ -1,0 +1,22 @@
+date:            2026-12-02T14:08:27+00:00
+host:            Linux 7.1.6-1rodete1-amd64, 24 CPUs, Docker version 29.8.0, build 88096ef
+valkey image:    valkey/valkey:9.0.6 valkey/valkey@sha256:63346cb24a61221e76bdf41acce99b3968a9fa83d8122144deab45394b27b4f2
+valkey server:   Valkey server v=9.0.6 sha=00000000:0 malloc=jemalloc-5.3.0 bits=64 build=1f17d480abe8beb6
+haproxy image:   haproxy@sha256:254e6370f01cd654e0744edf607c67f33777c1b6a9dc0d4b28bcba7171460122
+go:              go version go1.27.4 linux/amd64
+
+
+bench/bin/bench-*:  
+
+queue at start (queues/closehook-main.txt):
+# ConnLifetime 1s on main, for comparison with the lifetime runs of queues/closehook.txt (results/runs-closehook).
+# main: upstream main 215a50d. lmain: the same with ClusterOption.MaxRefreshDelay (vardhaman-pr9-maxrefreshdelay.diff),
+# run with -max-refresh-delay 30s, the bound main uses at 1000 nodes, to emulate main in a cluster of 1000 nodes.
+# <scenario> <label> <round> <timeout_s> <bench command and flags...>
+lifetime-steady main 1 120 bench-ar/bin/bench-m2 -no-fail -shards-refresh 0s -conn-lifetime 1s -duration 20s
+lifetime-big-steady lmain 1 120 bench-ar/bin/bench-m2vd -no-fail -shards-refresh 0s -conn-lifetime 1s -duration 20s -max-refresh-delay 30s
+lifetime-steady main 2 120 bench-ar/bin/bench-m2 -no-fail -shards-refresh 0s -conn-lifetime 1s -duration 20s
+lifetime-big-steady lmain 2 120 bench-ar/bin/bench-m2vd -no-fail -shards-refresh 0s -conn-lifetime 1s -duration 20s -max-refresh-delay 30s
+lifetime-steady main 3 120 bench-ar/bin/bench-m2 -no-fail -shards-refresh 0s -conn-lifetime 1s -duration 20s
+lifetime-big-steady lmain 3 120 bench-ar/bin/bench-m2vd -no-fail -shards-refresh 0s -conn-lifetime 1s -duration 20s -max-refresh-delay 30s
+

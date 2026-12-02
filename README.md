@@ -38,6 +38,18 @@ OUT=runs-reproduce QUEUE=queues/reproduce.txt ./run-208-209.sh   # about 60 runs
 ./analyze-ar.py runs-reproduce > runs-reproduce/analysis.md
 ```
 
+The last commit (2 December: the close hook calls `lazyRefresh` again, as on main), against the PR before it, and
+main with `ConnLifetime`. In a fresh checkout, since `setup-trees.sh` uses the same tree names:
+
+```bash
+./setup-trees-closehook.sh
+cd bench-ar && TREES="m2 m2vd r2 r2big r2fix r2fixbig" ./build-ar.sh && cd ..
+OUT=runs-closehook QUEUE=queues/closehook.txt ./run-208-209.sh             # 32 runs, about 25 minutes
+OUT=runs-closehook-main QUEUE=queues/closehook-main.txt ./run-208-209.sh   # 6 runs, about 4 minutes
+./analyze-ar.py runs-closehook > runs-closehook/analysis.md
+./analyze-ar.py runs-closehook-main > runs-closehook-main/analysis.md
+```
+
 `run-208-209.sh` brings a fresh cluster up for every run (`up.sh`), runs one line of the queue, saves `<scenario>/<label>-<round>.json` plus the bench, HAProxy and Valkey logs, and takes the cluster down at the end (`down.sh`). The queue file is read again before every run, so lines can be appended while it runs. `touch $OUT/STOP` stops it after the current run.
 
 One bench run by hand, for example a crash with the PR and nothing set:
@@ -60,6 +72,8 @@ bench-ar/bin/bench-final8 -fail-mode kill -fail-seconds 12 -fail-hold 0 -duratio
 | `final8big` | `bench-final8big` | the PR with `nodeCount()` fixed at 1,000 (`patches/emulate-1000-nodes.patch`), so every default that depends on the cluster size takes its 1,000-node value: 1 s interval, 200 ms gap, delays up to 30 s | same |
 | `finalboth` | `bench-finalboth` | the earlier version of the PR with fixed settings (`patches/fixed-settings-split-both.mbox`), for the fixed 50 ms / 250 ms comparison | same |
 
+`setup-trees-closehook.sh` makes trees with some of the same names for `runs-closehook`: `r2` and `r2big` are the PR before its last commit (`905a541`), `r2fix` and `r2fixbig` the PR with it (`6295380`), each merged into main `215a50d` as GitHub tests a pull request, and `m2` and `m2vd` are main `215a50d`.
+
 ## Scenarios
 
 | Scenario | Flags | What happens |
@@ -76,6 +90,7 @@ bench-ar/bin/bench-final8 -fail-mode kill -fail-seconds 12 -fail-hold 0 -duratio
 | `smart-pipe-kill` | `-pipeline 10` | A crash with `DoMulti` pipelines of 10 commands |
 | `smart-big-*` | `bench-final8big`, `bench-m2vd -max-refresh-delay 30s` | The 1,000-node emulation: crash, crash with a 1 s periodic refresh, hung primary, periodic refresh without failure |
 | `steady` | `-no-fail` | No failure, for throughput and latency |
+| `lifetime-steady`, `lifetime-big-steady` | `-no-fail -shards-refresh 0s -conn-lifetime 1s` | No failure, and every connection is closed after 1 s (`ConnLifetime`), so the refreshes counted are the ones that closing connections start. `big`: the 1,000-node emulation |
 
 The main metric is the time from the promotion (as the watcher sees it) to the first successful request for the failed shard. "Refreshes" are the CLUSTER SHARDS the client sends after the failure.
 
@@ -84,6 +99,8 @@ The main metric is the time from the promotion (as the watcher sees it) to the f
 | Directory | What | Runs |
 | --- | --- | --- |
 | `results/runs-second-review` | The PR after its second review against main, every scenario, alternating builds | 51 |
+| `results/runs-closehook` | The last commit: the PR before and after it, through a crash, a hung primary, an idle client and `ConnLifetime`, alternating builds | 32 |
+| `results/runs-closehook-main` | `ConnLifetime` on main `215a50d`, to compare with `runs-closehook` | 6 |
 | `results/runs-final8` | The version reviewed on 8 November with nothing set, every scenario | 19 |
 | `results/runs-holistic` | `MaxRefreshDelay` samples (1 s, 250 ms, 50 ms; 30 s, 1 s, 250 ms at 1,000 nodes) and the periodic refresh at 1,000 nodes | 25 |
 | `results/runs-smart` | The development comparison: main, the fixed settings (50, 100, 250 ms), and the intermediate versions of the PR, including the 1,000-node stall and its fix | 136 |

@@ -1,0 +1,48 @@
+date:            2026-12-02T13:23:59+00:00
+host:            Linux 7.1.6-1rodete1-amd64, 24 CPUs, Docker version 29.8.0, build 88096ef
+valkey image:    valkey/valkey:9.0.6 valkey/valkey@sha256:63346cb24a61221e76bdf41acce99b3968a9fa83d8122144deab45394b27b4f2
+valkey server:   Valkey server v=9.0.6 sha=00000000:0 malloc=jemalloc-5.3.0 bits=64 build=1f17d480abe8beb6
+haproxy image:   haproxy@sha256:254e6370f01cd654e0744edf607c67f33777c1b6a9dc0d4b28bcba7171460122
+go:              go version go1.27.4 linux/amd64
+
+
+bench/bin/bench-*:  
+
+queue at start (queues/closehook.txt):
+# Close hook change on PR 209 (rueian's review of 2 December): the PR before the change (r2: close hook calls
+# errorRefresh) against the change (fix: close hook calls lazyRefresh, as on main). Both rebased on main 215a50d.
+# b2 / bfix are the same builds with nodeCount() fixed at 1000 (emulate-1000-nodes.patch).
+# <scenario> <label> <round> <timeout_s> <bench command and flags...>
+smart-kill r2 1 150 bench-ar/bin/bench-r2 -fail-mode kill -fail-seconds 12 -fail-hold 0 -duration 25s
+smart-kill fix 1 150 bench-ar/bin/bench-r2fix -fail-mode kill -fail-seconds 12 -fail-hold 0 -duration 25s
+smart-pause r2 1 150 bench-ar/bin/bench-r2 -fail-mode pause -fail-seconds 12 -fail-hold 0 -duration 30s
+smart-pause fix 1 150 bench-ar/bin/bench-r2fix -fail-mode pause -fail-seconds 12 -fail-hold 0 -duration 30s
+smart-big-pause b2 1 200 bench-ar/bin/bench-r2big -fail-mode pause -fail-seconds 15 -fail-hold 0 -duration 50s
+smart-big-pause bfix 1 200 bench-ar/bin/bench-r2fixbig -fail-mode pause -fail-seconds 15 -fail-hold 0 -duration 50s
+lifetime-big-steady b2 1 120 bench-ar/bin/bench-r2big -no-fail -shards-refresh 0s -conn-lifetime 1s -duration 20s
+lifetime-big-steady bfix 1 120 bench-ar/bin/bench-r2fixbig -no-fail -shards-refresh 0s -conn-lifetime 1s -duration 20s
+smart-big-kill b2 1 200 bench-ar/bin/bench-r2big -fail-mode kill -fail-seconds 30 -fail-hold 0 -duration 50s
+smart-big-kill bfix 1 200 bench-ar/bin/bench-r2fixbig -fail-mode kill -fail-seconds 30 -fail-hold 0 -duration 50s
+smart-idle-kill r2 1 180 bench-ar/bin/bench-r2 -fail-mode kill -fail-seconds 30 -fail-hold 0 -fail-at 5s -idle-from 4s -idle-until 22s -duration 30s -shards-refresh 0s
+smart-idle-kill fix 1 180 bench-ar/bin/bench-r2fix -fail-mode kill -fail-seconds 30 -fail-hold 0 -fail-at 5s -idle-from 4s -idle-until 22s -duration 30s -shards-refresh 0s
+lifetime-steady r2 1 120 bench-ar/bin/bench-r2 -no-fail -shards-refresh 0s -conn-lifetime 1s -duration 20s
+lifetime-steady fix 1 120 bench-ar/bin/bench-r2fix -no-fail -shards-refresh 0s -conn-lifetime 1s -duration 20s
+smart-kill fix 2 150 bench-ar/bin/bench-r2fix -fail-mode kill -fail-seconds 12 -fail-hold 0 -duration 25s
+smart-kill r2 2 150 bench-ar/bin/bench-r2 -fail-mode kill -fail-seconds 12 -fail-hold 0 -duration 25s
+smart-pause fix 2 150 bench-ar/bin/bench-r2fix -fail-mode pause -fail-seconds 12 -fail-hold 0 -duration 30s
+smart-pause r2 2 150 bench-ar/bin/bench-r2 -fail-mode pause -fail-seconds 12 -fail-hold 0 -duration 30s
+smart-big-pause bfix 2 200 bench-ar/bin/bench-r2fixbig -fail-mode pause -fail-seconds 15 -fail-hold 0 -duration 50s
+smart-big-pause b2 2 200 bench-ar/bin/bench-r2big -fail-mode pause -fail-seconds 15 -fail-hold 0 -duration 50s
+lifetime-big-steady bfix 2 120 bench-ar/bin/bench-r2fixbig -no-fail -shards-refresh 0s -conn-lifetime 1s -duration 20s
+lifetime-big-steady b2 2 120 bench-ar/bin/bench-r2big -no-fail -shards-refresh 0s -conn-lifetime 1s -duration 20s
+smart-big-kill bfix 2 200 bench-ar/bin/bench-r2fixbig -fail-mode kill -fail-seconds 30 -fail-hold 0 -duration 50s
+smart-big-kill b2 2 200 bench-ar/bin/bench-r2big -fail-mode kill -fail-seconds 30 -fail-hold 0 -duration 50s
+smart-idle-kill fix 2 180 bench-ar/bin/bench-r2fix -fail-mode kill -fail-seconds 30 -fail-hold 0 -fail-at 5s -idle-from 4s -idle-until 22s -duration 30s -shards-refresh 0s
+smart-idle-kill r2 2 180 bench-ar/bin/bench-r2 -fail-mode kill -fail-seconds 30 -fail-hold 0 -fail-at 5s -idle-from 4s -idle-until 22s -duration 30s -shards-refresh 0s
+lifetime-steady fix 2 120 bench-ar/bin/bench-r2fix -no-fail -shards-refresh 0s -conn-lifetime 1s -duration 20s
+lifetime-steady r2 2 120 bench-ar/bin/bench-r2 -no-fail -shards-refresh 0s -conn-lifetime 1s -duration 20s
+smart-kill r2 3 150 bench-ar/bin/bench-r2 -fail-mode kill -fail-seconds 12 -fail-hold 0 -duration 25s
+smart-kill fix 3 150 bench-ar/bin/bench-r2fix -fail-mode kill -fail-seconds 12 -fail-hold 0 -duration 25s
+smart-pause r2 3 150 bench-ar/bin/bench-r2 -fail-mode pause -fail-seconds 12 -fail-hold 0 -duration 30s
+smart-pause fix 3 150 bench-ar/bin/bench-r2fix -fail-mode pause -fail-seconds 12 -fail-hold 0 -duration 30s
+

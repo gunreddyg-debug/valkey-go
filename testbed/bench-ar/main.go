@@ -64,6 +64,7 @@ var (
 	idleFrom  = flag.Duration("idle-from", 0, "the workers send nothing from this time (from the start of the run) until -idle-until, to see how an idle client resumes")
 	idleUntil = flag.Duration("idle-until", 0, "end of the idle window (0: no idle window)")
 
+	connLifetime  = flag.Duration("conn-lifetime", 0, "ClientOption.ConnLifetime: every connection is closed and dialed again after this long (0: off)")
 	shardsRefresh = flag.Duration("shards-refresh", 10*time.Second, "ClusterOption.ShardsRefreshInterval: periodic topology refresh (0: off); 10s is the valkeygcp default")
 
 	migrateSlots   = flag.String("migrate-slots", "0-199", "-fail-kind migrate: the slots to migrate, FROM-TO")
@@ -336,8 +337,9 @@ func run() error {
 	// The client under test.
 	dc := newDialCounter()
 	opt := valkey.ClientOption{
-		InitAddress: []string{*addr},
-		DialCtxFn:   dc.dial,
+		InitAddress:  []string{*addr},
+		DialCtxFn:    dc.dial,
+		ConnLifetime: *connLifetime,
 		ClusterOption: valkey.ClusterOption{
 			PreferInitAddressRefresh: true,
 			PreferClusterShards:      true,
@@ -349,6 +351,9 @@ func run() error {
 	}
 	if *pipeline > 0 {
 		options["pipeline"] = strconv.Itoa(*pipeline)
+	}
+	if *connLifetime > 0 {
+		options["conn-lifetime"] = connLifetime.String()
 	}
 	clients := make([]valkey.Client, 0, max(1, *numClients))
 	closeAll := func() {

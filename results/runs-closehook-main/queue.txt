@@ -1,0 +1,11 @@
+# ConnLifetime 1s on main, for comparison with the lifetime runs of queues/closehook.txt (results/runs-closehook).
+# main: upstream main 215a50d. lmain: the same with ClusterOption.MaxRefreshDelay (vardhaman-pr9-maxrefreshdelay.diff),
+# run with -max-refresh-delay 30s, the bound main uses at 1000 nodes, to emulate main in a cluster of 1000 nodes.
+# <scenario> <label> <round> <timeout_s> <bench command and flags...>
+lifetime-steady main 1 120 bench-ar/bin/bench-m2 -no-fail -shards-refresh 0s -conn-lifetime 1s -duration 20s
+lifetime-big-steady lmain 1 120 bench-ar/bin/bench-m2vd -no-fail -shards-refresh 0s -conn-lifetime 1s -duration 20s -max-refresh-delay 30s
+lifetime-steady main 2 120 bench-ar/bin/bench-m2 -no-fail -shards-refresh 0s -conn-lifetime 1s -duration 20s
+lifetime-big-steady lmain 2 120 bench-ar/bin/bench-m2vd -no-fail -shards-refresh 0s -conn-lifetime 1s -duration 20s -max-refresh-delay 30s
+lifetime-steady main 3 120 bench-ar/bin/bench-m2 -no-fail -shards-refresh 0s -conn-lifetime 1s -duration 20s
+lifetime-big-steady lmain 3 120 bench-ar/bin/bench-m2vd -no-fail -shards-refresh 0s -conn-lifetime 1s -duration 20s -max-refresh-delay 30s
+

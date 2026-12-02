@@ -18,7 +18,7 @@ import statistics
 import sys
 from collections import defaultdict
 
-ORDER = ["r2", "f_r2", "b2", "s8", "f_s8", "f_s8d1s", "f_s8d50", "b8", "b8d1s", "s7", "s7d250", "s7d50", "f_s7", "f_s7d250", "f_s7d50", "b7", "b7d1s", "b7d250", "v3big", "v4big", "v5big", "v6big", "smart6", "f_smart6", "smart5", "f_smart5", "smart3", "f_smart3", "smart2", "f_smart2", "smart", "f_smart", "f50", "f100", "f250", "f_f50", "f_f100", "f_f250", "f_main", "lmain", "l209", "lpr", "lgcp", "lbig", "main", "pr208", "pr209", "both", "fpr208", "fpr209", "fboth", "mainlong", "fmain", "vdasm", "fvdasm", "vdasmlong", "p50long", "pmain", "def", "trdef", "vd50", "fvd50", "p50", "fp50", "trp50", "i50", "p100", "i100", "fi100", "p250", "fp250",
+ORDER = ["r2", "fix", "f_r2", "b2", "bfix", "s8", "f_s8", "f_s8d1s", "f_s8d50", "b8", "b8d1s", "s7", "s7d250", "s7d50", "f_s7", "f_s7d250", "f_s7d50", "b7", "b7d1s", "b7d250", "v3big", "v4big", "v5big", "v6big", "smart6", "f_smart6", "smart5", "f_smart5", "smart3", "f_smart3", "smart2", "f_smart2", "smart", "f_smart", "f50", "f100", "f250", "f_f50", "f_f100", "f_f250", "f_main", "lmain", "l209", "lpr", "lgcp", "lbig", "main", "pr208", "pr209", "both", "fpr208", "fpr209", "fboth", "mainlong", "fmain", "vdasm", "fvdasm", "vdasmlong", "p50long", "pmain", "def", "trdef", "vd50", "fvd50", "p50", "fp50", "trp50", "i50", "p100", "i100", "fi100", "p250", "fp250",
          "gcp", "fgcp", "pgcp", "trgcp", "i500", "d10", "d200", "dauto", "w500", "w1s", "w2s",
          "vd0", "pace", "wait", "full", "un", "unvd", "pn", "pn208", "pnbd", "pnbdr"]
 NAMES = {
@@ -27,6 +27,8 @@ NAMES = {
     "r2": "PR after the second review: no deadline refresh, no slot wait",
     "f_r2": "20 clients: PR after the second review",
     "b2": "1,000 nodes: PR after the second review",
+    "fix": "PR with lazyRefresh in the close hook again (third review)",
+    "bfix": "1,000 nodes: PR with lazyRefresh in the close hook again",
     "s8": "Final commit, nothing set (MaxRefreshDelay 250 ms by default)",
     "f_s8d1s": "20 clients: final commit, MaxRefreshDelay 1 s",
     "f_s8d50": "20 clients: final commit, MaxRefreshDelay 50 ms",
@@ -120,7 +122,7 @@ SCENARIOS = ["idle-kill", "idle-planned", "kill-hold3-lazy", "kill", "kill-hold3
              "split-large-kill", "split-large-lazy",
              "smart-kill", "smart-hold3", "smart-lazy", "smart-elect5", "smart-fleet", "smart-planned", "smart-big-lazy", "smart-big-kill",
              "smart-pause", "smart-migrate", "smart-idle-kill", "smart-pipe-kill", "smart-steady",
-             "smart-big-pause", "smart-big-steady"]
+             "smart-big-pause", "smart-big-steady", "lifetime-steady", "lifetime-big-steady"]
 
 
 def load(d):
@@ -277,7 +279,7 @@ def table_failure(sc, groups, labels):
               f"| {med([x / 1000 for x in vals(rs, f2ok)], '{:.2f}')} | {med(vals(rs, lambda r: r['longest_ok_ms']), '{:,.0f}')} "
               f"| {med(vals(rs, lambda r: r['ops_per_s']))} "
               f"| {med(vals(rs, lambda r: r['latency_ok_all']['p99_ms']), '{:.2f}')} / {med(vals(rs, lambda r: r['latency_ok_all']['p999_ms']), '{:.2f}')} |")
-    pairs = [("main", "r2"), ("f_main", "f_r2"), ("lmain", "b2"), ("pn", "pn208"), ("pn", "pnbd"), ("pn", "pnbdr"), ("pn208", "pnbd"), ("pn208", "pnbdr"), ("pnbd", "pnbdr"), ("full", "gcp"),
+    pairs = [("main", "r2"), ("f_main", "f_r2"), ("lmain", "b2"), ("r2", "fix"), ("b2", "bfix"), ("pn", "pn208"), ("pn", "pnbd"), ("pn", "pnbdr"), ("pn208", "pnbd"), ("pn208", "pnbdr"), ("pnbd", "pnbdr"), ("full", "gcp"),
              ("main", "vd50"), ("vd50", "p50"), ("main", "p50"), ("p50", "p100"), ("p100", "p250"), ("vd50", "p250"),
              ("vdasm", "p50"), ("vd50", "vdasm"), ("lmain", "lpr"), ("lpr", "lgcp"), ("lgcp", "lbig"), ("i50", "i100"), ("i100", "gcp"), ("gcp", "i500"), ("d10", "gcp"), ("gcp", "dauto"), ("main", "trdef"), ("gcp", "trgcp"),
              ("main", "pr208"), ("main", "pr209"), ("main", "both"), ("pr208", "pr209"), ("pr209", "both"), ("pr208", "both"),
@@ -317,8 +319,8 @@ def table_planned(sc, groups, labels):
               f"| {medrng(vals(rs, lambda r: r['cluster_shards_after_fail']))} | {med(vals(rs, lambda r: r['ops_per_s']))} |")
 
 
-def table_steady(groups, labels):
-    print("\n## steady\n")
+def table_steady(groups, labels, title="steady"):
+    print(f"\n## {title}\n")
     print("| Build | Runs | Errors | CLUSTER SHARDS during the run | ops/s, median (range) | p50 / p99 / p999, median (ms) |")
     print("|---|---|---|---|---|---|")
     for l in labels:
@@ -388,7 +390,7 @@ def main():
             table_planned(sc, groups, labels)
         elif sc.endswith("steady"):
             print(f"\n<!-- {sc} -->")
-            table_steady(groups, labels)
+            table_steady(groups, labels, sc if sc.startswith("lifetime") else "steady")
         elif sc.endswith("migrate"):
             table_migrate(sc, groups, labels)
         elif "idle-" in sc:

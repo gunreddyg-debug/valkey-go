@@ -1,0 +1,57 @@
+bench: label=fix run=2 build=r2fix options=map[MaxRefreshDelay:0s MinRefreshInterval:0s ShardsRefreshInterval:0s]
+bench: 200 goroutines, 30s, 2s per request, 1000 keys in slots [[0 5460]] of primary 127.0.0.1:7101; kill at t=5s for 30s, promotion held 0s
+fail-primary.sh: [t= 5.230s] FAILED port=7101 mode=kill container=lf-valkey-7101
+fail-primary.sh: [t= 5.232s] [13:42:33] kill lf-valkey-7101 (primary of slot 0) for 30s
+fail-primary.sh: [t=35.515s] RESTORED port=7101
+fail-primary.sh: [t=35.544s] [13:43:03] restored lf-valkey-7101; slot 0 is now owned by port 7104
+
+=== result label=fix run=2 build=r2fix options=map[MaxRefreshDelay:0s MinRefreshInterval:0s ShardsRefreshInterval:0s] mode=kill hold=0s ===
+failed primary 127.0.0.1:7101 (slots [[0 5460]]): failure at t=5.230s, restored at t=35.515s
+requests 4087745: ok 4087653, ErrNoSlot 0, context deadline 0, other 92
+  other       92  first at t=22.001s  dial tcp 127.0.0.1:7101: connect: connection refused
+longest success 63.0ms (started at t=22.002s); first success after the failure +16.805s; errors from t=22.001s to +16.773s after the failure; ErrNoSlot from never to never
+CLUSTER SHARDS sent: 1 while creating the client, 3 during the run, 3 after the failure, 0 in the no-primary window, max 2/s; by address map[127.0.0.1:16379:4]
+CLUSTER SHARDS times after the failure (s): +0.033 +16.801 +17.053
+CLUSTER SHARDS to other addresses than the discovery endpoint 127.0.0.1:16379: 0 (0 during the run); CLUSTER GETSLOTMIGRATIONS: 0 during the run, by address map[]
+dials: 127.0.0.1:16379=1 127.0.0.1:7101=62(61 failed) 127.0.0.1:7104=1
+topology (CLUSTER SHARDS on every node every 100ms): old primary flagged fail +6.992s; no online primary from +6.992s to +7.432s (439ms, 38 polls on 5 nodes); new primary 127.0.0.1:7104 +7.432s
+promotion +7.432s (watcher; PROMOTE line never, FLAGGED_FAIL line never); promotion → first success +9.373s; client traffic to the old primary until +0.000s after the promotion, its last MOVED never after it
+server errors (INFO errorstats, all nodes, before → after the run): MOVED 0, ASK 0, other map[]; restarts map[127.0.0.1:7101:1]
+latency of successes: run n=4087653 p50 0.520ms p99 2.080ms p999 2.848ms max 63.5ms; 136254 ops/s over 30.0s
+latency of successes in the failure window t=5.2s..23.0s: n=372139 p50 0.500ms p99 1.936ms p999 2.720ms max 63.5ms
+idle from t=4.0s to t=22.0s; after it: ok 2824959, ErrNoSlot 0, deadline 0, other 92; first success +0.034s, first error +0.001s, last error +0.003s after it; in its first 5s: MOVED (srv) 0, CLUSTER SHARDS 2
+timeline (by request end time):
+     t        ok  ErrNoSlot   deadline      other  CLUSTER_SHARDS  MOVED(srv)  ASK(srv)
+    0s    302991          0          0          0          0           0         0
+    1s    318093          0          0          0          0           0         0
+    2s    320218          0          0          0          0           0         0
+    3s    321192          0          0          0          0           0         0
+    4s       200          0          0          0          0           0         0
+    5s         0          0          0          0          1           0         0
+    6s         0          0          0          0          0           0         0
+    7s         0          0          0          0          0           0         0
+    8s         0          0          0          0          0           0         0
+    9s         0          0          0          0          0           0         0
+   10s         0          0          0          0          0           0         0
+   11s         0          0          0          0          0           0         0
+   12s         0          0          0          0          0           0         0
+   13s         0          0          0          0          0           0         0
+   14s         0          0          0          0          0           0         0
+   15s         0          0          0          0          0           0         0
+   16s         0          0          0          0          0           0         0
+   17s         0          0          0          0          0           0         0
+   18s         0          0          0          0          0           0         0
+   19s         0          0          0          0          0           0         0
+   20s         0          0          0          0          0           0         0
+   21s         0          0          0          0          0           0         0
+   22s    337913          0          0         92          2           0         0
+   23s    351218          0          0          0          0           0         0
+   24s    359616          0          0          0          0           0         0
+   25s    348698          0          0          0          0           0         0
+   26s    347679          0          0          0          0           0         0
+   27s    364935          0          0          0          0           0         0
+   28s    356478          0          0          0          0           0         0
+   29s    358145          0          0          0          0           0         0
+   30s       277          0          0          0          0           0         0
+   31s         0          0          0          0          0           0         0
+   32s         0          0          0          0          0           0         0
