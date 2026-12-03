@@ -18,7 +18,7 @@ import statistics
 import sys
 from collections import defaultdict
 
-ORDER = ["r2", "fix", "f_r2", "b2", "bfix", "s8", "f_s8", "f_s8d1s", "f_s8d50", "b8", "b8d1s", "s7", "s7d250", "s7d50", "f_s7", "f_s7d250", "f_s7d50", "b7", "b7d1s", "b7d250", "v3big", "v4big", "v5big", "v6big", "smart6", "f_smart6", "smart5", "f_smart5", "smart3", "f_smart3", "smart2", "f_smart2", "smart", "f_smart", "f50", "f100", "f250", "f_f50", "f_f100", "f_f250", "f_main", "lmain", "l209", "lpr", "lgcp", "lbig", "main", "pr208", "pr209", "both", "fpr208", "fpr209", "fboth", "mainlong", "fmain", "vdasm", "fvdasm", "vdasmlong", "p50long", "pmain", "def", "trdef", "vd50", "fvd50", "p50", "fp50", "trp50", "i50", "p100", "i100", "fi100", "p250", "fp250",
+ORDER = ["r8", "f_r8", "r7", "r2", "fix", "f_r2", "b2", "bfix", "s8", "f_s8", "f_s8d1s", "f_s8d50", "b8", "b8d1s", "s7", "s7d250", "s7d50", "f_s7", "f_s7d250", "f_s7d50", "b7", "b7d1s", "b7d250", "v3big", "v4big", "v5big", "v6big", "smart6", "f_smart6", "smart5", "f_smart5", "smart3", "f_smart3", "smart2", "f_smart2", "smart", "f_smart", "f50", "f100", "f250", "f_f50", "f_f100", "f_f250", "f_main", "lmain", "l209", "lpr", "lgcp", "lbig", "main", "pr208", "pr209", "both", "fpr208", "fpr209", "fboth", "mainlong", "fmain", "vdasm", "fvdasm", "vdasmlong", "p50long", "pmain", "def", "trdef", "vd50", "fvd50", "p50", "fp50", "trp50", "i50", "p100", "i100", "fi100", "p250", "fp250",
          "gcp", "fgcp", "pgcp", "trgcp", "i500", "d10", "d200", "dauto", "w500", "w1s", "w2s",
          "vd0", "pace", "wait", "full", "un", "unvd", "pn", "pn208", "pnbd", "pnbdr"]
 NAMES = {
@@ -122,7 +122,7 @@ SCENARIOS = ["idle-kill", "idle-planned", "kill-hold3-lazy", "kill", "kill-hold3
              "split-large-kill", "split-large-lazy",
              "smart-kill", "smart-hold3", "smart-lazy", "smart-elect5", "smart-fleet", "smart-planned", "smart-big-lazy", "smart-big-kill",
              "smart-pause", "smart-migrate", "smart-idle-kill", "smart-pipe-kill", "smart-steady",
-             "smart-big-pause", "smart-big-steady", "lifetime-steady", "lifetime-big-steady"]
+             "smart-big-pause", "smart-big-steady", "lifetime-steady", "lifetime-big-steady", "smart-big-kill1s"]
 
 
 def load(d):
@@ -279,7 +279,7 @@ def table_failure(sc, groups, labels):
               f"| {med([x / 1000 for x in vals(rs, f2ok)], '{:.2f}')} | {med(vals(rs, lambda r: r['longest_ok_ms']), '{:,.0f}')} "
               f"| {med(vals(rs, lambda r: r['ops_per_s']))} "
               f"| {med(vals(rs, lambda r: r['latency_ok_all']['p99_ms']), '{:.2f}')} / {med(vals(rs, lambda r: r['latency_ok_all']['p999_ms']), '{:.2f}')} |")
-    pairs = [("main", "r2"), ("f_main", "f_r2"), ("lmain", "b2"), ("r2", "fix"), ("b2", "bfix"), ("pn", "pn208"), ("pn", "pnbd"), ("pn", "pnbdr"), ("pn208", "pnbd"), ("pn208", "pnbdr"), ("pnbd", "pnbdr"), ("full", "gcp"),
+    pairs = [("main", "r8"), ("f_main", "f_r8"), ("bmain", "b8"), ("main", "r7"), ("bmain", "b7"), ("main", "r2"), ("f_main", "f_r2"), ("lmain", "b2"), ("r2", "fix"), ("b2", "bfix"), ("pn", "pn208"), ("pn", "pnbd"), ("pn", "pnbdr"), ("pn208", "pnbd"), ("pn208", "pnbdr"), ("pnbd", "pnbdr"), ("full", "gcp"),
              ("main", "vd50"), ("vd50", "p50"), ("main", "p50"), ("p50", "p100"), ("p100", "p250"), ("vd50", "p250"),
              ("vdasm", "p50"), ("vd50", "vdasm"), ("lmain", "lpr"), ("lpr", "lgcp"), ("lgcp", "lbig"), ("i50", "i100"), ("i100", "gcp"), ("gcp", "i500"), ("d10", "gcp"), ("gcp", "dauto"), ("main", "trdef"), ("gcp", "trgcp"),
              ("main", "pr208"), ("main", "pr209"), ("main", "both"), ("pr208", "pr209"), ("pr209", "both"), ("pr208", "both"),
@@ -380,6 +380,10 @@ def table_idle(sc, groups, labels):
 
 def main():
     root = sys.argv[1]
+    # A directory can name its labels in labels.json, for labels that earlier directories use for other builds.
+    if os.path.exists(os.path.join(root, "labels.json")):
+        with open(os.path.join(root, "labels.json")) as f:
+            NAMES.update(json.load(f))
     for sc in SCENARIOS:
         groups = load(os.path.join(root, sc))
         if not groups:

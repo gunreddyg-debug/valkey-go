@@ -1,0 +1,36 @@
+--- a/cluster.go
++++ b/cluster.go
+@@ -712,6 +712,7 @@
+ 			return resp
+ 		}
+ 		ncc := c.redirectOrNew(addr, cc, cmd.Slot(), mode)
++		cc = ncc // the node that answers next: a MOVED from it to its own address reconnects, one to another node does not
+ 	recover1:
+ 		resp = ncc.Do(ctx, cmd)
+ 		if resp.NonValkeyError() == errConnExpired {
+@@ -724,6 +725,7 @@
+ 			return resp
+ 		}
+ 		ncc := c.redirectOrNew(addr, cc, cmd.Slot(), mode)
++		cc = ncc
+ 	recover2:
+ 		results := ncc.DoMulti(ctx, cmds.AskingCmd, cmd)
+ 		resp = results.s[1]
+@@ -1219,6 +1221,7 @@
+ 			return resp
+ 		}
+ 		ncc := c.redirectOrNew(addr, cc, cmd.Slot(), mode)
++		cc = ncc
+ 	recover:
+ 		resp = ncc.DoCache(ctx, cmd, ttl)
+ 		if resp.NonValkeyError() == errConnExpired {
+@@ -1230,7 +1233,8 @@
+ 		if c.opt.ClusterOption.MaxMovedRedirections > 0 && redirects > c.opt.ClusterOption.MaxMovedRedirections {
+ 			return resp
+ 		}
+-		results := c.askingMultiCache(c.redirectOrNew(addr, cc, cmd.Slot(), mode), ctx, []CacheableTTL{CT(cmd, ttl)})
++		cc = c.redirectOrNew(addr, cc, cmd.Slot(), mode)
++		results := c.askingMultiCache(cc, ctx, []CacheableTTL{CT(cmd, ttl)})
+ 		resp = results.s[0]
+ 		resultsp.Put(results)
+ 		goto process

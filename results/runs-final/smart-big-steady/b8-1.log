@@ -1,0 +1,39 @@
+bench: label=b8 run=1 build=r8big options=map[ShardsRefreshInterval:1s]
+bench: 200 goroutines, 20s, 2s per request, 1000 keys in slots [[0 5460]] of primary 127.0.0.1:7101; no failure
+
+=== result label=b8 run=1 build=r8big options=map[ShardsRefreshInterval:1s] mode=none hold=0s ===
+failed primary 127.0.0.1:7101 (slots [[0 5460]]): failure at t=-1.000s, restored at t=-1.000s
+requests 6276622: ok 6276622, ErrNoSlot 0, context deadline 0, other 0
+longest success 6.6ms (started at t=18.234s); first success after the failure never; errors from t=-1.000s to never after the failure; ErrNoSlot from never to never
+CLUSTER SHARDS sent: 1 while creating the client, 19 during the run, 0 after the failure, 0 in the no-primary window, max 1/s; by address map[127.0.0.1:16379:20]
+CLUSTER SHARDS to other addresses than the discovery endpoint 127.0.0.1:16379: 0 (0 during the run); CLUSTER GETSLOTMIGRATIONS: 0 during the run, by address map[]
+dials: 127.0.0.1:16379=1 127.0.0.1:7101=1
+topology (CLUSTER SHARDS on every node every 100ms): old primary flagged fail never; no online primary from never to never (-1ms, 0 polls on 0 nodes); new primary  never
+promotion never (; PROMOTE line never, FLAGGED_FAIL line never); promotion → first success n/a; client traffic to the old primary until never after the promotion, its last MOVED never after it
+server errors (INFO errorstats, all nodes, before → after the run): MOVED 0, ASK 0, other map[]; restarts map[]
+latency of successes: run n=6276622 p50 0.584ms p99 1.616ms p999 2.976ms max 6.7ms; 313814 ops/s over 20.0s
+timeline (by request end time):
+     t        ok  ErrNoSlot   deadline      other  CLUSTER_SHARDS  MOVED(srv)  ASK(srv)
+    0s    308788          0          0          0          0           0         0
+    1s    323118          0          0          0          1           0         0
+    2s    323000          0          0          0          1           0         0
+    3s    308691          0          0          0          1           0         0
+    4s    324772          0          0          0          1           0         0
+    5s    316269          0          0          0          1           0         0
+    6s    323616          0          0          0          1           0         0
+    7s    313811          0          0          0          1           0         0
+    8s    312626          0          0          0          1           0         0
+    9s    296596          0          0          0          1           0         0
+   10s    293620          0          0          0          1           0         0
+   11s    312310          0          0          0          1           0         0
+   12s    329148          0          0          0          1           0         0
+   13s    304222          0          0          0          1           0         0
+   14s    314334          0          0          0          1           0         0
+   15s    325895          0          0          0          1           0         0
+   16s    325251          0          0          0          1           0         0
+   17s    305123          0          0          0          1           0         0
+   18s    313087          0          0          0          1           0         0
+   19s    301776          0          0          0          1           0         0
+   20s       569          0          0          0          0           0         0
+   21s         0          0          0          0          0           0         0
+   22s         0          0          0          0          0           0         0

@@ -1,0 +1,371 @@
+7101| 7:M 07 Dec 2026 06:34:13.203 # WARNING Memory overcommit must be enabled! Without it, a background save or replication may fail under low memory condition. Being disabled, it can also cause failures without low memory condition, see https://github.com/jemalloc/jemalloc/issues/1328. To fix this issue add 'vm.overcommit_memory = 1' to /etc/sysctl.conf and then reboot or run the command 'sysctl vm.overcommit_memory=1' for this to take effect.
+7101| 7:M 07 Dec 2026 06:34:13.203 * oO0OoO0OoO0Oo Valkey is starting oO0OoO0OoO0Oo
+7101| 7:M 07 Dec 2026 06:34:13.203 * Valkey version=9.0.6, bits=64, commit=00000000, modified=0, pid=7, just started
+7101| 7:M 07 Dec 2026 06:34:13.203 * Configuration loaded
+7101| 7:M 07 Dec 2026 06:34:13.204 * Increased maximum number of open files to 10032 (it was originally set to 1024).
+7101| 7:M 07 Dec 2026 06:34:13.204 * monotonic clock: POSIX clock_gettime
+7101| 7:M 07 Dec 2026 06:34:13.204 * Running mode=cluster, port=7101.
+7101| 7:M 07 Dec 2026 06:34:13.205 * No cluster configuration found, I'm 9db85b6ff6f344e4554968d9047f16402951494a
+7101| 7:M 07 Dec 2026 06:34:13.211 * Server initialized
+7101| 7:M 07 Dec 2026 06:34:13.211 * Ready to accept connections tcp
+7101| 7:M 07 Dec 2026 06:34:14.566 * configEpoch set to 1 via CLUSTER SET-CONFIG-EPOCH
+7101| 7:M 07 Dec 2026 06:34:14.730 * Mismatch in topology information for sender node 04f758889b6bcdcd7718c53974e893330efdbc21 () in shard 15d8da57619d600413981fe629c31439d6bf2e23
+7101| 7:M 07 Dec 2026 06:34:15.224 # Cluster is currently down: At least one hash slot is not served by any available node. Please check the 'cluster-require-full-coverage' configuration.
+7101| 7:M 07 Dec 2026 06:34:15.324 * Mismatch in topology information for sender node a5ee4e8860f1a5448f4a5fc477f9a7fd95728c37 () in shard bb021c8da88ce4cece35fe8245242b9546c6c787
+7101| 7:M 07 Dec 2026 06:34:15.325 * Cluster state changed: ok
+7101| 7:M 07 Dec 2026 06:34:16.580 * Node 584d8152eb5e18446d155f3e3e2f99e42eb79720 () is no longer primary of shard c573a6e9d95bdd04da6706663c610f19dd1535d2; removed all 0 slot(s) it used to own
+7101| 7:M 07 Dec 2026 06:34:16.580 * Node 584d8152eb5e18446d155f3e3e2f99e42eb79720 () is now part of shard a5b467e6b4f02b082d7d8fa76610130074809b8c
+7101| 7:M 07 Dec 2026 06:34:16.580 * Node 584d8152eb5e18446d155f3e3e2f99e42eb79720 () is now a replica of node 04f758889b6bcdcd7718c53974e893330efdbc21 () in shard a5b467e6b4f02b082d7d8fa76610130074809b8c
+7101| 7:M 07 Dec 2026 06:34:16.592 * Node 583777e6e5864fb944741f455f6a3e034d18041c () is no longer primary of shard dc47ac48db1bc35f41c86fd61f34fc9f49392392; removed all 0 slot(s) it used to own
+7101| 7:M 07 Dec 2026 06:34:16.592 * Node 583777e6e5864fb944741f455f6a3e034d18041c () is now part of shard 89b6a226c8686b98cac2b679079ddef188c188e8
+7101| 7:M 07 Dec 2026 06:34:16.592 * Node 583777e6e5864fb944741f455f6a3e034d18041c () is now a replica of node a5ee4e8860f1a5448f4a5fc477f9a7fd95728c37 () in shard 89b6a226c8686b98cac2b679079ddef188c188e8
+7101| 7:M 07 Dec 2026 06:34:16.601 * Node b9f43ca2e664f59eb067ce04d63ae60a22af1a7c () is no longer primary of shard bf9e5938665df38e33645d39b737d80ba8f79d1b; removed all 0 slot(s) it used to own
+7101| 7:M 07 Dec 2026 06:34:16.601 * Node b9f43ca2e664f59eb067ce04d63ae60a22af1a7c () is now part of shard 0bf1ab9d2e31894643949368239084795c4515a9
+7101| 7:M 07 Dec 2026 06:34:16.601 * Node b9f43ca2e664f59eb067ce04d63ae60a22af1a7c () is now a replica of node 9db85b6ff6f344e4554968d9047f16402951494a () in shard 0bf1ab9d2e31894643949368239084795c4515a9
+7101| 7:M 07 Dec 2026 06:34:16.614 * Replica 127.0.0.1:7106 asks for synchronization
+7101| 7:M 07 Dec 2026 06:34:16.614 * Full resync requested by replica 127.0.0.1:7106
+7101| 7:M 07 Dec 2026 06:34:16.614 * Replication backlog created, my new replication IDs are 'b5901f8f2eb7cacd3170852c2886c3ffe9c70ae2' and '0000000000000000000000000000000000000000'
+7101| 7:M 07 Dec 2026 06:34:16.614 * Delay next BGSAVE for diskless SYNC
+7101| 7:M 07 Dec 2026 06:34:21.260 * Starting BGSAVE for SYNC with target: replicas sockets using: normal sync
+7101| 7:M 07 Dec 2026 06:34:21.261 * Background RDB transfer started by pid 17 to pipe through parent process
+7101| 17:C 07 Dec 2026 06:34:21.263 * Fork CoW for RDB: current 0 MB, peak 0 MB, average 0 MB
+7101| 7:M 07 Dec 2026 06:34:21.263 * Diskless rdb transfer, done reading from pipe, 1 replicas still up.
+7101| 7:M 07 Dec 2026 06:34:21.294 * Background RDB transfer terminated with success
+7101| 7:M 07 Dec 2026 06:34:21.294 * Streamed RDB transfer with replica 127.0.0.1:7106 succeeded (socket). Waiting for REPLCONF ACK from replica to enable streaming
+7101| 7:M 07 Dec 2026 06:34:21.294 * Synchronization with replica 127.0.0.1:7106 succeeded
+7101| 7:M 07 Dec 2026 06:34:41.077 # WARNING Memory overcommit must be enabled! Without it, a background save or replication may fail under low memory condition. Being disabled, it can also cause failures without low memory condition, see https://github.com/jemalloc/jemalloc/issues/1328. To fix this issue add 'vm.overcommit_memory = 1' to /etc/sysctl.conf and then reboot or run the command 'sysctl vm.overcommit_memory=1' for this to take effect.
+7101| 7:M 07 Dec 2026 06:34:41.077 * oO0OoO0OoO0Oo Valkey is starting oO0OoO0OoO0Oo
+7101| 7:M 07 Dec 2026 06:34:41.077 * Valkey version=9.0.6, bits=64, commit=00000000, modified=0, pid=7, just started
+7101| 7:M 07 Dec 2026 06:34:41.077 * Configuration loaded
+7101| 7:M 07 Dec 2026 06:34:41.078 * Increased maximum number of open files to 10032 (it was originally set to 1024).
+7101| 7:M 07 Dec 2026 06:34:41.078 * monotonic clock: POSIX clock_gettime
+7101| 7:M 07 Dec 2026 06:34:41.078 * Running mode=cluster, port=7101.
+7101| 7:M 07 Dec 2026 06:34:41.079 * Node configuration loaded, I'm 9db85b6ff6f344e4554968d9047f16402951494a
+7101| 7:M 07 Dec 2026 06:34:41.080 * Server initialized
+7101| 7:M 07 Dec 2026 06:34:41.080 * Ready to accept connections tcp
+7101| 7:M 07 Dec 2026 06:34:41.082 * Reconfiguring node b9f43ca2e664f59eb067ce04d63ae60a22af1a7c () as primary for shard 0bf1ab9d2e31894643949368239084795c4515a9
+7101| 7:M 07 Dec 2026 06:34:41.082 * Mismatch in topology information for sender node b9f43ca2e664f59eb067ce04d63ae60a22af1a7c () in shard 0bf1ab9d2e31894643949368239084795c4515a9
+7101| 7:M 07 Dec 2026 06:34:41.083 * Configuration change detected. Reconfiguring myself as a replica of node b9f43ca2e664f59eb067ce04d63ae60a22af1a7c () in shard 0bf1ab9d2e31894643949368239084795c4515a9
+7101| 7:S 07 Dec 2026 06:34:41.083 * Before turning into a replica, using my own primary parameters to synthesize a cached primary: I may be able to synchronize with the new primary with just a partial transfer.
+7101| 7:S 07 Dec 2026 06:34:41.083 * Connecting to PRIMARY 127.0.0.1:7106
+7101| 7:S 07 Dec 2026 06:34:41.083 * PRIMARY <-> REPLICA sync started
+7101| 7:S 07 Dec 2026 06:34:41.083 * Cluster state changed: ok
+7101| 7:S 07 Dec 2026 06:34:41.089 * Non blocking connect for SYNC fired the event.
+7101| 7:S 07 Dec 2026 06:34:41.096 * Primary replied to PING, replication can continue...
+7101| 7:S 07 Dec 2026 06:34:41.097 * Trying a partial resynchronization (request 08773aa6bf12073808e9369f76cbb9c4dbfd2c86:1).
+7101| 7:S 07 Dec 2026 06:34:46.438 * Full resync from primary: 8ad763feec82447c0845b505495cb4406527ba12:167303406
+7101| 7:S 07 Dec 2026 06:34:46.443 * Replica main thread creating Bio thread to save RDB to disk
+7101| 7:S 07 Dec 2026 06:34:46.444 * Replica bio thread: PRIMARY <-> REPLICA sync: receiving streamed RDB from primary with EOF to disk
+7101| 7:S 07 Dec 2026 06:34:46.444 * Replica bio thread: Done downloading RDB
+7101| 7:S 07 Dec 2026 06:34:47.134 * Replica main thread detected RDB download completion in Bio thread
+7101| 7:S 07 Dec 2026 06:34:47.134 * Loading the RDB and finalizing primary-replica sync...
+7101| 7:S 07 Dec 2026 06:34:47.142 * Discarding previously cached primary state.
+7101| 7:S 07 Dec 2026 06:34:47.142 * PRIMARY <-> REPLICA sync: Flushing old data
+7101| 7:S 07 Dec 2026 06:34:47.142 * PRIMARY <-> REPLICA sync: Loading DB in memory
+7101| 7:S 07 Dec 2026 06:34:47.142 * Cleaning slot migration log in anticipation of a load operation.
+7101| 7:S 07 Dec 2026 06:34:47.142 * Loading RDB produced by Valkey version 9.0.6
+7101| 7:S 07 Dec 2026 06:34:47.142 * RDB age 1 seconds
+7101| 7:S 07 Dec 2026 06:34:47.142 * RDB memory usage when created 13.26 Mb
+7101| 7:S 07 Dec 2026 06:34:47.144 * Done loading RDB, keys loaded: 1000, keys expired: 0.
+7101| 7:S 07 Dec 2026 06:34:47.144 * PRIMARY <-> REPLICA sync: Finished with success
+7102| 7:M 07 Dec 2026 06:34:13.816 # WARNING Memory overcommit must be enabled! Without it, a background save or replication may fail under low memory condition. Being disabled, it can also cause failures without low memory condition, see https://github.com/jemalloc/jemalloc/issues/1328. To fix this issue add 'vm.overcommit_memory = 1' to /etc/sysctl.conf and then reboot or run the command 'sysctl vm.overcommit_memory=1' for this to take effect.
+7102| 7:M 07 Dec 2026 06:34:13.816 * oO0OoO0OoO0Oo Valkey is starting oO0OoO0OoO0Oo
+7102| 7:M 07 Dec 2026 06:34:13.816 * Valkey version=9.0.6, bits=64, commit=00000000, modified=0, pid=7, just started
+7102| 7:M 07 Dec 2026 06:34:13.816 * Configuration loaded
+7102| 7:M 07 Dec 2026 06:34:13.816 * Increased maximum number of open files to 10032 (it was originally set to 1024).
+7102| 7:M 07 Dec 2026 06:34:13.816 * monotonic clock: POSIX clock_gettime
+7102| 7:M 07 Dec 2026 06:34:13.817 * Running mode=cluster, port=7102.
+7102| 7:M 07 Dec 2026 06:34:13.817 * No cluster configuration found, I'm 04f758889b6bcdcd7718c53974e893330efdbc21
+7102| 7:M 07 Dec 2026 06:34:13.824 * Server initialized
+7102| 7:M 07 Dec 2026 06:34:13.824 * Ready to accept connections tcp
+7102| 7:M 07 Dec 2026 06:34:14.567 * configEpoch set to 2 via CLUSTER SET-CONFIG-EPOCH
+7102| 7:M 07 Dec 2026 06:34:14.572 * Cluster meet 127.0.0.1:7101 (user request from 'id=4 addr=127.0.0.1:48850 laddr=127.0.0.1:7102 fd=11 name=*redacted* user=*redacted* lib-name= lib-ver=').
+7102| 7:M 07 Dec 2026 06:34:14.721 * Successfully completed handshake with 9db85b6ff6f344e4554968d9047f16402951494a ()
+7102| 7:M 07 Dec 2026 06:34:14.721 * Mismatch in topology information for sender node 9db85b6ff6f344e4554968d9047f16402951494a () in shard 2a855fa3e5327873714e5814e624e17fcbfe5f6e
+7102| 7:M 07 Dec 2026 06:34:15.131 * Mismatch in topology information for sender node a5ee4e8860f1a5448f4a5fc477f9a7fd95728c37 () in shard 04a1e29ad734063468907aa29eae617622a720db
+7102| 7:M 07 Dec 2026 06:34:15.835 * Cluster state changed: ok
+7102| 7:M 07 Dec 2026 06:34:16.580 * Node 584d8152eb5e18446d155f3e3e2f99e42eb79720 () is no longer primary of shard c573a6e9d95bdd04da6706663c610f19dd1535d2; removed all 0 slot(s) it used to own
+7102| 7:M 07 Dec 2026 06:34:16.580 * Node 584d8152eb5e18446d155f3e3e2f99e42eb79720 () is now part of shard a5b467e6b4f02b082d7d8fa76610130074809b8c
+7102| 7:M 07 Dec 2026 06:34:16.580 * Node 584d8152eb5e18446d155f3e3e2f99e42eb79720 () is now a replica of node 04f758889b6bcdcd7718c53974e893330efdbc21 () in shard a5b467e6b4f02b082d7d8fa76610130074809b8c
+7102| 7:M 07 Dec 2026 06:34:16.590 * Node 583777e6e5864fb944741f455f6a3e034d18041c () is no longer primary of shard dc47ac48db1bc35f41c86fd61f34fc9f49392392; removed all 0 slot(s) it used to own
+7102| 7:M 07 Dec 2026 06:34:16.590 * Node 583777e6e5864fb944741f455f6a3e034d18041c () is now part of shard 89b6a226c8686b98cac2b679079ddef188c188e8
+7102| 7:M 07 Dec 2026 06:34:16.590 * Node 583777e6e5864fb944741f455f6a3e034d18041c () is now a replica of node a5ee4e8860f1a5448f4a5fc477f9a7fd95728c37 () in shard 89b6a226c8686b98cac2b679079ddef188c188e8
+7102| 7:M 07 Dec 2026 06:34:16.599 * Replica 127.0.0.1:7104 asks for synchronization
+7102| 7:M 07 Dec 2026 06:34:16.600 * Full resync requested by replica 127.0.0.1:7104
+7102| 7:M 07 Dec 2026 06:34:16.600 * Replication backlog created, my new replication IDs are '0a5578722a3bbf667ea130d728b2e7336c08e5b6' and '0000000000000000000000000000000000000000'
+7102| 7:M 07 Dec 2026 06:34:16.600 * Delay next BGSAVE for diskless SYNC
+7102| 7:M 07 Dec 2026 06:34:16.600 * Node b9f43ca2e664f59eb067ce04d63ae60a22af1a7c () is no longer primary of shard bf9e5938665df38e33645d39b737d80ba8f79d1b; removed all 0 slot(s) it used to own
+7102| 7:M 07 Dec 2026 06:34:16.600 * Node b9f43ca2e664f59eb067ce04d63ae60a22af1a7c () is now part of shard 0bf1ab9d2e31894643949368239084795c4515a9
+7102| 7:M 07 Dec 2026 06:34:16.600 * Node b9f43ca2e664f59eb067ce04d63ae60a22af1a7c () is now a replica of node 9db85b6ff6f344e4554968d9047f16402951494a () in shard 0bf1ab9d2e31894643949368239084795c4515a9
+7102| 7:M 07 Dec 2026 06:34:20.457 * Freeing outbound link to node a5ee4e8860f1a5448f4a5fc477f9a7fd95728c37 () after receiving a MEET packet from this known node
+7102| 7:M 07 Dec 2026 06:34:21.870 * Starting BGSAVE for SYNC with target: replicas sockets using: normal sync
+7102| 7:M 07 Dec 2026 06:34:21.871 * Background RDB transfer started by pid 17 to pipe through parent process
+7102| 17:C 07 Dec 2026 06:34:21.872 * Fork CoW for RDB: current 0 MB, peak 0 MB, average 0 MB
+7102| 7:M 07 Dec 2026 06:34:21.872 * Diskless rdb transfer, done reading from pipe, 1 replicas still up.
+7102| 7:M 07 Dec 2026 06:34:21.972 * Background RDB transfer terminated with success
+7102| 7:M 07 Dec 2026 06:34:21.972 * Streamed RDB transfer with replica 127.0.0.1:7104 succeeded (socket). Waiting for REPLCONF ACK from replica to enable streaming
+7102| 7:M 07 Dec 2026 06:34:21.972 * Synchronization with replica 127.0.0.1:7104 succeeded
+7102| 7:M 07 Dec 2026 06:34:36.488 * Marking node 9db85b6ff6f344e4554968d9047f16402951494a () as failing (quorum reached).
+7102| 7:M 07 Dec 2026 06:34:36.488 # Cluster state changed: fail
+7102| 7:M 07 Dec 2026 06:34:36.488 # Cluster is currently down: At least one hash slot is not served by any available node. Please check the 'cluster-require-full-coverage' configuration.
+7102| 7:M 07 Dec 2026 06:34:36.710 * Failover auth granted to b9f43ca2e664f59eb067ce04d63ae60a22af1a7c () for epoch 7
+7102| 7:M 07 Dec 2026 06:34:36.752 * Reconfiguring node b9f43ca2e664f59eb067ce04d63ae60a22af1a7c () as primary for shard 0bf1ab9d2e31894643949368239084795c4515a9
+7102| 7:M 07 Dec 2026 06:34:36.752 * Mismatch in topology information for sender node b9f43ca2e664f59eb067ce04d63ae60a22af1a7c () in shard 0bf1ab9d2e31894643949368239084795c4515a9
+7102| 7:M 07 Dec 2026 06:34:36.753 * Cluster state changed: ok
+7102| 7:M 07 Dec 2026 06:34:41.081 * Mismatch in topology information for sender node 9db85b6ff6f344e4554968d9047f16402951494a () in shard 0bf1ab9d2e31894643949368239084795c4515a9
+7102| 7:M 07 Dec 2026 06:34:41.089 * Node 9db85b6ff6f344e4554968d9047f16402951494a () is now a replica of node b9f43ca2e664f59eb067ce04d63ae60a22af1a7c () in shard 0bf1ab9d2e31894643949368239084795c4515a9
+7102| 7:M 07 Dec 2026 06:34:41.135 * Clear FAIL state for node 9db85b6ff6f344e4554968d9047f16402951494a (): replica is reachable again.
+7103| 7:M 07 Dec 2026 06:34:13.403 # WARNING Memory overcommit must be enabled! Without it, a background save or replication may fail under low memory condition. Being disabled, it can also cause failures without low memory condition, see https://github.com/jemalloc/jemalloc/issues/1328. To fix this issue add 'vm.overcommit_memory = 1' to /etc/sysctl.conf and then reboot or run the command 'sysctl vm.overcommit_memory=1' for this to take effect.
+7103| 7:M 07 Dec 2026 06:34:13.403 * oO0OoO0OoO0Oo Valkey is starting oO0OoO0OoO0Oo
+7103| 7:M 07 Dec 2026 06:34:13.403 * Valkey version=9.0.6, bits=64, commit=00000000, modified=0, pid=7, just started
+7103| 7:M 07 Dec 2026 06:34:13.403 * Configuration loaded
+7103| 7:M 07 Dec 2026 06:34:13.404 * Increased maximum number of open files to 10032 (it was originally set to 1024).
+7103| 7:M 07 Dec 2026 06:34:13.404 * monotonic clock: POSIX clock_gettime
+7103| 7:M 07 Dec 2026 06:34:13.404 * Running mode=cluster, port=7103.
+7103| 7:M 07 Dec 2026 06:34:13.405 * No cluster configuration found, I'm a5ee4e8860f1a5448f4a5fc477f9a7fd95728c37
+7103| 7:M 07 Dec 2026 06:34:13.411 * Server initialized
+7103| 7:M 07 Dec 2026 06:34:13.411 * Ready to accept connections tcp
+7103| 7:M 07 Dec 2026 06:34:14.568 * configEpoch set to 3 via CLUSTER SET-CONFIG-EPOCH
+7103| 7:M 07 Dec 2026 06:34:14.572 * Cluster meet 127.0.0.1:7101 (user request from 'id=4 addr=127.0.0.1:44860 laddr=127.0.0.1:7103 fd=11 name=*redacted* user=*redacted* lib-name= lib-ver=').
+7103| 7:M 07 Dec 2026 06:34:14.721 * Successfully completed handshake with 9db85b6ff6f344e4554968d9047f16402951494a ()
+7103| 7:M 07 Dec 2026 06:34:14.721 * Mismatch in topology information for sender node 9db85b6ff6f344e4554968d9047f16402951494a () in shard 7aaf308b46ab84dec961f5cb4fba1da41d9648d3
+7103| 7:M 07 Dec 2026 06:34:15.425 # Cluster is currently down: At least one hash slot is not served by any available node. Please check the 'cluster-require-full-coverage' configuration.
+7103| 7:M 07 Dec 2026 06:34:15.527 * Mismatch in topology information for sender node 04f758889b6bcdcd7718c53974e893330efdbc21 () in shard 63e147d5a5b05ece116ef7d0f36287330a46dccb
+7103| 7:M 07 Dec 2026 06:34:15.527 * Cluster state changed: ok
+7103| 7:M 07 Dec 2026 06:34:16.580 * Node 584d8152eb5e18446d155f3e3e2f99e42eb79720 () is no longer primary of shard c573a6e9d95bdd04da6706663c610f19dd1535d2; removed all 0 slot(s) it used to own
+7103| 7:M 07 Dec 2026 06:34:16.580 * Node 584d8152eb5e18446d155f3e3e2f99e42eb79720 () is now part of shard a5b467e6b4f02b082d7d8fa76610130074809b8c
+7103| 7:M 07 Dec 2026 06:34:16.580 * Node 584d8152eb5e18446d155f3e3e2f99e42eb79720 () is now a replica of node 04f758889b6bcdcd7718c53974e893330efdbc21 () in shard a5b467e6b4f02b082d7d8fa76610130074809b8c
+7103| 7:M 07 Dec 2026 06:34:16.590 * Node 583777e6e5864fb944741f455f6a3e034d18041c () is no longer primary of shard dc47ac48db1bc35f41c86fd61f34fc9f49392392; removed all 0 slot(s) it used to own
+7103| 7:M 07 Dec 2026 06:34:16.590 * Node 583777e6e5864fb944741f455f6a3e034d18041c () is now part of shard 89b6a226c8686b98cac2b679079ddef188c188e8
+7103| 7:M 07 Dec 2026 06:34:16.590 * Node 583777e6e5864fb944741f455f6a3e034d18041c () is now a replica of node a5ee4e8860f1a5448f4a5fc477f9a7fd95728c37 () in shard 89b6a226c8686b98cac2b679079ddef188c188e8
+7103| 7:M 07 Dec 2026 06:34:16.600 * Node b9f43ca2e664f59eb067ce04d63ae60a22af1a7c () is no longer primary of shard bf9e5938665df38e33645d39b737d80ba8f79d1b; removed all 0 slot(s) it used to own
+7103| 7:M 07 Dec 2026 06:34:16.600 * Node b9f43ca2e664f59eb067ce04d63ae60a22af1a7c () is now part of shard 0bf1ab9d2e31894643949368239084795c4515a9
+7103| 7:M 07 Dec 2026 06:34:16.600 * Node b9f43ca2e664f59eb067ce04d63ae60a22af1a7c () is now a replica of node 9db85b6ff6f344e4554968d9047f16402951494a () in shard 0bf1ab9d2e31894643949368239084795c4515a9
+7103| 7:M 07 Dec 2026 06:34:16.600 * Replica 127.0.0.1:7105 asks for synchronization
+7103| 7:M 07 Dec 2026 06:34:16.600 * Full resync requested by replica 127.0.0.1:7105
+7103| 7:M 07 Dec 2026 06:34:16.600 * Replication backlog created, my new replication IDs are 'f49ad8352f2670548fbf981bf996cea3059e1765' and '0000000000000000000000000000000000000000'
+7103| 7:M 07 Dec 2026 06:34:16.600 * Delay next BGSAVE for diskless SYNC
+7103| 7:M 07 Dec 2026 06:34:20.456 * Sending MEET packet to node 04f758889b6bcdcd7718c53974e893330efdbc21 () because there is no inbound link for it
+7103| 7:M 07 Dec 2026 06:34:20.457 * Successfully completed handshake with 04f758889b6bcdcd7718c53974e893330efdbc21 ()
+7103| 7:M 07 Dec 2026 06:34:21.463 * Starting BGSAVE for SYNC with target: replicas sockets using: normal sync
+7103| 7:M 07 Dec 2026 06:34:21.464 * Background RDB transfer started by pid 17 to pipe through parent process
+7103| 17:C 07 Dec 2026 06:34:21.465 * Fork CoW for RDB: current 0 MB, peak 0 MB, average 0 MB
+7103| 7:M 07 Dec 2026 06:34:21.465 * Diskless rdb transfer, done reading from pipe, 1 replicas still up.
+7103| 7:M 07 Dec 2026 06:34:21.565 * Background RDB transfer terminated with success
+7103| 7:M 07 Dec 2026 06:34:21.565 * Streamed RDB transfer with replica 127.0.0.1:7105 succeeded (socket). Waiting for REPLCONF ACK from replica to enable streaming
+7103| 7:M 07 Dec 2026 06:34:21.565 * Synchronization with replica 127.0.0.1:7105 succeeded
+7103| 7:M 07 Dec 2026 06:34:36.489 * Marking node 9db85b6ff6f344e4554968d9047f16402951494a () as failing (quorum reached).
+7103| 7:M 07 Dec 2026 06:34:36.489 # Cluster state changed: fail
+7103| 7:M 07 Dec 2026 06:34:36.489 # Cluster is currently down: At least one hash slot is not served by any available node. Please check the 'cluster-require-full-coverage' configuration.
+7103| 7:M 07 Dec 2026 06:34:36.710 * Failover auth granted to b9f43ca2e664f59eb067ce04d63ae60a22af1a7c () for epoch 7
+7103| 7:M 07 Dec 2026 06:34:36.752 * Reconfiguring node b9f43ca2e664f59eb067ce04d63ae60a22af1a7c () as primary for shard 0bf1ab9d2e31894643949368239084795c4515a9
+7103| 7:M 07 Dec 2026 06:34:36.752 * Mismatch in topology information for sender node b9f43ca2e664f59eb067ce04d63ae60a22af1a7c () in shard 0bf1ab9d2e31894643949368239084795c4515a9
+7103| 7:M 07 Dec 2026 06:34:36.753 * Cluster state changed: ok
+7103| 7:M 07 Dec 2026 06:34:41.082 * Mismatch in topology information for sender node 9db85b6ff6f344e4554968d9047f16402951494a () in shard 0bf1ab9d2e31894643949368239084795c4515a9
+7103| 7:M 07 Dec 2026 06:34:41.089 * Node 9db85b6ff6f344e4554968d9047f16402951494a () is now a replica of node b9f43ca2e664f59eb067ce04d63ae60a22af1a7c () in shard 0bf1ab9d2e31894643949368239084795c4515a9
+7103| 7:M 07 Dec 2026 06:34:41.131 * Clear FAIL state for node 9db85b6ff6f344e4554968d9047f16402951494a (): replica is reachable again.
+7104| 7:M 07 Dec 2026 06:34:13.608 # WARNING Memory overcommit must be enabled! Without it, a background save or replication may fail under low memory condition. Being disabled, it can also cause failures without low memory condition, see https://github.com/jemalloc/jemalloc/issues/1328. To fix this issue add 'vm.overcommit_memory = 1' to /etc/sysctl.conf and then reboot or run the command 'sysctl vm.overcommit_memory=1' for this to take effect.
+7104| 7:M 07 Dec 2026 06:34:13.608 * oO0OoO0OoO0Oo Valkey is starting oO0OoO0OoO0Oo
+7104| 7:M 07 Dec 2026 06:34:13.608 * Valkey version=9.0.6, bits=64, commit=00000000, modified=0, pid=7, just started
+7104| 7:M 07 Dec 2026 06:34:13.608 * Configuration loaded
+7104| 7:M 07 Dec 2026 06:34:13.608 * Increased maximum number of open files to 10032 (it was originally set to 1024).
+7104| 7:M 07 Dec 2026 06:34:13.608 * monotonic clock: POSIX clock_gettime
+7104| 7:M 07 Dec 2026 06:34:13.609 * Running mode=cluster, port=7104.
+7104| 7:M 07 Dec 2026 06:34:13.609 * No cluster configuration found, I'm 584d8152eb5e18446d155f3e3e2f99e42eb79720
+7104| 7:M 07 Dec 2026 06:34:13.616 * Server initialized
+7104| 7:M 07 Dec 2026 06:34:13.616 * Ready to accept connections tcp
+7104| 7:M 07 Dec 2026 06:34:14.569 * configEpoch set to 4 via CLUSTER SET-CONFIG-EPOCH
+7104| 7:M 07 Dec 2026 06:34:14.573 * Cluster meet 127.0.0.1:7101 (user request from 'id=4 addr=127.0.0.1:40658 laddr=127.0.0.1:7104 fd=11 name=*redacted* user=*redacted* lib-name= lib-ver=').
+7104| 7:M 07 Dec 2026 06:34:14.721 * Successfully completed handshake with 9db85b6ff6f344e4554968d9047f16402951494a ()
+7104| 7:M 07 Dec 2026 06:34:14.721 * Mismatch in topology information for sender node 9db85b6ff6f344e4554968d9047f16402951494a () in shard 9fd0a767e9bc22bb3c5cf867889bd9f9ab84b498
+7104| 7:M 07 Dec 2026 06:34:15.626 # Cluster is currently down: At least one hash slot is not served by any available node. Please check the 'cluster-require-full-coverage' configuration.
+7104| 7:M 07 Dec 2026 06:34:16.229 * Mismatch in topology information for sender node a5ee4e8860f1a5448f4a5fc477f9a7fd95728c37 () in shard 7d91a118b60482a0d0abbabe600e6ca9b55ad640
+7104| 7:M 07 Dec 2026 06:34:16.330 * Mismatch in topology information for sender node 04f758889b6bcdcd7718c53974e893330efdbc21 () in shard 01c5c37669321d63b37722878751f0686ce9a0ee
+7104| 7:M 07 Dec 2026 06:34:16.330 * Cluster state changed: ok
+7104| 7:S 07 Dec 2026 06:34:16.578 * Connecting to PRIMARY 127.0.0.1:7102
+7104| 7:S 07 Dec 2026 06:34:16.579 * PRIMARY <-> REPLICA sync started
+7104| 7:S 07 Dec 2026 06:34:16.579 * Non blocking connect for SYNC fired the event.
+7104| 7:S 07 Dec 2026 06:34:16.580 * Primary replied to PING, replication can continue...
+7104| 7:S 07 Dec 2026 06:34:16.590 * Partial resynchronization not possible (no cached primary)
+7104| 7:S 07 Dec 2026 06:34:16.590 * Node 583777e6e5864fb944741f455f6a3e034d18041c () is no longer primary of shard dc47ac48db1bc35f41c86fd61f34fc9f49392392; removed all 0 slot(s) it used to own
+7104| 7:S 07 Dec 2026 06:34:16.590 * Node 583777e6e5864fb944741f455f6a3e034d18041c () is now part of shard 89b6a226c8686b98cac2b679079ddef188c188e8
+7104| 7:S 07 Dec 2026 06:34:16.590 * Node 583777e6e5864fb944741f455f6a3e034d18041c () is now a replica of node a5ee4e8860f1a5448f4a5fc477f9a7fd95728c37 () in shard 89b6a226c8686b98cac2b679079ddef188c188e8
+7104| 7:S 07 Dec 2026 06:34:16.600 * Node b9f43ca2e664f59eb067ce04d63ae60a22af1a7c () is no longer primary of shard bf9e5938665df38e33645d39b737d80ba8f79d1b; removed all 0 slot(s) it used to own
+7104| 7:S 07 Dec 2026 06:34:16.600 * Node b9f43ca2e664f59eb067ce04d63ae60a22af1a7c () is now part of shard 0bf1ab9d2e31894643949368239084795c4515a9
+7104| 7:S 07 Dec 2026 06:34:16.600 * Node b9f43ca2e664f59eb067ce04d63ae60a22af1a7c () is now a replica of node 9db85b6ff6f344e4554968d9047f16402951494a () in shard 0bf1ab9d2e31894643949368239084795c4515a9
+7104| 7:S 07 Dec 2026 06:34:21.870 * Full resync from primary: 0a5578722a3bbf667ea130d728b2e7336c08e5b6:0
+7104| 7:S 07 Dec 2026 06:34:21.871 * Replica main thread creating Bio thread to save RDB to disk
+7104| 7:S 07 Dec 2026 06:34:21.872 * Replica bio thread: PRIMARY <-> REPLICA sync: receiving streamed RDB from primary with EOF to disk
+7104| 7:S 07 Dec 2026 06:34:21.872 * Replica bio thread: Done downloading RDB
+7104| 7:S 07 Dec 2026 06:34:22.672 * Replica main thread detected RDB download completion in Bio thread
+7104| 7:S 07 Dec 2026 06:34:22.672 * Loading the RDB and finalizing primary-replica sync...
+7104| 7:S 07 Dec 2026 06:34:22.680 * PRIMARY <-> REPLICA sync: Flushing old data
+7104| 7:S 07 Dec 2026 06:34:22.680 * PRIMARY <-> REPLICA sync: Loading DB in memory
+7104| 7:S 07 Dec 2026 06:34:22.680 * Cleaning slot migration log in anticipation of a load operation.
+7104| 7:S 07 Dec 2026 06:34:22.680 * Loading RDB produced by Valkey version 9.0.6
+7104| 7:S 07 Dec 2026 06:34:22.680 * RDB age 1 seconds
+7104| 7:S 07 Dec 2026 06:34:22.680 * RDB memory usage when created 2.83 Mb
+7104| 7:S 07 Dec 2026 06:34:22.680 * Done loading RDB, keys loaded: 0, keys expired: 0.
+7104| 7:S 07 Dec 2026 06:34:22.681 * PRIMARY <-> REPLICA sync: Finished with success
+7104| 7:S 07 Dec 2026 06:34:36.100 * NODE 9db85b6ff6f344e4554968d9047f16402951494a () possibly failing.
+7104| 7:S 07 Dec 2026 06:34:36.489 * FAIL message received from 04f758889b6bcdcd7718c53974e893330efdbc21 () about 9db85b6ff6f344e4554968d9047f16402951494a ()
+7104| 7:S 07 Dec 2026 06:34:36.489 # Cluster state changed: fail
+7104| 7:S 07 Dec 2026 06:34:36.489 # Cluster is currently down: At least one hash slot is not served by any available node. Please check the 'cluster-require-full-coverage' configuration.
+7104| 7:S 07 Dec 2026 06:34:36.752 * Reconfiguring node b9f43ca2e664f59eb067ce04d63ae60a22af1a7c () as primary for shard 0bf1ab9d2e31894643949368239084795c4515a9
+7104| 7:S 07 Dec 2026 06:34:36.752 * Mismatch in topology information for sender node b9f43ca2e664f59eb067ce04d63ae60a22af1a7c () in shard 0bf1ab9d2e31894643949368239084795c4515a9
+7104| 7:S 07 Dec 2026 06:34:36.753 * Cluster state changed: ok
+7104| 7:S 07 Dec 2026 06:34:41.082 * Mismatch in topology information for sender node 9db85b6ff6f344e4554968d9047f16402951494a () in shard 0bf1ab9d2e31894643949368239084795c4515a9
+7104| 7:S 07 Dec 2026 06:34:41.089 * Node 9db85b6ff6f344e4554968d9047f16402951494a () is now a replica of node b9f43ca2e664f59eb067ce04d63ae60a22af1a7c () in shard 0bf1ab9d2e31894643949368239084795c4515a9
+7104| 7:S 07 Dec 2026 06:34:41.146 * Clear FAIL state for node 9db85b6ff6f344e4554968d9047f16402951494a (): replica is reachable again.
+7105| 7:M 07 Dec 2026 06:34:14.033 # WARNING Memory overcommit must be enabled! Without it, a background save or replication may fail under low memory condition. Being disabled, it can also cause failures without low memory condition, see https://github.com/jemalloc/jemalloc/issues/1328. To fix this issue add 'vm.overcommit_memory = 1' to /etc/sysctl.conf and then reboot or run the command 'sysctl vm.overcommit_memory=1' for this to take effect.
+7105| 7:M 07 Dec 2026 06:34:14.033 * oO0OoO0OoO0Oo Valkey is starting oO0OoO0OoO0Oo
+7105| 7:M 07 Dec 2026 06:34:14.033 * Valkey version=9.0.6, bits=64, commit=00000000, modified=0, pid=7, just started
+7105| 7:M 07 Dec 2026 06:34:14.033 * Configuration loaded
+7105| 7:M 07 Dec 2026 06:34:14.034 * Increased maximum number of open files to 10032 (it was originally set to 1024).
+7105| 7:M 07 Dec 2026 06:34:14.034 * monotonic clock: POSIX clock_gettime
+7105| 7:M 07 Dec 2026 06:34:14.035 * Running mode=cluster, port=7105.
+7105| 7:M 07 Dec 2026 06:34:14.035 * No cluster configuration found, I'm 583777e6e5864fb944741f455f6a3e034d18041c
+7105| 7:M 07 Dec 2026 06:34:14.042 * Server initialized
+7105| 7:M 07 Dec 2026 06:34:14.042 * Ready to accept connections tcp
+7105| 7:M 07 Dec 2026 06:34:14.570 * configEpoch set to 5 via CLUSTER SET-CONFIG-EPOCH
+7105| 7:M 07 Dec 2026 06:34:14.573 * Cluster meet 127.0.0.1:7101 (user request from 'id=4 addr=127.0.0.1:57712 laddr=127.0.0.1:7105 fd=11 name=*redacted* user=*redacted* lib-name= lib-ver=').
+7105| 7:M 07 Dec 2026 06:34:14.721 * Successfully completed handshake with 9db85b6ff6f344e4554968d9047f16402951494a ()
+7105| 7:M 07 Dec 2026 06:34:14.721 * Mismatch in topology information for sender node 9db85b6ff6f344e4554968d9047f16402951494a () in shard d4ba51d8f85c50c401d9fc336199420c292e2e25
+7105| 7:M 07 Dec 2026 06:34:15.050 * Mismatch in topology information for sender node 04f758889b6bcdcd7718c53974e893330efdbc21 () in shard 17a0662e99bd08d854eae2e4a483f6d26f27c587
+7105| 7:M 07 Dec 2026 06:34:15.057 * Mismatch in topology information for sender node a5ee4e8860f1a5448f4a5fc477f9a7fd95728c37 () in shard 2d485b2bea6f6e84400d19a1ae445c694c289155
+7105| 7:M 07 Dec 2026 06:34:16.055 * Cluster state changed: ok
+7105| 7:M 07 Dec 2026 06:34:16.580 * Node 584d8152eb5e18446d155f3e3e2f99e42eb79720 () is no longer primary of shard c573a6e9d95bdd04da6706663c610f19dd1535d2; removed all 0 slot(s) it used to own
+7105| 7:M 07 Dec 2026 06:34:16.580 * Node 584d8152eb5e18446d155f3e3e2f99e42eb79720 () is now part of shard a5b467e6b4f02b082d7d8fa76610130074809b8c
+7105| 7:M 07 Dec 2026 06:34:16.580 * Node 584d8152eb5e18446d155f3e3e2f99e42eb79720 () is now a replica of node 04f758889b6bcdcd7718c53974e893330efdbc21 () in shard a5b467e6b4f02b082d7d8fa76610130074809b8c
+7105| 7:S 07 Dec 2026 06:34:16.580 * Connecting to PRIMARY 127.0.0.1:7103
+7105| 7:S 07 Dec 2026 06:34:16.580 * PRIMARY <-> REPLICA sync started
+7105| 7:S 07 Dec 2026 06:34:16.590 * Non blocking connect for SYNC fired the event.
+7105| 7:S 07 Dec 2026 06:34:16.590 * Primary replied to PING, replication can continue...
+7105| 7:S 07 Dec 2026 06:34:16.600 * Partial resynchronization not possible (no cached primary)
+7105| 7:S 07 Dec 2026 06:34:16.600 * Node b9f43ca2e664f59eb067ce04d63ae60a22af1a7c () is no longer primary of shard bf9e5938665df38e33645d39b737d80ba8f79d1b; removed all 0 slot(s) it used to own
+7105| 7:S 07 Dec 2026 06:34:16.600 * Node b9f43ca2e664f59eb067ce04d63ae60a22af1a7c () is now part of shard 0bf1ab9d2e31894643949368239084795c4515a9
+7105| 7:S 07 Dec 2026 06:34:16.600 * Node b9f43ca2e664f59eb067ce04d63ae60a22af1a7c () is now a replica of node 9db85b6ff6f344e4554968d9047f16402951494a () in shard 0bf1ab9d2e31894643949368239084795c4515a9
+7105| 7:S 07 Dec 2026 06:34:21.463 * Full resync from primary: f49ad8352f2670548fbf981bf996cea3059e1765:0
+7105| 7:S 07 Dec 2026 06:34:21.464 * Replica main thread creating Bio thread to save RDB to disk
+7105| 7:S 07 Dec 2026 06:34:21.465 * Replica bio thread: PRIMARY <-> REPLICA sync: receiving streamed RDB from primary with EOF to disk
+7105| 7:S 07 Dec 2026 06:34:21.465 * Replica bio thread: Done downloading RDB
+7105| 7:S 07 Dec 2026 06:34:22.094 * Replica main thread detected RDB download completion in Bio thread
+7105| 7:S 07 Dec 2026 06:34:22.094 * Loading the RDB and finalizing primary-replica sync...
+7105| 7:S 07 Dec 2026 06:34:22.102 * PRIMARY <-> REPLICA sync: Flushing old data
+7105| 7:S 07 Dec 2026 06:34:22.102 * PRIMARY <-> REPLICA sync: Loading DB in memory
+7105| 7:S 07 Dec 2026 06:34:22.102 * Cleaning slot migration log in anticipation of a load operation.
+7105| 7:S 07 Dec 2026 06:34:22.103 * Loading RDB produced by Valkey version 9.0.6
+7105| 7:S 07 Dec 2026 06:34:22.103 * RDB age 1 seconds
+7105| 7:S 07 Dec 2026 06:34:22.103 * RDB memory usage when created 2.83 Mb
+7105| 7:S 07 Dec 2026 06:34:22.103 * Done loading RDB, keys loaded: 0, keys expired: 0.
+7105| 7:S 07 Dec 2026 06:34:22.103 * PRIMARY <-> REPLICA sync: Finished with success
+7105| 7:S 07 Dec 2026 06:34:35.825 * NODE 9db85b6ff6f344e4554968d9047f16402951494a () possibly failing.
+7105| 7:S 07 Dec 2026 06:34:36.489 * FAIL message received from 04f758889b6bcdcd7718c53974e893330efdbc21 () about 9db85b6ff6f344e4554968d9047f16402951494a ()
+7105| 7:S 07 Dec 2026 06:34:36.489 # Cluster state changed: fail
+7105| 7:S 07 Dec 2026 06:34:36.489 # Cluster is currently down: At least one hash slot is not served by any available node. Please check the 'cluster-require-full-coverage' configuration.
+7105| 7:S 07 Dec 2026 06:34:36.752 * Reconfiguring node b9f43ca2e664f59eb067ce04d63ae60a22af1a7c () as primary for shard 0bf1ab9d2e31894643949368239084795c4515a9
+7105| 7:S 07 Dec 2026 06:34:36.752 * Mismatch in topology information for sender node b9f43ca2e664f59eb067ce04d63ae60a22af1a7c () in shard 0bf1ab9d2e31894643949368239084795c4515a9
+7105| 7:S 07 Dec 2026 06:34:36.753 * Cluster state changed: ok
+7105| 7:S 07 Dec 2026 06:34:41.081 * Mismatch in topology information for sender node 9db85b6ff6f344e4554968d9047f16402951494a () in shard 0bf1ab9d2e31894643949368239084795c4515a9
+7105| 7:S 07 Dec 2026 06:34:41.089 * Node 9db85b6ff6f344e4554968d9047f16402951494a () is now a replica of node b9f43ca2e664f59eb067ce04d63ae60a22af1a7c () in shard 0bf1ab9d2e31894643949368239084795c4515a9
+7105| 7:S 07 Dec 2026 06:34:41.175 * Clear FAIL state for node 9db85b6ff6f344e4554968d9047f16402951494a (): replica is reachable again.
+7106| 7:M 07 Dec 2026 06:34:14.239 # WARNING Memory overcommit must be enabled! Without it, a background save or replication may fail under low memory condition. Being disabled, it can also cause failures without low memory condition, see https://github.com/jemalloc/jemalloc/issues/1328. To fix this issue add 'vm.overcommit_memory = 1' to /etc/sysctl.conf and then reboot or run the command 'sysctl vm.overcommit_memory=1' for this to take effect.
+7106| 7:M 07 Dec 2026 06:34:14.239 * oO0OoO0OoO0Oo Valkey is starting oO0OoO0OoO0Oo
+7106| 7:M 07 Dec 2026 06:34:14.239 * Valkey version=9.0.6, bits=64, commit=00000000, modified=0, pid=7, just started
+7106| 7:M 07 Dec 2026 06:34:14.239 * Configuration loaded
+7106| 7:M 07 Dec 2026 06:34:14.239 * Increased maximum number of open files to 10032 (it was originally set to 1024).
+7106| 7:M 07 Dec 2026 06:34:14.239 * monotonic clock: POSIX clock_gettime
+7106| 7:M 07 Dec 2026 06:34:14.239 * Running mode=cluster, port=7106.
+7106| 7:M 07 Dec 2026 06:34:14.240 * No cluster configuration found, I'm b9f43ca2e664f59eb067ce04d63ae60a22af1a7c
+7106| 7:M 07 Dec 2026 06:34:14.250 * Server initialized
+7106| 7:M 07 Dec 2026 06:34:14.250 * Ready to accept connections tcp
+7106| 7:M 07 Dec 2026 06:34:14.571 * configEpoch set to 6 via CLUSTER SET-CONFIG-EPOCH
+7106| 7:M 07 Dec 2026 06:34:14.573 * Cluster meet 127.0.0.1:7101 (user request from 'id=4 addr=127.0.0.1:53068 laddr=127.0.0.1:7106 fd=11 name=*redacted* user=*redacted* lib-name= lib-ver=').
+7106| 7:M 07 Dec 2026 06:34:14.721 * Successfully completed handshake with 9db85b6ff6f344e4554968d9047f16402951494a ()
+7106| 7:M 07 Dec 2026 06:34:14.721 * Mismatch in topology information for sender node 9db85b6ff6f344e4554968d9047f16402951494a () in shard c0f26e4e94d5cc66d9076817fe407e0857f4665e
+7106| 7:M 07 Dec 2026 06:34:15.263 * Mismatch in topology information for sender node a5ee4e8860f1a5448f4a5fc477f9a7fd95728c37 () in shard 0cf7afafeeec6cca5b9215e424af4af1fe119663
+7106| 7:M 07 Dec 2026 06:34:15.357 * Mismatch in topology information for sender node 04f758889b6bcdcd7718c53974e893330efdbc21 () in shard 5d9dbf65b1b1669c598da840101295837fc57aad
+7106| 7:M 07 Dec 2026 06:34:16.261 * Cluster state changed: ok
+7106| 7:M 07 Dec 2026 06:34:16.580 * Node 584d8152eb5e18446d155f3e3e2f99e42eb79720 () is no longer primary of shard c573a6e9d95bdd04da6706663c610f19dd1535d2; removed all 0 slot(s) it used to own
+7106| 7:M 07 Dec 2026 06:34:16.580 * Node 584d8152eb5e18446d155f3e3e2f99e42eb79720 () is now part of shard a5b467e6b4f02b082d7d8fa76610130074809b8c
+7106| 7:M 07 Dec 2026 06:34:16.580 * Node 584d8152eb5e18446d155f3e3e2f99e42eb79720 () is now a replica of node 04f758889b6bcdcd7718c53974e893330efdbc21 () in shard a5b467e6b4f02b082d7d8fa76610130074809b8c
+7106| 7:S 07 Dec 2026 06:34:16.590 * Connecting to PRIMARY 127.0.0.1:7101
+7106| 7:S 07 Dec 2026 06:34:16.590 * PRIMARY <-> REPLICA sync started
+7106| 7:S 07 Dec 2026 06:34:16.590 * Node 583777e6e5864fb944741f455f6a3e034d18041c () is no longer primary of shard dc47ac48db1bc35f41c86fd61f34fc9f49392392; removed all 0 slot(s) it used to own
+7106| 7:S 07 Dec 2026 06:34:16.590 * Node 583777e6e5864fb944741f455f6a3e034d18041c () is now part of shard 89b6a226c8686b98cac2b679079ddef188c188e8
+7106| 7:S 07 Dec 2026 06:34:16.590 * Node 583777e6e5864fb944741f455f6a3e034d18041c () is now a replica of node a5ee4e8860f1a5448f4a5fc477f9a7fd95728c37 () in shard 89b6a226c8686b98cac2b679079ddef188c188e8
+7106| 7:S 07 Dec 2026 06:34:16.600 * Non blocking connect for SYNC fired the event.
+7106| 7:S 07 Dec 2026 06:34:16.614 * Primary replied to PING, replication can continue...
+7106| 7:S 07 Dec 2026 06:34:16.614 * Partial resynchronization not possible (no cached primary)
+7106| 7:S 07 Dec 2026 06:34:21.261 * Full resync from primary: b5901f8f2eb7cacd3170852c2886c3ffe9c70ae2:0
+7106| 7:S 07 Dec 2026 06:34:21.262 * Replica main thread creating Bio thread to save RDB to disk
+7106| 7:S 07 Dec 2026 06:34:21.262 * Replica bio thread: PRIMARY <-> REPLICA sync: receiving streamed RDB from primary with EOF to disk
+7106| 7:S 07 Dec 2026 06:34:21.262 * Replica bio thread: Done downloading RDB
+7106| 7:S 07 Dec 2026 06:34:21.284 * Replica main thread detected RDB download completion in Bio thread
+7106| 7:S 07 Dec 2026 06:34:21.284 * Loading the RDB and finalizing primary-replica sync...
+7106| 7:S 07 Dec 2026 06:34:21.293 * PRIMARY <-> REPLICA sync: Flushing old data
+7106| 7:S 07 Dec 2026 06:34:21.293 * PRIMARY <-> REPLICA sync: Loading DB in memory
+7106| 7:S 07 Dec 2026 06:34:21.293 * Cleaning slot migration log in anticipation of a load operation.
+7106| 7:S 07 Dec 2026 06:34:21.294 * Loading RDB produced by Valkey version 9.0.6
+7106| 7:S 07 Dec 2026 06:34:21.294 * RDB age 0 seconds
+7106| 7:S 07 Dec 2026 06:34:21.294 * RDB memory usage when created 2.81 Mb
+7106| 7:S 07 Dec 2026 06:34:21.294 * Done loading RDB, keys loaded: 0, keys expired: 0.
+7106| 7:S 07 Dec 2026 06:34:21.294 * PRIMARY <-> REPLICA sync: Finished with success
+7106| 7:S 07 Dec 2026 06:34:28.594 * Connection with primary lost.
+7106| 7:S 07 Dec 2026 06:34:28.594 * Caching the disconnected primary state.
+7106| 7:S 07 Dec 2026 06:34:28.594 * Reconnecting to PRIMARY 127.0.0.1:7101
+7106| 7:S 07 Dec 2026 06:34:28.594 * PRIMARY <-> REPLICA sync started
+7106| 7:S 07 Dec 2026 06:34:28.594 # Error condition on socket for SYNC: Connection reset by peer
+7106| 7:S 07 Dec 2026 06:34:29.334 * Connecting to PRIMARY 127.0.0.1:7101
+7106| 7:S 07 Dec 2026 06:34:29.334 * PRIMARY <-> REPLICA sync started
+7106| 7:S 07 Dec 2026 06:34:29.334 # Error condition on socket for SYNC: Connection refused
+7106| 7:S 07 Dec 2026 06:34:30.343 * Connecting to PRIMARY 127.0.0.1:7101
+7106| 7:S 07 Dec 2026 06:34:30.343 * PRIMARY <-> REPLICA sync started
+7106| 7:S 07 Dec 2026 06:34:30.343 # Error condition on socket for SYNC: Connection refused
+7106| 7:S 07 Dec 2026 06:34:31.352 * Connecting to PRIMARY 127.0.0.1:7101
+7106| 7:S 07 Dec 2026 06:34:31.352 * PRIMARY <-> REPLICA sync started
+7106| 7:S 07 Dec 2026 06:34:31.352 # Error condition on socket for SYNC: Connection refused
+7106| 7:S 07 Dec 2026 06:34:32.362 * Connecting to PRIMARY 127.0.0.1:7101
+7106| 7:S 07 Dec 2026 06:34:32.362 * PRIMARY <-> REPLICA sync started
+7106| 7:S 07 Dec 2026 06:34:32.362 # Error condition on socket for SYNC: Connection refused
+7106| 7:S 07 Dec 2026 06:34:33.371 * Connecting to PRIMARY 127.0.0.1:7101
+7106| 7:S 07 Dec 2026 06:34:33.371 * PRIMARY <-> REPLICA sync started
+7106| 7:S 07 Dec 2026 06:34:33.371 # Error condition on socket for SYNC: Connection refused
+7106| 7:S 07 Dec 2026 06:34:33.977 * NODE 9db85b6ff6f344e4554968d9047f16402951494a () possibly failing.
+7106| 7:S 07 Dec 2026 06:34:34.381 * Connecting to PRIMARY 127.0.0.1:7101
+7106| 7:S 07 Dec 2026 06:34:34.381 * PRIMARY <-> REPLICA sync started
+7106| 7:S 07 Dec 2026 06:34:34.381 # Error condition on socket for SYNC: Connection refused
+7106| 7:S 07 Dec 2026 06:34:35.389 * Connecting to PRIMARY 127.0.0.1:7101
+7106| 7:S 07 Dec 2026 06:34:35.389 * PRIMARY <-> REPLICA sync started
+7106| 7:S 07 Dec 2026 06:34:35.389 # Error condition on socket for SYNC: Connection refused
+7106| 7:S 07 Dec 2026 06:34:36.399 * Connecting to PRIMARY 127.0.0.1:7101
+7106| 7:S 07 Dec 2026 06:34:36.399 * PRIMARY <-> REPLICA sync started
+7106| 7:S 07 Dec 2026 06:34:36.400 # Error condition on socket for SYNC: Connection refused
+7106| 7:S 07 Dec 2026 06:34:36.489 * FAIL message received from 04f758889b6bcdcd7718c53974e893330efdbc21 () about 9db85b6ff6f344e4554968d9047f16402951494a ()
+7106| 7:S 07 Dec 2026 06:34:36.489 # Cluster state changed: fail
+7106| 7:S 07 Dec 2026 06:34:36.489 # Cluster is currently down: At least one hash slot is not served by any available node. Please check the 'cluster-require-full-coverage' configuration.
+7106| 7:S 07 Dec 2026 06:34:36.489 * Start of election delayed for 200 milliseconds (rank #0, primary rank #0, offset 53948106).
+7106| 7:S 07 Dec 2026 06:34:36.501 * Currently unable to failover: Waiting the delay before I can start a new failover.
+7106| 7:S 07 Dec 2026 06:34:36.702 * Starting a failover election for epoch 7, node config epoch is 1
+7106| 7:S 07 Dec 2026 06:34:36.716 * Currently unable to failover: Waiting for votes, but majority still not reached.
+7106| 7:S 07 Dec 2026 06:34:36.716 * Needed quorum: 2. Number of votes received so far: 1
+7106| 7:S 07 Dec 2026 06:34:36.716 * Failover election won: I'm the new primary.
+7106| 7:S 07 Dec 2026 06:34:36.716 * configEpoch set to 7 after successful failover
+7106| 7:S 07 Dec 2026 06:34:36.716 * Setting myself to primary in shard 0bf1ab9d2e31894643949368239084795c4515a9 after failover; my old primary is 9db85b6ff6f344e4554968d9047f16402951494a ()
+7106| 7:S 07 Dec 2026 06:34:36.716 * Reconfiguring node b9f43ca2e664f59eb067ce04d63ae60a22af1a7c () as primary for shard 0bf1ab9d2e31894643949368239084795c4515a9
+7106| 7:M 07 Dec 2026 06:34:36.716 * Discarding previously cached primary state.
+7106| 7:M 07 Dec 2026 06:34:36.716 * Setting secondary replication ID to b5901f8f2eb7cacd3170852c2886c3ffe9c70ae2, valid up to offset: 53948107. New replication ID is 8ad763feec82447c0845b505495cb4406527ba12
+7106| 7:M 07 Dec 2026 06:34:36.716 * Cluster state changed: ok
+7106| 7:M 07 Dec 2026 06:34:41.082 * Mismatch in topology information for sender node 9db85b6ff6f344e4554968d9047f16402951494a () in shard 0bf1ab9d2e31894643949368239084795c4515a9
+7106| 7:M 07 Dec 2026 06:34:41.089 * Node 9db85b6ff6f344e4554968d9047f16402951494a () is now a replica of node b9f43ca2e664f59eb067ce04d63ae60a22af1a7c () in shard 0bf1ab9d2e31894643949368239084795c4515a9
+7106| 7:M 07 Dec 2026 06:34:41.097 * Replica 127.0.0.1:7101 asks for synchronization
+7106| 7:M 07 Dec 2026 06:34:41.097 * Partial resynchronization not accepted: Replication ID mismatch (Replica asked for '08773aa6bf12073808e9369f76cbb9c4dbfd2c86', my replication IDs are '8ad763feec82447c0845b505495cb4406527ba12' and 'b5901f8f2eb7cacd3170852c2886c3ffe9c70ae2')
+7106| 7:M 07 Dec 2026 06:34:41.097 * Delay next BGSAVE for diskless SYNC
+7106| 7:M 07 Dec 2026 06:34:41.121 * Clear FAIL state for node 9db85b6ff6f344e4554968d9047f16402951494a (): replica is reachable again.
+7106| 7:M 07 Dec 2026 06:34:46.438 * Starting BGSAVE for SYNC with target: replicas sockets using: normal sync
+7106| 7:M 07 Dec 2026 06:34:46.439 * Background RDB transfer started by pid 19 to pipe through parent process
+7106| 19:C 07 Dec 2026 06:34:46.445 * Fork CoW for RDB: current 0 MB, peak 0 MB, average 0 MB
+7106| 7:M 07 Dec 2026 06:34:46.445 * Diskless rdb transfer, done reading from pipe, 1 replicas still up.
+7106| 7:M 07 Dec 2026 06:34:46.540 * Background RDB transfer terminated with success
+7106| 7:M 07 Dec 2026 06:34:46.540 * Streamed RDB transfer with replica 127.0.0.1:7101 succeeded (socket). Waiting for REPLCONF ACK from replica to enable streaming
+7106| 7:M 07 Dec 2026 06:34:46.540 * Synchronization with replica 127.0.0.1:7101 succeeded

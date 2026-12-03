@@ -1,0 +1,52 @@
+date:            2026-12-03T05:38:31+00:00
+host:            Linux 7.1.6-1rodete1-amd64, 24 CPUs, Docker version 29.8.0, build 88096ef
+valkey image:    valkey/valkey:9.0.6 valkey/valkey@sha256:63346cb24a61221e76bdf41acce99b3968a9fa83d8122144deab45394b27b4f2
+valkey server:   Valkey server v=9.0.6 sha=00000000:0 malloc=jemalloc-5.3.0 bits=64 build=1f17d480abe8beb6
+haproxy image:   haproxy@sha256:254e6370f01cd654e0744edf607c67f33777c1b6a9dc0d4b28bcba7171460122
+go:              go version go1.27.4 linux/amd64
+
+
+bench/bin/bench-*:  
+
+queue at start (queues/r7.txt):
+# The PR after its fourth review (r7: a MOVED reply routes its slot, ASK schedules no refresh, ShardsRefreshInterval
+# caps the delay of a lazy refresh; the refresh timing and the singleflight changes removed) against main 215a50d.
+# r7 is the PR merged into main 215a50d. bmain / b7 are the same builds with emulate-1000-nodes-main.patch.
+# <scenario> <label> <round> <timeout_s> <bench command and flags...>
+smart-planned main 1 150 bench-ar/bin/bench-m2 -fail-kind planned -duration 20s
+smart-planned r7 1 150 bench-ar/bin/bench-r7 -fail-kind planned -duration 20s
+smart-kill main 1 150 bench-ar/bin/bench-m2 -fail-mode kill -fail-seconds 12 -fail-hold 0 -duration 25s
+smart-kill r7 1 150 bench-ar/bin/bench-r7 -fail-mode kill -fail-seconds 12 -fail-hold 0 -duration 25s
+smart-migrate main 1 180 bench-ar/bin/bench-m2 -fail-kind migrate -migrate-slots 0-199 -key-slots 0-199 -after-migrate 10s -duration 60s -errorstats-poll 20ms
+smart-migrate r7 1 180 bench-ar/bin/bench-r7 -fail-kind migrate -migrate-slots 0-199 -key-slots 0-199 -after-migrate 10s -duration 60s -errorstats-poll 20ms
+smart-big-kill bmain 1 200 bench-ar/bin/bench-m2big -fail-mode kill -fail-seconds 30 -fail-hold 0 -duration 50s
+smart-big-kill b7 1 200 bench-ar/bin/bench-r7big -fail-mode kill -fail-seconds 30 -fail-hold 0 -duration 50s
+smart-big-kill1s bmain 1 200 bench-ar/bin/bench-m2big -fail-mode kill -fail-seconds 30 -fail-hold 0 -duration 50s -shards-refresh 1s
+smart-big-kill1s b7 1 200 bench-ar/bin/bench-r7big -fail-mode kill -fail-seconds 30 -fail-hold 0 -duration 50s -shards-refresh 1s
+smart-pause main 1 150 bench-ar/bin/bench-m2 -fail-mode pause -fail-seconds 12 -fail-hold 0 -duration 30s
+smart-pause r7 1 150 bench-ar/bin/bench-r7 -fail-mode pause -fail-seconds 12 -fail-hold 0 -duration 30s
+smart-idle-kill main 1 180 bench-ar/bin/bench-m2 -fail-mode kill -fail-seconds 30 -fail-hold 0 -fail-at 5s -idle-from 4s -idle-until 22s -duration 30s -shards-refresh 0s
+smart-idle-kill r7 1 180 bench-ar/bin/bench-r7 -fail-mode kill -fail-seconds 30 -fail-hold 0 -fail-at 5s -idle-from 4s -idle-until 22s -duration 30s -shards-refresh 0s
+smart-big-steady bmain 1 120 bench-ar/bin/bench-m2big -shards-refresh 1s -no-fail -duration 20s
+smart-big-steady b7 1 120 bench-ar/bin/bench-r7big -shards-refresh 1s -no-fail -duration 20s
+steady main 1 120 bench-ar/bin/bench-m2 -no-fail -duration 20s
+steady r7 1 120 bench-ar/bin/bench-r7 -no-fail -duration 20s
+smart-planned r7 2 150 bench-ar/bin/bench-r7 -fail-kind planned -duration 20s
+smart-planned main 2 150 bench-ar/bin/bench-m2 -fail-kind planned -duration 20s
+smart-kill r7 2 150 bench-ar/bin/bench-r7 -fail-mode kill -fail-seconds 12 -fail-hold 0 -duration 25s
+smart-kill main 2 150 bench-ar/bin/bench-m2 -fail-mode kill -fail-seconds 12 -fail-hold 0 -duration 25s
+smart-migrate r7 2 180 bench-ar/bin/bench-r7 -fail-kind migrate -migrate-slots 0-199 -key-slots 0-199 -after-migrate 10s -duration 60s -errorstats-poll 20ms
+smart-migrate main 2 180 bench-ar/bin/bench-m2 -fail-kind migrate -migrate-slots 0-199 -key-slots 0-199 -after-migrate 10s -duration 60s -errorstats-poll 20ms
+smart-big-kill b7 2 200 bench-ar/bin/bench-r7big -fail-mode kill -fail-seconds 30 -fail-hold 0 -duration 50s
+smart-big-kill bmain 2 200 bench-ar/bin/bench-m2big -fail-mode kill -fail-seconds 30 -fail-hold 0 -duration 50s
+smart-big-kill1s b7 2 200 bench-ar/bin/bench-r7big -fail-mode kill -fail-seconds 30 -fail-hold 0 -duration 50s -shards-refresh 1s
+smart-big-kill1s bmain 2 200 bench-ar/bin/bench-m2big -fail-mode kill -fail-seconds 30 -fail-hold 0 -duration 50s -shards-refresh 1s
+smart-pause r7 2 150 bench-ar/bin/bench-r7 -fail-mode pause -fail-seconds 12 -fail-hold 0 -duration 30s
+smart-pause main 2 150 bench-ar/bin/bench-m2 -fail-mode pause -fail-seconds 12 -fail-hold 0 -duration 30s
+smart-idle-kill r7 2 180 bench-ar/bin/bench-r7 -fail-mode kill -fail-seconds 30 -fail-hold 0 -fail-at 5s -idle-from 4s -idle-until 22s -duration 30s -shards-refresh 0s
+smart-idle-kill main 2 180 bench-ar/bin/bench-m2 -fail-mode kill -fail-seconds 30 -fail-hold 0 -fail-at 5s -idle-from 4s -idle-until 22s -duration 30s -shards-refresh 0s
+smart-planned main 3 150 bench-ar/bin/bench-m2 -fail-kind planned -duration 20s
+smart-planned r7 3 150 bench-ar/bin/bench-r7 -fail-kind planned -duration 20s
+smart-kill main 3 150 bench-ar/bin/bench-m2 -fail-mode kill -fail-seconds 12 -fail-hold 0 -duration 25s
+smart-kill r7 3 150 bench-ar/bin/bench-r7 -fail-mode kill -fail-seconds 12 -fail-hold 0 -duration 25s
+

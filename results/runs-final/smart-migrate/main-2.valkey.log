@@ -1,0 +1,475 @@
+7101| 7:M 07 Dec 2026 06:49:53.493 # WARNING Memory overcommit must be enabled! Without it, a background save or replication may fail under low memory condition. Being disabled, it can also cause failures without low memory condition, see https://github.com/jemalloc/jemalloc/issues/1328. To fix this issue add 'vm.overcommit_memory = 1' to /etc/sysctl.conf and then reboot or run the command 'sysctl vm.overcommit_memory=1' for this to take effect.
+7101| 7:M 07 Dec 2026 06:49:53.493 * oO0OoO0OoO0Oo Valkey is starting oO0OoO0OoO0Oo
+7101| 7:M 07 Dec 2026 06:49:53.493 * Valkey version=9.0.6, bits=64, commit=00000000, modified=0, pid=7, just started
+7101| 7:M 07 Dec 2026 06:49:53.493 * Configuration loaded
+7101| 7:M 07 Dec 2026 06:49:53.493 * Increased maximum number of open files to 10032 (it was originally set to 1024).
+7101| 7:M 07 Dec 2026 06:49:53.493 * monotonic clock: POSIX clock_gettime
+7101| 7:M 07 Dec 2026 06:49:53.494 * Running mode=cluster, port=7101.
+7101| 7:M 07 Dec 2026 06:49:53.494 * No cluster configuration found, I'm 1c4ce798e5a48f286ff2e46aecd46f5afbc0708b
+7101| 7:M 07 Dec 2026 06:49:53.503 * Server initialized
+7101| 7:M 07 Dec 2026 06:49:53.503 * Ready to accept connections tcp
+7101| 7:M 07 Dec 2026 06:49:54.032 * configEpoch set to 1 via CLUSTER SET-CONFIG-EPOCH
+7101| 7:M 07 Dec 2026 06:49:54.572 * Mismatch in topology information for sender node 2ea7e56539b4aefd36556bfe87f363b495670774 () in shard d61958c6ed0f835df2a3f22b07e806f653b6fbe3
+7101| 7:M 07 Dec 2026 06:49:54.990 * Mismatch in topology information for sender node a4543f2b4adf1887d3d6c6236923d56a88e3bd8a () in shard 81e687302de921804052b62700a6571527bff836
+7101| 7:M 07 Dec 2026 06:49:55.518 * Cluster state changed: ok
+7101| 7:M 07 Dec 2026 06:49:56.044 * Node c9a9f5caf7f34ce0b5d3613f1c4db69dbe8d359f () is no longer primary of shard fd49f70c48acd76b7276e00bc06fc68f3e10eb69; removed all 0 slot(s) it used to own
+7101| 7:M 07 Dec 2026 06:49:56.044 * Node c9a9f5caf7f34ce0b5d3613f1c4db69dbe8d359f () is now part of shard 0e3b8f15a21db5a41080fef4684c0b05d14d6b1c
+7101| 7:M 07 Dec 2026 06:49:56.044 * Node c9a9f5caf7f34ce0b5d3613f1c4db69dbe8d359f () is now a replica of node 2ea7e56539b4aefd36556bfe87f363b495670774 () in shard 0e3b8f15a21db5a41080fef4684c0b05d14d6b1c
+7101| 7:M 07 Dec 2026 06:49:56.054 * Node 00404e472dfcaffc72f3702b3fe4d24204955237 () is no longer primary of shard 482d9d580f823c0496127c51f5c5a98e762fd83d; removed all 0 slot(s) it used to own
+7101| 7:M 07 Dec 2026 06:49:56.054 * Node 00404e472dfcaffc72f3702b3fe4d24204955237 () is now part of shard 44ac6f01ec9024143cfe854a5cad274684469cb4
+7101| 7:M 07 Dec 2026 06:49:56.054 * Node 00404e472dfcaffc72f3702b3fe4d24204955237 () is now a replica of node a4543f2b4adf1887d3d6c6236923d56a88e3bd8a () in shard 44ac6f01ec9024143cfe854a5cad274684469cb4
+7101| 7:M 07 Dec 2026 06:49:56.064 * Node 57171deb539806da06e349fac4f32077fd9f9bbf () is no longer primary of shard bbcd05b156162633b0eb03263f9bd6bdc7916683; removed all 0 slot(s) it used to own
+7101| 7:M 07 Dec 2026 06:49:56.064 * Node 57171deb539806da06e349fac4f32077fd9f9bbf () is now part of shard 7daa4af641c04f933f36d5529409c78dc060a3e0
+7101| 7:M 07 Dec 2026 06:49:56.064 * Node 57171deb539806da06e349fac4f32077fd9f9bbf () is now a replica of node 1c4ce798e5a48f286ff2e46aecd46f5afbc0708b () in shard 7daa4af641c04f933f36d5529409c78dc060a3e0
+7101| 7:M 07 Dec 2026 06:49:56.072 * Replica 127.0.0.1:7106 asks for synchronization
+7101| 7:M 07 Dec 2026 06:49:56.072 * Full resync requested by replica 127.0.0.1:7106
+7101| 7:M 07 Dec 2026 06:49:56.072 * Replication backlog created, my new replication IDs are 'ce17564f1c73a6ef37aa67bf43597dc354255a7e' and '0000000000000000000000000000000000000000'
+7101| 7:M 07 Dec 2026 06:49:56.072 * Delay next BGSAVE for diskless SYNC
+7101| 7:M 07 Dec 2026 06:50:01.554 * Starting BGSAVE for SYNC with target: replicas sockets using: normal sync
+7101| 7:M 07 Dec 2026 06:50:01.555 * Background RDB transfer started by pid 17 to pipe through parent process
+7101| 17:C 07 Dec 2026 06:50:01.557 * Fork CoW for RDB: current 0 MB, peak 0 MB, average 0 MB
+7101| 7:M 07 Dec 2026 06:50:01.557 * Diskless rdb transfer, done reading from pipe, 1 replicas still up.
+7101| 7:M 07 Dec 2026 06:50:01.656 * Background RDB transfer terminated with success
+7101| 7:M 07 Dec 2026 06:50:01.656 * Streamed RDB transfer with replica 127.0.0.1:7106 succeeded (socket). Waiting for REPLCONF ACK from replica to enable streaming
+7101| 7:M 07 Dec 2026 06:50:01.656 * Synchronization with replica 127.0.0.1:7106 succeeded
+7101| 7:M 07 Dec 2026 06:50:08.051 * Slot migration initiated through CLUSTER MIGRATESLOTS command: {name: 58609584d4f024cf07b5051d80773e0771791abc, operation: export, target_node_id: a4543f2b4adf1887d3d6c6236923d56a88e3bd8a, slots: 0-199} (user request from 'id=71 addr=127.0.0.1:50958 laddr=127.0.0.1:7101 fd=25 name=*redacted* user=*redacted* lib-name= lib-ver=')
+7101| 7:M 07 Dec 2026 06:50:08.051 * Connecting slot migration {name: 58609584d4f024cf07b5051d80773e0771791abc, operation: export, target_node_id: a4543f2b4adf1887d3d6c6236923d56a88e3bd8a, slots: 0-199} (ip: 127.0.0.1, port 7103)
+7101| 7:M 07 Dec 2026 06:50:08.052 * Slot migration {name: 58609584d4f024cf07b5051d80773e0771791abc, operation: export, target_node_id: a4543f2b4adf1887d3d6c6236923d56a88e3bd8a, slots: 0-199} connection established.
+7101| 7:M 07 Dec 2026 06:50:08.052 * Slot migration {name: 58609584d4f024cf07b5051d80773e0771791abc, operation: export, target_node_id: a4543f2b4adf1887d3d6c6236923d56a88e3bd8a, slots: 0-199} state transition: connecting -> sending-establish-command
+7101| 7:M 07 Dec 2026 06:50:08.052 * Slot migration {name: 58609584d4f024cf07b5051d80773e0771791abc, operation: export, target_node_id: a4543f2b4adf1887d3d6c6236923d56a88e3bd8a, slots: 0-199} state transition: sending-establish-command -> reading-establish-response
+7101| 7:M 07 Dec 2026 06:50:08.052 * Slot migration {name: 58609584d4f024cf07b5051d80773e0771791abc, operation: export, target_node_id: a4543f2b4adf1887d3d6c6236923d56a88e3bd8a, slots: 0-199} state transition: reading-establish-response -> waiting-to-snapshot
+7101| 7:M 07 Dec 2026 06:50:08.081 * Beginning snapshot of slot migration {name: 58609584d4f024cf07b5051d80773e0771791abc, operation: export, target_node_id: a4543f2b4adf1887d3d6c6236923d56a88e3bd8a, slots: 0-199}.
+7101| 7:M 07 Dec 2026 06:50:08.082 * Started child process 18 for slot migration {name: 58609584d4f024cf07b5051d80773e0771791abc, operation: export, target_node_id: a4543f2b4adf1887d3d6c6236923d56a88e3bd8a, slots: 0-199}
+7101| 7:M 07 Dec 2026 06:50:08.082 * Slot migration {name: 58609584d4f024cf07b5051d80773e0771791abc, operation: export, target_node_id: a4543f2b4adf1887d3d6c6236923d56a88e3bd8a, slots: 0-199} state transition: waiting-to-snapshot -> snapshotting
+7101| 18:C 07 Dec 2026 06:50:08.086 * Fork CoW for Slot migration: current 0 MB, peak 0 MB, average 0 MB
+7101| 7:M 07 Dec 2026 06:50:08.129 * Slot migration {name: 58609584d4f024cf07b5051d80773e0771791abc, operation: export, target_node_id: a4543f2b4adf1887d3d6c6236923d56a88e3bd8a, slots: 0-199} state transition: snapshotting -> replicating
+7101| 7:M 07 Dec 2026 06:50:08.129 * Slot migration {name: 58609584d4f024cf07b5051d80773e0771791abc, operation: export, target_node_id: a4543f2b4adf1887d3d6c6236923d56a88e3bd8a, slots: 0-199} snapshot finished, starting streaming.
+7101| 7:M 07 Dec 2026 06:50:08.129 * Slot migration {name: 58609584d4f024cf07b5051d80773e0771791abc, operation: export, target_node_id: a4543f2b4adf1887d3d6c6236923d56a88e3bd8a, slots: 0-199} state transition: replicating -> waiting-to-pause
+7101| 7:M 07 Dec 2026 06:50:08.182 * Background SLOT MIGRATION transfer terminated with success
+7101| 7:M 07 Dec 2026 06:50:08.182 * Pausing writes (remaining_repl_size is 0) to allow slot migration {name: 58609584d4f024cf07b5051d80773e0771791abc, operation: export, target_node_id: a4543f2b4adf1887d3d6c6236923d56a88e3bd8a, slots: 0-199} to finalize failover.
+7101| 7:M 07 Dec 2026 06:50:08.182 * Slot migration {name: 58609584d4f024cf07b5051d80773e0771791abc, operation: export, target_node_id: a4543f2b4adf1887d3d6c6236923d56a88e3bd8a, slots: 0-199} state transition: waiting-to-pause -> failover-paused
+7101| 7:M 07 Dec 2026 06:50:08.191 * Slot migration {name: 58609584d4f024cf07b5051d80773e0771791abc, operation: export, target_node_id: a4543f2b4adf1887d3d6c6236923d56a88e3bd8a, slots: 0-199} state transition: failover-paused -> failover-granted
+7101| 7:M 07 Dec 2026 06:50:08.191 * Slot migration {name: 58609584d4f024cf07b5051d80773e0771791abc, operation: export, target_node_id: a4543f2b4adf1887d3d6c6236923d56a88e3bd8a, slots: 0-199} connection lost
+7101| 7:M 07 Dec 2026 06:50:08.200 * Mismatch in topology information for sender node a4543f2b4adf1887d3d6c6236923d56a88e3bd8a () in shard 44ac6f01ec9024143cfe854a5cad274684469cb4
+7101| 7:M 07 Dec 2026 06:50:08.201 * Slot range [0, 199] is migrated from node 1c4ce798e5a48f286ff2e46aecd46f5afbc0708b () in shard 7daa4af641c04f933f36d5529409c78dc060a3e0 to node a4543f2b4adf1887d3d6c6236923d56a88e3bd8a () in shard 44ac6f01ec9024143cfe854a5cad274684469cb4.
+7101| 7:M 07 Dec 2026 06:50:08.201 * Slot migration {name: 58609584d4f024cf07b5051d80773e0771791abc, operation: export, target_node_id: a4543f2b4adf1887d3d6c6236923d56a88e3bd8a, slots: 0-199} slots are now owned by target node.
+7101| 7:M 07 Dec 2026 06:50:08.201 * Slot migration {name: 58609584d4f024cf07b5051d80773e0771791abc, operation: export, target_node_id: a4543f2b4adf1887d3d6c6236923d56a88e3bd8a, slots: 0-199} state transition: failover-granted -> success
+7101| 7:M 07 Dec 2026 06:50:08.201 * Slot migration {name: 58609584d4f024cf07b5051d80773e0771791abc, operation: export, target_node_id: a4543f2b4adf1887d3d6c6236923d56a88e3bd8a, slots: 0-199} finished. State: success, Message: 
+7101| 7:M 07 Dec 2026 06:50:08.201 * Deleting keys in dirty slot 1 on node 1c4ce798e5a48f286ff2e46aecd46f5afbc0708b () in shard 7daa4af641c04f933f36d5529409c78dc060a3e0
+7101| 7:M 07 Dec 2026 06:50:08.201 * Deleting keys in dirty slot 2 on node 1c4ce798e5a48f286ff2e46aecd46f5afbc0708b () in shard 7daa4af641c04f933f36d5529409c78dc060a3e0
+7101| 7:M 07 Dec 2026 06:50:08.201 * Deleting keys in dirty slot 3 on node 1c4ce798e5a48f286ff2e46aecd46f5afbc0708b () in shard 7daa4af641c04f933f36d5529409c78dc060a3e0
+7101| 7:M 07 Dec 2026 06:50:08.201 * Deleting keys in dirty slot 4 on node 1c4ce798e5a48f286ff2e46aecd46f5afbc0708b () in shard 7daa4af641c04f933f36d5529409c78dc060a3e0
+7101| 7:M 07 Dec 2026 06:50:08.201 * Deleting keys in dirty slot 5 on node 1c4ce798e5a48f286ff2e46aecd46f5afbc0708b () in shard 7daa4af641c04f933f36d5529409c78dc060a3e0
+7101| 7:M 07 Dec 2026 06:50:08.201 * Deleting keys in dirty slot 6 on node 1c4ce798e5a48f286ff2e46aecd46f5afbc0708b () in shard 7daa4af641c04f933f36d5529409c78dc060a3e0
+7101| 7:M 07 Dec 2026 06:50:08.201 * Deleting keys in dirty slot 7 on node 1c4ce798e5a48f286ff2e46aecd46f5afbc0708b () in shard 7daa4af641c04f933f36d5529409c78dc060a3e0
+7101| 7:M 07 Dec 2026 06:50:08.201 * Deleting keys in dirty slot 8 on node 1c4ce798e5a48f286ff2e46aecd46f5afbc0708b () in shard 7daa4af641c04f933f36d5529409c78dc060a3e0
+7101| 7:M 07 Dec 2026 06:50:08.201 * Deleting keys in dirty slot 9 on node 1c4ce798e5a48f286ff2e46aecd46f5afbc0708b () in shard 7daa4af641c04f933f36d5529409c78dc060a3e0
+7101| 7:M 07 Dec 2026 06:50:08.201 * Deleting keys in dirty slot 10 on node 1c4ce798e5a48f286ff2e46aecd46f5afbc0708b () in shard 7daa4af641c04f933f36d5529409c78dc060a3e0
+7101| 7:M 07 Dec 2026 06:50:08.201 * Deleting keys in dirty slot 11 on node 1c4ce798e5a48f286ff2e46aecd46f5afbc0708b () in shard 7daa4af641c04f933f36d5529409c78dc060a3e0
+7101| 7:M 07 Dec 2026 06:50:08.201 * Deleting keys in dirty slot 12 on node 1c4ce798e5a48f286ff2e46aecd46f5afbc0708b () in shard 7daa4af641c04f933f36d5529409c78dc060a3e0
+7101| 7:M 07 Dec 2026 06:50:08.201 * Deleting keys in dirty slot 13 on node 1c4ce798e5a48f286ff2e46aecd46f5afbc0708b () in shard 7daa4af641c04f933f36d5529409c78dc060a3e0
+7101| 7:M 07 Dec 2026 06:50:08.201 * Deleting keys in dirty slot 14 on node 1c4ce798e5a48f286ff2e46aecd46f5afbc0708b () in shard 7daa4af641c04f933f36d5529409c78dc060a3e0
+7101| 7:M 07 Dec 2026 06:50:08.201 * Deleting keys in dirty slot 15 on node 1c4ce798e5a48f286ff2e46aecd46f5afbc0708b () in shard 7daa4af641c04f933f36d5529409c78dc060a3e0
+7101| 7:M 07 Dec 2026 06:50:08.201 * Deleting keys in dirty slot 16 on node 1c4ce798e5a48f286ff2e46aecd46f5afbc0708b () in shard 7daa4af641c04f933f36d5529409c78dc060a3e0
+7101| 7:M 07 Dec 2026 06:50:08.201 * Deleting keys in dirty slot 17 on node 1c4ce798e5a48f286ff2e46aecd46f5afbc0708b () in shard 7daa4af641c04f933f36d5529409c78dc060a3e0
+7101| 7:M 07 Dec 2026 06:50:08.201 * Deleting keys in dirty slot 18 on node 1c4ce798e5a48f286ff2e46aecd46f5afbc0708b () in shard 7daa4af641c04f933f36d5529409c78dc060a3e0
+7101| 7:M 07 Dec 2026 06:50:08.201 * Deleting keys in dirty slot 19 on node 1c4ce798e5a48f286ff2e46aecd46f5afbc0708b () in shard 7daa4af641c04f933f36d5529409c78dc060a3e0
+7101| 7:M 07 Dec 2026 06:50:08.201 * Deleting keys in dirty slot 20 on node 1c4ce798e5a48f286ff2e46aecd46f5afbc0708b () in shard 7daa4af641c04f933f36d5529409c78dc060a3e0
+7101| 7:M 07 Dec 2026 06:50:08.201 * Deleting keys in dirty slot 22 on node 1c4ce798e5a48f286ff2e46aecd46f5afbc0708b () in shard 7daa4af641c04f933f36d5529409c78dc060a3e0
+7101| 7:M 07 Dec 2026 06:50:08.201 * Deleting keys in dirty slot 23 on node 1c4ce798e5a48f286ff2e46aecd46f5afbc0708b () in shard 7daa4af641c04f933f36d5529409c78dc060a3e0
+7101| 7:M 07 Dec 2026 06:50:08.201 * Deleting keys in dirty slot 24 on node 1c4ce798e5a48f286ff2e46aecd46f5afbc0708b () in shard 7daa4af641c04f933f36d5529409c78dc060a3e0
+7101| 7:M 07 Dec 2026 06:50:08.201 * Deleting keys in dirty slot 25 on node 1c4ce798e5a48f286ff2e46aecd46f5afbc0708b () in shard 7daa4af641c04f933f36d5529409c78dc060a3e0
+7101| 7:M 07 Dec 2026 06:50:08.201 * Deleting keys in dirty slot 26 on node 1c4ce798e5a48f286ff2e46aecd46f5afbc0708b () in shard 7daa4af641c04f933f36d5529409c78dc060a3e0
+7101| 7:M 07 Dec 2026 06:50:08.201 * Deleting keys in dirty slot 27 on node 1c4ce798e5a48f286ff2e46aecd46f5afbc0708b () in shard 7daa4af641c04f933f36d5529409c78dc060a3e0
+7101| 7:M 07 Dec 2026 06:50:08.201 * Deleting keys in dirty slot 28 on node 1c4ce798e5a48f286ff2e46aecd46f5afbc0708b () in shard 7daa4af641c04f933f36d5529409c78dc060a3e0
+7101| 7:M 07 Dec 2026 06:50:08.201 * Deleting keys in dirty slot 29 on node 1c4ce798e5a48f286ff2e46aecd46f5afbc0708b () in shard 7daa4af641c04f933f36d5529409c78dc060a3e0
+7101| 7:M 07 Dec 2026 06:50:08.201 * Deleting keys in dirty slot 30 on node 1c4ce798e5a48f286ff2e46aecd46f5afbc0708b () in shard 7daa4af641c04f933f36d5529409c78dc060a3e0
+7101| 7:M 07 Dec 2026 06:50:08.201 * Deleting keys in dirty slot 31 on node 1c4ce798e5a48f286ff2e46aecd46f5afbc0708b () in shard 7daa4af641c04f933f36d5529409c78dc060a3e0
+7101| 7:M 07 Dec 2026 06:50:08.201 * Deleting keys in dirty slot 32 on node 1c4ce798e5a48f286ff2e46aecd46f5afbc0708b () in shard 7daa4af641c04f933f36d5529409c78dc060a3e0
+7101| 7:M 07 Dec 2026 06:50:08.201 * Deleting keys in dirty slot 33 on node 1c4ce798e5a48f286ff2e46aecd46f5afbc0708b () in shard 7daa4af641c04f933f36d5529409c78dc060a3e0
+7101| 7:M 07 Dec 2026 06:50:08.201 * Deleting keys in dirty slot 34 on node 1c4ce798e5a48f286ff2e46aecd46f5afbc0708b () in shard 7daa4af641c04f933f36d5529409c78dc060a3e0
+7101| 7:M 07 Dec 2026 06:50:08.201 * Deleting keys in dirty slot 35 on node 1c4ce798e5a48f286ff2e46aecd46f5afbc0708b () in shard 7daa4af641c04f933f36d5529409c78dc060a3e0
+7101| 7:M 07 Dec 2026 06:50:08.201 * Deleting keys in dirty slot 36 on node 1c4ce798e5a48f286ff2e46aecd46f5afbc0708b () in shard 7daa4af641c04f933f36d5529409c78dc060a3e0
+7101| 7:M 07 Dec 2026 06:50:08.201 * Deleting keys in dirty slot 37 on node 1c4ce798e5a48f286ff2e46aecd46f5afbc0708b () in shard 7daa4af641c04f933f36d5529409c78dc060a3e0
+7101| 7:M 07 Dec 2026 06:50:08.201 * Deleting keys in dirty slot 38 on node 1c4ce798e5a48f286ff2e46aecd46f5afbc0708b () in shard 7daa4af641c04f933f36d5529409c78dc060a3e0
+7101| 7:M 07 Dec 2026 06:50:08.201 * Deleting keys in dirty slot 40 on node 1c4ce798e5a48f286ff2e46aecd46f5afbc0708b () in shard 7daa4af641c04f933f36d5529409c78dc060a3e0
+7101| 7:M 07 Dec 2026 06:50:08.201 * Deleting keys in dirty slot 41 on node 1c4ce798e5a48f286ff2e46aecd46f5afbc0708b () in shard 7daa4af641c04f933f36d5529409c78dc060a3e0
+7101| 7:M 07 Dec 2026 06:50:08.201 * Deleting keys in dirty slot 42 on node 1c4ce798e5a48f286ff2e46aecd46f5afbc0708b () in shard 7daa4af641c04f933f36d5529409c78dc060a3e0
+7101| 7:M 07 Dec 2026 06:50:08.201 * Deleting keys in dirty slot 43 on node 1c4ce798e5a48f286ff2e46aecd46f5afbc0708b () in shard 7daa4af641c04f933f36d5529409c78dc060a3e0
+7101| 7:M 07 Dec 2026 06:50:08.201 * Deleting keys in dirty slot 44 on node 1c4ce798e5a48f286ff2e46aecd46f5afbc0708b () in shard 7daa4af641c04f933f36d5529409c78dc060a3e0
+7101| 7:M 07 Dec 2026 06:50:08.201 * Deleting keys in dirty slot 45 on node 1c4ce798e5a48f286ff2e46aecd46f5afbc0708b () in shard 7daa4af641c04f933f36d5529409c78dc060a3e0
+7101| 7:M 07 Dec 2026 06:50:08.201 * Deleting keys in dirty slot 46 on node 1c4ce798e5a48f286ff2e46aecd46f5afbc0708b () in shard 7daa4af641c04f933f36d5529409c78dc060a3e0
+7101| 7:M 07 Dec 2026 06:50:08.201 * Deleting keys in dirty slot 47 on node 1c4ce798e5a48f286ff2e46aecd46f5afbc0708b () in shard 7daa4af641c04f933f36d5529409c78dc060a3e0
+7101| 7:M 07 Dec 2026 06:50:08.201 * Deleting keys in dirty slot 48 on node 1c4ce798e5a48f286ff2e46aecd46f5afbc0708b () in shard 7daa4af641c04f933f36d5529409c78dc060a3e0
+7101| 7:M 07 Dec 2026 06:50:08.201 * Deleting keys in dirty slot 49 on node 1c4ce798e5a48f286ff2e46aecd46f5afbc0708b () in shard 7daa4af641c04f933f36d5529409c78dc060a3e0
+7101| 7:M 07 Dec 2026 06:50:08.201 * Deleting keys in dirty slot 50 on node 1c4ce798e5a48f286ff2e46aecd46f5afbc0708b () in shard 7daa4af641c04f933f36d5529409c78dc060a3e0
+7101| 7:M 07 Dec 2026 06:50:08.201 * Deleting keys in dirty slot 51 on node 1c4ce798e5a48f286ff2e46aecd46f5afbc0708b () in shard 7daa4af641c04f933f36d5529409c78dc060a3e0
+7101| 7:M 07 Dec 2026 06:50:08.201 * Deleting keys in dirty slot 52 on node 1c4ce798e5a48f286ff2e46aecd46f5afbc0708b () in shard 7daa4af641c04f933f36d5529409c78dc060a3e0
+7101| 7:M 07 Dec 2026 06:50:08.201 * Deleting keys in dirty slot 53 on node 1c4ce798e5a48f286ff2e46aecd46f5afbc0708b () in shard 7daa4af641c04f933f36d5529409c78dc060a3e0
+7101| 7:M 07 Dec 2026 06:50:08.201 * Deleting keys in dirty slot 54 on node 1c4ce798e5a48f286ff2e46aecd46f5afbc0708b () in shard 7daa4af641c04f933f36d5529409c78dc060a3e0
+7101| 7:M 07 Dec 2026 06:50:08.201 * Deleting keys in dirty slot 55 on node 1c4ce798e5a48f286ff2e46aecd46f5afbc0708b () in shard 7daa4af641c04f933f36d5529409c78dc060a3e0
+7101| 7:M 07 Dec 2026 06:50:08.201 * Deleting keys in dirty slot 56 on node 1c4ce798e5a48f286ff2e46aecd46f5afbc0708b () in shard 7daa4af641c04f933f36d5529409c78dc060a3e0
+7101| 7:M 07 Dec 2026 06:50:08.201 * Deleting keys in dirty slot 57 on node 1c4ce798e5a48f286ff2e46aecd46f5afbc0708b () in shard 7daa4af641c04f933f36d5529409c78dc060a3e0
+7101| 7:M 07 Dec 2026 06:50:08.201 * Deleting keys in dirty slot 58 on node 1c4ce798e5a48f286ff2e46aecd46f5afbc0708b () in shard 7daa4af641c04f933f36d5529409c78dc060a3e0
+7101| 7:M 07 Dec 2026 06:50:08.201 * Deleting keys in dirty slot 59 on node 1c4ce798e5a48f286ff2e46aecd46f5afbc0708b () in shard 7daa4af641c04f933f36d5529409c78dc060a3e0
+7101| 7:M 07 Dec 2026 06:50:08.201 * Deleting keys in dirty slot 60 on node 1c4ce798e5a48f286ff2e46aecd46f5afbc0708b () in shard 7daa4af641c04f933f36d5529409c78dc060a3e0
+7101| 7:M 07 Dec 2026 06:50:08.201 * Deleting keys in dirty slot 61 on node 1c4ce798e5a48f286ff2e46aecd46f5afbc0708b () in shard 7daa4af641c04f933f36d5529409c78dc060a3e0
+7101| 7:M 07 Dec 2026 06:50:08.202 * Deleting keys in dirty slot 62 on node 1c4ce798e5a48f286ff2e46aecd46f5afbc0708b () in shard 7daa4af641c04f933f36d5529409c78dc060a3e0
+7101| 7:M 07 Dec 2026 06:50:08.202 * Deleting keys in dirty slot 63 on node 1c4ce798e5a48f286ff2e46aecd46f5afbc0708b () in shard 7daa4af641c04f933f36d5529409c78dc060a3e0
+7101| 7:M 07 Dec 2026 06:50:08.202 * Deleting keys in dirty slot 64 on node 1c4ce798e5a48f286ff2e46aecd46f5afbc0708b () in shard 7daa4af641c04f933f36d5529409c78dc060a3e0
+7101| 7:M 07 Dec 2026 06:50:08.202 * Deleting keys in dirty slot 65 on node 1c4ce798e5a48f286ff2e46aecd46f5afbc0708b () in shard 7daa4af641c04f933f36d5529409c78dc060a3e0
+7101| 7:M 07 Dec 2026 06:50:08.202 * Deleting keys in dirty slot 66 on node 1c4ce798e5a48f286ff2e46aecd46f5afbc0708b () in shard 7daa4af641c04f933f36d5529409c78dc060a3e0
+7101| 7:M 07 Dec 2026 06:50:08.202 * Deleting keys in dirty slot 67 on node 1c4ce798e5a48f286ff2e46aecd46f5afbc0708b () in shard 7daa4af641c04f933f36d5529409c78dc060a3e0
+7101| 7:M 07 Dec 2026 06:50:08.202 * Deleting keys in dirty slot 68 on node 1c4ce798e5a48f286ff2e46aecd46f5afbc0708b () in shard 7daa4af641c04f933f36d5529409c78dc060a3e0
+7101| 7:M 07 Dec 2026 06:50:08.202 * Deleting keys in dirty slot 69 on node 1c4ce798e5a48f286ff2e46aecd46f5afbc0708b () in shard 7daa4af641c04f933f36d5529409c78dc060a3e0
+7101| 7:M 07 Dec 2026 06:50:08.202 * Deleting keys in dirty slot 70 on node 1c4ce798e5a48f286ff2e46aecd46f5afbc0708b () in shard 7daa4af641c04f933f36d5529409c78dc060a3e0
+7101| 7:M 07 Dec 2026 06:50:08.202 * Deleting keys in dirty slot 71 on node 1c4ce798e5a48f286ff2e46aecd46f5afbc0708b () in shard 7daa4af641c04f933f36d5529409c78dc060a3e0
+7101| 7:M 07 Dec 2026 06:50:08.202 * Deleting keys in dirty slot 72 on node 1c4ce798e5a48f286ff2e46aecd46f5afbc0708b () in shard 7daa4af641c04f933f36d5529409c78dc060a3e0
+7101| 7:M 07 Dec 2026 06:50:08.202 * Deleting keys in dirty slot 73 on node 1c4ce798e5a48f286ff2e46aecd46f5afbc0708b () in shard 7daa4af641c04f933f36d5529409c78dc060a3e0
+7101| 7:M 07 Dec 2026 06:50:08.202 * Deleting keys in dirty slot 74 on node 1c4ce798e5a48f286ff2e46aecd46f5afbc0708b () in shard 7daa4af641c04f933f36d5529409c78dc060a3e0
+7101| 7:M 07 Dec 2026 06:50:08.202 * Deleting keys in dirty slot 75 on node 1c4ce798e5a48f286ff2e46aecd46f5afbc0708b () in shard 7daa4af641c04f933f36d5529409c78dc060a3e0
+7101| 7:M 07 Dec 2026 06:50:08.202 * Deleting keys in dirty slot 76 on node 1c4ce798e5a48f286ff2e46aecd46f5afbc0708b () in shard 7daa4af641c04f933f36d5529409c78dc060a3e0
+7101| 7:M 07 Dec 2026 06:50:08.202 * Deleting keys in dirty slot 77 on node 1c4ce798e5a48f286ff2e46aecd46f5afbc0708b () in shard 7daa4af641c04f933f36d5529409c78dc060a3e0
+7101| 7:M 07 Dec 2026 06:50:08.202 * Deleting keys in dirty slot 78 on node 1c4ce798e5a48f286ff2e46aecd46f5afbc0708b () in shard 7daa4af641c04f933f36d5529409c78dc060a3e0
+7101| 7:M 07 Dec 2026 06:50:08.202 * Deleting keys in dirty slot 79 on node 1c4ce798e5a48f286ff2e46aecd46f5afbc0708b () in shard 7daa4af641c04f933f36d5529409c78dc060a3e0
+7101| 7:M 07 Dec 2026 06:50:08.202 * Deleting keys in dirty slot 80 on node 1c4ce798e5a48f286ff2e46aecd46f5afbc0708b () in shard 7daa4af641c04f933f36d5529409c78dc060a3e0
+7101| 7:M 07 Dec 2026 06:50:08.202 * Deleting keys in dirty slot 81 on node 1c4ce798e5a48f286ff2e46aecd46f5afbc0708b () in shard 7daa4af641c04f933f36d5529409c78dc060a3e0
+7101| 7:M 07 Dec 2026 06:50:08.202 * Deleting keys in dirty slot 82 on node 1c4ce798e5a48f286ff2e46aecd46f5afbc0708b () in shard 7daa4af641c04f933f36d5529409c78dc060a3e0
+7101| 7:M 07 Dec 2026 06:50:08.202 * Deleting keys in dirty slot 83 on node 1c4ce798e5a48f286ff2e46aecd46f5afbc0708b () in shard 7daa4af641c04f933f36d5529409c78dc060a3e0
+7101| 7:M 07 Dec 2026 06:50:08.202 * Deleting keys in dirty slot 84 on node 1c4ce798e5a48f286ff2e46aecd46f5afbc0708b () in shard 7daa4af641c04f933f36d5529409c78dc060a3e0
+7101| 7:M 07 Dec 2026 06:50:08.202 * Deleting keys in dirty slot 85 on node 1c4ce798e5a48f286ff2e46aecd46f5afbc0708b () in shard 7daa4af641c04f933f36d5529409c78dc060a3e0
+7101| 7:M 07 Dec 2026 06:50:08.202 * Deleting keys in dirty slot 86 on node 1c4ce798e5a48f286ff2e46aecd46f5afbc0708b () in shard 7daa4af641c04f933f36d5529409c78dc060a3e0
+7101| 7:M 07 Dec 2026 06:50:08.202 * Deleting keys in dirty slot 87 on node 1c4ce798e5a48f286ff2e46aecd46f5afbc0708b () in shard 7daa4af641c04f933f36d5529409c78dc060a3e0
+7101| 7:M 07 Dec 2026 06:50:08.202 * Deleting keys in dirty slot 88 on node 1c4ce798e5a48f286ff2e46aecd46f5afbc0708b () in shard 7daa4af641c04f933f36d5529409c78dc060a3e0
+7101| 7:M 07 Dec 2026 06:50:08.202 * Deleting keys in dirty slot 89 on node 1c4ce798e5a48f286ff2e46aecd46f5afbc0708b () in shard 7daa4af641c04f933f36d5529409c78dc060a3e0
+7101| 7:M 07 Dec 2026 06:50:08.202 * Deleting keys in dirty slot 90 on node 1c4ce798e5a48f286ff2e46aecd46f5afbc0708b () in shard 7daa4af641c04f933f36d5529409c78dc060a3e0
+7101| 7:M 07 Dec 2026 06:50:08.202 * Deleting keys in dirty slot 91 on node 1c4ce798e5a48f286ff2e46aecd46f5afbc0708b () in shard 7daa4af641c04f933f36d5529409c78dc060a3e0
+7101| 7:M 07 Dec 2026 06:50:08.202 * Deleting keys in dirty slot 92 on node 1c4ce798e5a48f286ff2e46aecd46f5afbc0708b () in shard 7daa4af641c04f933f36d5529409c78dc060a3e0
+7101| 7:M 07 Dec 2026 06:50:08.202 * Deleting keys in dirty slot 93 on node 1c4ce798e5a48f286ff2e46aecd46f5afbc0708b () in shard 7daa4af641c04f933f36d5529409c78dc060a3e0
+7101| 7:M 07 Dec 2026 06:50:08.202 * Deleting keys in dirty slot 94 on node 1c4ce798e5a48f286ff2e46aecd46f5afbc0708b () in shard 7daa4af641c04f933f36d5529409c78dc060a3e0
+7101| 7:M 07 Dec 2026 06:50:08.202 * Deleting keys in dirty slot 95 on node 1c4ce798e5a48f286ff2e46aecd46f5afbc0708b () in shard 7daa4af641c04f933f36d5529409c78dc060a3e0
+7101| 7:M 07 Dec 2026 06:50:08.202 * Deleting keys in dirty slot 96 on node 1c4ce798e5a48f286ff2e46aecd46f5afbc0708b () in shard 7daa4af641c04f933f36d5529409c78dc060a3e0
+7101| 7:M 07 Dec 2026 06:50:08.202 * Deleting keys in dirty slot 97 on node 1c4ce798e5a48f286ff2e46aecd46f5afbc0708b () in shard 7daa4af641c04f933f36d5529409c78dc060a3e0
+7101| 7:M 07 Dec 2026 06:50:08.202 * Deleting keys in dirty slot 98 on node 1c4ce798e5a48f286ff2e46aecd46f5afbc0708b () in shard 7daa4af641c04f933f36d5529409c78dc060a3e0
+7101| 7:M 07 Dec 2026 06:50:08.202 * Deleting keys in dirty slot 99 on node 1c4ce798e5a48f286ff2e46aecd46f5afbc0708b () in shard 7daa4af641c04f933f36d5529409c78dc060a3e0
+7101| 7:M 07 Dec 2026 06:50:08.202 * Deleting keys in dirty slot 100 on node 1c4ce798e5a48f286ff2e46aecd46f5afbc0708b () in shard 7daa4af641c04f933f36d5529409c78dc060a3e0
+7101| 7:M 07 Dec 2026 06:50:08.202 * Deleting keys in dirty slot 101 on node 1c4ce798e5a48f286ff2e46aecd46f5afbc0708b () in shard 7daa4af641c04f933f36d5529409c78dc060a3e0
+7101| 7:M 07 Dec 2026 06:50:08.202 * Deleting keys in dirty slot 102 on node 1c4ce798e5a48f286ff2e46aecd46f5afbc0708b () in shard 7daa4af641c04f933f36d5529409c78dc060a3e0
+7101| 7:M 07 Dec 2026 06:50:08.202 * Deleting keys in dirty slot 103 on node 1c4ce798e5a48f286ff2e46aecd46f5afbc0708b () in shard 7daa4af641c04f933f36d5529409c78dc060a3e0
+7101| 7:M 07 Dec 2026 06:50:08.202 * Deleting keys in dirty slot 104 on node 1c4ce798e5a48f286ff2e46aecd46f5afbc0708b () in shard 7daa4af641c04f933f36d5529409c78dc060a3e0
+7101| 7:M 07 Dec 2026 06:50:08.202 * Deleting keys in dirty slot 105 on node 1c4ce798e5a48f286ff2e46aecd46f5afbc0708b () in shard 7daa4af641c04f933f36d5529409c78dc060a3e0
+7101| 7:M 07 Dec 2026 06:50:08.202 * Deleting keys in dirty slot 106 on node 1c4ce798e5a48f286ff2e46aecd46f5afbc0708b () in shard 7daa4af641c04f933f36d5529409c78dc060a3e0
+7101| 7:M 07 Dec 2026 06:50:08.202 * Deleting keys in dirty slot 107 on node 1c4ce798e5a48f286ff2e46aecd46f5afbc0708b () in shard 7daa4af641c04f933f36d5529409c78dc060a3e0
+7101| 7:M 07 Dec 2026 06:50:08.202 * Deleting keys in dirty slot 108 on node 1c4ce798e5a48f286ff2e46aecd46f5afbc0708b () in shard 7daa4af641c04f933f36d5529409c78dc060a3e0
+7101| 7:M 07 Dec 2026 06:50:08.202 * Deleting keys in dirty slot 109 on node 1c4ce798e5a48f286ff2e46aecd46f5afbc0708b () in shard 7daa4af641c04f933f36d5529409c78dc060a3e0
+7101| 7:M 07 Dec 2026 06:50:08.202 * Deleting keys in dirty slot 110 on node 1c4ce798e5a48f286ff2e46aecd46f5afbc0708b () in shard 7daa4af641c04f933f36d5529409c78dc060a3e0
+7101| 7:M 07 Dec 2026 06:50:08.202 * Deleting keys in dirty slot 111 on node 1c4ce798e5a48f286ff2e46aecd46f5afbc0708b () in shard 7daa4af641c04f933f36d5529409c78dc060a3e0
+7101| 7:M 07 Dec 2026 06:50:08.202 * Deleting keys in dirty slot 112 on node 1c4ce798e5a48f286ff2e46aecd46f5afbc0708b () in shard 7daa4af641c04f933f36d5529409c78dc060a3e0
+7101| 7:M 07 Dec 2026 06:50:08.202 * Deleting keys in dirty slot 113 on node 1c4ce798e5a48f286ff2e46aecd46f5afbc0708b () in shard 7daa4af641c04f933f36d5529409c78dc060a3e0
+7101| 7:M 07 Dec 2026 06:50:08.202 * Deleting keys in dirty slot 114 on node 1c4ce798e5a48f286ff2e46aecd46f5afbc0708b () in shard 7daa4af641c04f933f36d5529409c78dc060a3e0
+7101| 7:M 07 Dec 2026 06:50:08.202 * Deleting keys in dirty slot 115 on node 1c4ce798e5a48f286ff2e46aecd46f5afbc0708b () in shard 7daa4af641c04f933f36d5529409c78dc060a3e0
+7101| 7:M 07 Dec 2026 06:50:08.202 * Deleting keys in dirty slot 116 on node 1c4ce798e5a48f286ff2e46aecd46f5afbc0708b () in shard 7daa4af641c04f933f36d5529409c78dc060a3e0
+7101| 7:M 07 Dec 2026 06:50:08.202 * Deleting keys in dirty slot 117 on node 1c4ce798e5a48f286ff2e46aecd46f5afbc0708b () in shard 7daa4af641c04f933f36d5529409c78dc060a3e0
+7101| 7:M 07 Dec 2026 06:50:08.202 * Deleting keys in dirty slot 118 on node 1c4ce798e5a48f286ff2e46aecd46f5afbc0708b () in shard 7daa4af641c04f933f36d5529409c78dc060a3e0
+7101| 7:M 07 Dec 2026 06:50:08.202 * Deleting keys in dirty slot 119 on node 1c4ce798e5a48f286ff2e46aecd46f5afbc0708b () in shard 7daa4af641c04f933f36d5529409c78dc060a3e0
+7101| 7:M 07 Dec 2026 06:50:08.202 * Deleting keys in dirty slot 120 on node 1c4ce798e5a48f286ff2e46aecd46f5afbc0708b () in shard 7daa4af641c04f933f36d5529409c78dc060a3e0
+7101| 7:M 07 Dec 2026 06:50:08.202 * Deleting keys in dirty slot 121 on node 1c4ce798e5a48f286ff2e46aecd46f5afbc0708b () in shard 7daa4af641c04f933f36d5529409c78dc060a3e0
+7101| 7:M 07 Dec 2026 06:50:08.202 * Deleting keys in dirty slot 122 on node 1c4ce798e5a48f286ff2e46aecd46f5afbc0708b () in shard 7daa4af641c04f933f36d5529409c78dc060a3e0
+7101| 7:M 07 Dec 2026 06:50:08.202 * Deleting keys in dirty slot 123 on node 1c4ce798e5a48f286ff2e46aecd46f5afbc0708b () in shard 7daa4af641c04f933f36d5529409c78dc060a3e0
+7101| 7:M 07 Dec 2026 06:50:08.202 * Deleting keys in dirty slot 124 on node 1c4ce798e5a48f286ff2e46aecd46f5afbc0708b () in shard 7daa4af641c04f933f36d5529409c78dc060a3e0
+7101| 7:M 07 Dec 2026 06:50:08.202 * Deleting keys in dirty slot 125 on node 1c4ce798e5a48f286ff2e46aecd46f5afbc0708b () in shard 7daa4af641c04f933f36d5529409c78dc060a3e0
+7101| 7:M 07 Dec 2026 06:50:08.202 * Deleting keys in dirty slot 126 on node 1c4ce798e5a48f286ff2e46aecd46f5afbc0708b () in shard 7daa4af641c04f933f36d5529409c78dc060a3e0
+7101| 7:M 07 Dec 2026 06:50:08.202 * Deleting keys in dirty slot 127 on node 1c4ce798e5a48f286ff2e46aecd46f5afbc0708b () in shard 7daa4af641c04f933f36d5529409c78dc060a3e0
+7101| 7:M 07 Dec 2026 06:50:08.202 * Deleting keys in dirty slot 128 on node 1c4ce798e5a48f286ff2e46aecd46f5afbc0708b () in shard 7daa4af641c04f933f36d5529409c78dc060a3e0
+7101| 7:M 07 Dec 2026 06:50:08.202 * Deleting keys in dirty slot 129 on node 1c4ce798e5a48f286ff2e46aecd46f5afbc0708b () in shard 7daa4af641c04f933f36d5529409c78dc060a3e0
+7101| 7:M 07 Dec 2026 06:50:08.202 * Deleting keys in dirty slot 130 on node 1c4ce798e5a48f286ff2e46aecd46f5afbc0708b () in shard 7daa4af641c04f933f36d5529409c78dc060a3e0
+7101| 7:M 07 Dec 2026 06:50:08.202 * Deleting keys in dirty slot 131 on node 1c4ce798e5a48f286ff2e46aecd46f5afbc0708b () in shard 7daa4af641c04f933f36d5529409c78dc060a3e0
+7101| 7:M 07 Dec 2026 06:50:08.202 * Deleting keys in dirty slot 132 on node 1c4ce798e5a48f286ff2e46aecd46f5afbc0708b () in shard 7daa4af641c04f933f36d5529409c78dc060a3e0
+7101| 7:M 07 Dec 2026 06:50:08.202 * Deleting keys in dirty slot 133 on node 1c4ce798e5a48f286ff2e46aecd46f5afbc0708b () in shard 7daa4af641c04f933f36d5529409c78dc060a3e0
+7101| 7:M 07 Dec 2026 06:50:08.202 * Deleting keys in dirty slot 134 on node 1c4ce798e5a48f286ff2e46aecd46f5afbc0708b () in shard 7daa4af641c04f933f36d5529409c78dc060a3e0
+7101| 7:M 07 Dec 2026 06:50:08.202 * Deleting keys in dirty slot 135 on node 1c4ce798e5a48f286ff2e46aecd46f5afbc0708b () in shard 7daa4af641c04f933f36d5529409c78dc060a3e0
+7101| 7:M 07 Dec 2026 06:50:08.202 * Deleting keys in dirty slot 136 on node 1c4ce798e5a48f286ff2e46aecd46f5afbc0708b () in shard 7daa4af641c04f933f36d5529409c78dc060a3e0
+7101| 7:M 07 Dec 2026 06:50:08.202 * Deleting keys in dirty slot 137 on node 1c4ce798e5a48f286ff2e46aecd46f5afbc0708b () in shard 7daa4af641c04f933f36d5529409c78dc060a3e0
+7101| 7:M 07 Dec 2026 06:50:08.202 * Deleting keys in dirty slot 138 on node 1c4ce798e5a48f286ff2e46aecd46f5afbc0708b () in shard 7daa4af641c04f933f36d5529409c78dc060a3e0
+7101| 7:M 07 Dec 2026 06:50:08.202 * Deleting keys in dirty slot 139 on node 1c4ce798e5a48f286ff2e46aecd46f5afbc0708b () in shard 7daa4af641c04f933f36d5529409c78dc060a3e0
+7101| 7:M 07 Dec 2026 06:50:08.202 * Deleting keys in dirty slot 140 on node 1c4ce798e5a48f286ff2e46aecd46f5afbc0708b () in shard 7daa4af641c04f933f36d5529409c78dc060a3e0
+7101| 7:M 07 Dec 2026 06:50:08.202 * Deleting keys in dirty slot 141 on node 1c4ce798e5a48f286ff2e46aecd46f5afbc0708b () in shard 7daa4af641c04f933f36d5529409c78dc060a3e0
+7101| 7:M 07 Dec 2026 06:50:08.202 * Deleting keys in dirty slot 142 on node 1c4ce798e5a48f286ff2e46aecd46f5afbc0708b () in shard 7daa4af641c04f933f36d5529409c78dc060a3e0
+7101| 7:M 07 Dec 2026 06:50:08.202 * Deleting keys in dirty slot 143 on node 1c4ce798e5a48f286ff2e46aecd46f5afbc0708b () in shard 7daa4af641c04f933f36d5529409c78dc060a3e0
+7101| 7:M 07 Dec 2026 06:50:08.202 * Deleting keys in dirty slot 144 on node 1c4ce798e5a48f286ff2e46aecd46f5afbc0708b () in shard 7daa4af641c04f933f36d5529409c78dc060a3e0
+7101| 7:M 07 Dec 2026 06:50:08.202 * Deleting keys in dirty slot 145 on node 1c4ce798e5a48f286ff2e46aecd46f5afbc0708b () in shard 7daa4af641c04f933f36d5529409c78dc060a3e0
+7101| 7:M 07 Dec 2026 06:50:08.202 * Deleting keys in dirty slot 146 on node 1c4ce798e5a48f286ff2e46aecd46f5afbc0708b () in shard 7daa4af641c04f933f36d5529409c78dc060a3e0
+7101| 7:M 07 Dec 2026 06:50:08.202 * Deleting keys in dirty slot 147 on node 1c4ce798e5a48f286ff2e46aecd46f5afbc0708b () in shard 7daa4af641c04f933f36d5529409c78dc060a3e0
+7101| 7:M 07 Dec 2026 06:50:08.202 * Deleting keys in dirty slot 148 on node 1c4ce798e5a48f286ff2e46aecd46f5afbc0708b () in shard 7daa4af641c04f933f36d5529409c78dc060a3e0
+7101| 7:M 07 Dec 2026 06:50:08.202 * Deleting keys in dirty slot 149 on node 1c4ce798e5a48f286ff2e46aecd46f5afbc0708b () in shard 7daa4af641c04f933f36d5529409c78dc060a3e0
+7101| 7:M 07 Dec 2026 06:50:08.202 * Deleting keys in dirty slot 150 on node 1c4ce798e5a48f286ff2e46aecd46f5afbc0708b () in shard 7daa4af641c04f933f36d5529409c78dc060a3e0
+7101| 7:M 07 Dec 2026 06:50:08.202 * Deleting keys in dirty slot 152 on node 1c4ce798e5a48f286ff2e46aecd46f5afbc0708b () in shard 7daa4af641c04f933f36d5529409c78dc060a3e0
+7101| 7:M 07 Dec 2026 06:50:08.202 * Deleting keys in dirty slot 153 on node 1c4ce798e5a48f286ff2e46aecd46f5afbc0708b () in shard 7daa4af641c04f933f36d5529409c78dc060a3e0
+7101| 7:M 07 Dec 2026 06:50:08.202 * Deleting keys in dirty slot 154 on node 1c4ce798e5a48f286ff2e46aecd46f5afbc0708b () in shard 7daa4af641c04f933f36d5529409c78dc060a3e0
+7101| 7:M 07 Dec 2026 06:50:08.202 * Deleting keys in dirty slot 155 on node 1c4ce798e5a48f286ff2e46aecd46f5afbc0708b () in shard 7daa4af641c04f933f36d5529409c78dc060a3e0
+7101| 7:M 07 Dec 2026 06:50:08.202 * Deleting keys in dirty slot 156 on node 1c4ce798e5a48f286ff2e46aecd46f5afbc0708b () in shard 7daa4af641c04f933f36d5529409c78dc060a3e0
+7101| 7:M 07 Dec 2026 06:50:08.202 * Deleting keys in dirty slot 157 on node 1c4ce798e5a48f286ff2e46aecd46f5afbc0708b () in shard 7daa4af641c04f933f36d5529409c78dc060a3e0
+7101| 7:M 07 Dec 2026 06:50:08.202 * Deleting keys in dirty slot 158 on node 1c4ce798e5a48f286ff2e46aecd46f5afbc0708b () in shard 7daa4af641c04f933f36d5529409c78dc060a3e0
+7101| 7:M 07 Dec 2026 06:50:08.202 * Deleting keys in dirty slot 159 on node 1c4ce798e5a48f286ff2e46aecd46f5afbc0708b () in shard 7daa4af641c04f933f36d5529409c78dc060a3e0
+7101| 7:M 07 Dec 2026 06:50:08.202 * Deleting keys in dirty slot 160 on node 1c4ce798e5a48f286ff2e46aecd46f5afbc0708b () in shard 7daa4af641c04f933f36d5529409c78dc060a3e0
+7101| 7:M 07 Dec 2026 06:50:08.202 * Deleting keys in dirty slot 161 on node 1c4ce798e5a48f286ff2e46aecd46f5afbc0708b () in shard 7daa4af641c04f933f36d5529409c78dc060a3e0
+7101| 7:M 07 Dec 2026 06:50:08.202 * Deleting keys in dirty slot 162 on node 1c4ce798e5a48f286ff2e46aecd46f5afbc0708b () in shard 7daa4af641c04f933f36d5529409c78dc060a3e0
+7101| 7:M 07 Dec 2026 06:50:08.202 * Deleting keys in dirty slot 163 on node 1c4ce798e5a48f286ff2e46aecd46f5afbc0708b () in shard 7daa4af641c04f933f36d5529409c78dc060a3e0
+7101| 7:M 07 Dec 2026 06:50:08.202 * Deleting keys in dirty slot 164 on node 1c4ce798e5a48f286ff2e46aecd46f5afbc0708b () in shard 7daa4af641c04f933f36d5529409c78dc060a3e0
+7101| 7:M 07 Dec 2026 06:50:08.202 * Deleting keys in dirty slot 165 on node 1c4ce798e5a48f286ff2e46aecd46f5afbc0708b () in shard 7daa4af641c04f933f36d5529409c78dc060a3e0
+7101| 7:M 07 Dec 2026 06:50:08.202 * Deleting keys in dirty slot 166 on node 1c4ce798e5a48f286ff2e46aecd46f5afbc0708b () in shard 7daa4af641c04f933f36d5529409c78dc060a3e0
+7101| 7:M 07 Dec 2026 06:50:08.202 * Deleting keys in dirty slot 167 on node 1c4ce798e5a48f286ff2e46aecd46f5afbc0708b () in shard 7daa4af641c04f933f36d5529409c78dc060a3e0
+7101| 7:M 07 Dec 2026 06:50:08.203 * Deleting keys in dirty slot 168 on node 1c4ce798e5a48f286ff2e46aecd46f5afbc0708b () in shard 7daa4af641c04f933f36d5529409c78dc060a3e0
+7101| 7:M 07 Dec 2026 06:50:08.203 * Deleting keys in dirty slot 169 on node 1c4ce798e5a48f286ff2e46aecd46f5afbc0708b () in shard 7daa4af641c04f933f36d5529409c78dc060a3e0
+7101| 7:M 07 Dec 2026 06:50:08.203 * Deleting keys in dirty slot 170 on node 1c4ce798e5a48f286ff2e46aecd46f5afbc0708b () in shard 7daa4af641c04f933f36d5529409c78dc060a3e0
+7101| 7:M 07 Dec 2026 06:50:08.203 * Deleting keys in dirty slot 171 on node 1c4ce798e5a48f286ff2e46aecd46f5afbc0708b () in shard 7daa4af641c04f933f36d5529409c78dc060a3e0
+7101| 7:M 07 Dec 2026 06:50:08.203 * Deleting keys in dirty slot 172 on node 1c4ce798e5a48f286ff2e46aecd46f5afbc0708b () in shard 7daa4af641c04f933f36d5529409c78dc060a3e0
+7101| 7:M 07 Dec 2026 06:50:08.203 * Deleting keys in dirty slot 173 on node 1c4ce798e5a48f286ff2e46aecd46f5afbc0708b () in shard 7daa4af641c04f933f36d5529409c78dc060a3e0
+7101| 7:M 07 Dec 2026 06:50:08.203 * Deleting keys in dirty slot 174 on node 1c4ce798e5a48f286ff2e46aecd46f5afbc0708b () in shard 7daa4af641c04f933f36d5529409c78dc060a3e0
+7101| 7:M 07 Dec 2026 06:50:08.203 * Deleting keys in dirty slot 175 on node 1c4ce798e5a48f286ff2e46aecd46f5afbc0708b () in shard 7daa4af641c04f933f36d5529409c78dc060a3e0
+7101| 7:M 07 Dec 2026 06:50:08.203 * Deleting keys in dirty slot 176 on node 1c4ce798e5a48f286ff2e46aecd46f5afbc0708b () in shard 7daa4af641c04f933f36d5529409c78dc060a3e0
+7101| 7:M 07 Dec 2026 06:50:08.203 * Deleting keys in dirty slot 177 on node 1c4ce798e5a48f286ff2e46aecd46f5afbc0708b () in shard 7daa4af641c04f933f36d5529409c78dc060a3e0
+7101| 7:M 07 Dec 2026 06:50:08.203 * Deleting keys in dirty slot 178 on node 1c4ce798e5a48f286ff2e46aecd46f5afbc0708b () in shard 7daa4af641c04f933f36d5529409c78dc060a3e0
+7101| 7:M 07 Dec 2026 06:50:08.203 * Deleting keys in dirty slot 179 on node 1c4ce798e5a48f286ff2e46aecd46f5afbc0708b () in shard 7daa4af641c04f933f36d5529409c78dc060a3e0
+7101| 7:M 07 Dec 2026 06:50:08.203 * Deleting keys in dirty slot 180 on node 1c4ce798e5a48f286ff2e46aecd46f5afbc0708b () in shard 7daa4af641c04f933f36d5529409c78dc060a3e0
+7101| 7:M 07 Dec 2026 06:50:08.203 * Deleting keys in dirty slot 181 on node 1c4ce798e5a48f286ff2e46aecd46f5afbc0708b () in shard 7daa4af641c04f933f36d5529409c78dc060a3e0
+7101| 7:M 07 Dec 2026 06:50:08.203 * Deleting keys in dirty slot 182 on node 1c4ce798e5a48f286ff2e46aecd46f5afbc0708b () in shard 7daa4af641c04f933f36d5529409c78dc060a3e0
+7101| 7:M 07 Dec 2026 06:50:08.203 * Deleting keys in dirty slot 183 on node 1c4ce798e5a48f286ff2e46aecd46f5afbc0708b () in shard 7daa4af641c04f933f36d5529409c78dc060a3e0
+7101| 7:M 07 Dec 2026 06:50:08.203 * Deleting keys in dirty slot 184 on node 1c4ce798e5a48f286ff2e46aecd46f5afbc0708b () in shard 7daa4af641c04f933f36d5529409c78dc060a3e0
+7101| 7:M 07 Dec 2026 06:50:08.203 * Deleting keys in dirty slot 185 on node 1c4ce798e5a48f286ff2e46aecd46f5afbc0708b () in shard 7daa4af641c04f933f36d5529409c78dc060a3e0
+7101| 7:M 07 Dec 2026 06:50:08.203 * Deleting keys in dirty slot 186 on node 1c4ce798e5a48f286ff2e46aecd46f5afbc0708b () in shard 7daa4af641c04f933f36d5529409c78dc060a3e0
+7101| 7:M 07 Dec 2026 06:50:08.203 * Deleting keys in dirty slot 187 on node 1c4ce798e5a48f286ff2e46aecd46f5afbc0708b () in shard 7daa4af641c04f933f36d5529409c78dc060a3e0
+7101| 7:M 07 Dec 2026 06:50:08.203 * Deleting keys in dirty slot 188 on node 1c4ce798e5a48f286ff2e46aecd46f5afbc0708b () in shard 7daa4af641c04f933f36d5529409c78dc060a3e0
+7101| 7:M 07 Dec 2026 06:50:08.203 * Deleting keys in dirty slot 189 on node 1c4ce798e5a48f286ff2e46aecd46f5afbc0708b () in shard 7daa4af641c04f933f36d5529409c78dc060a3e0
+7101| 7:M 07 Dec 2026 06:50:08.203 * Deleting keys in dirty slot 190 on node 1c4ce798e5a48f286ff2e46aecd46f5afbc0708b () in shard 7daa4af641c04f933f36d5529409c78dc060a3e0
+7101| 7:M 07 Dec 2026 06:50:08.203 * Deleting keys in dirty slot 191 on node 1c4ce798e5a48f286ff2e46aecd46f5afbc0708b () in shard 7daa4af641c04f933f36d5529409c78dc060a3e0
+7101| 7:M 07 Dec 2026 06:50:08.203 * Deleting keys in dirty slot 192 on node 1c4ce798e5a48f286ff2e46aecd46f5afbc0708b () in shard 7daa4af641c04f933f36d5529409c78dc060a3e0
+7101| 7:M 07 Dec 2026 06:50:08.203 * Deleting keys in dirty slot 193 on node 1c4ce798e5a48f286ff2e46aecd46f5afbc0708b () in shard 7daa4af641c04f933f36d5529409c78dc060a3e0
+7101| 7:M 07 Dec 2026 06:50:08.203 * Deleting keys in dirty slot 194 on node 1c4ce798e5a48f286ff2e46aecd46f5afbc0708b () in shard 7daa4af641c04f933f36d5529409c78dc060a3e0
+7101| 7:M 07 Dec 2026 06:50:08.203 * Deleting keys in dirty slot 195 on node 1c4ce798e5a48f286ff2e46aecd46f5afbc0708b () in shard 7daa4af641c04f933f36d5529409c78dc060a3e0
+7101| 7:M 07 Dec 2026 06:50:08.203 * Deleting keys in dirty slot 196 on node 1c4ce798e5a48f286ff2e46aecd46f5afbc0708b () in shard 7daa4af641c04f933f36d5529409c78dc060a3e0
+7101| 7:M 07 Dec 2026 06:50:08.203 * Deleting keys in dirty slot 197 on node 1c4ce798e5a48f286ff2e46aecd46f5afbc0708b () in shard 7daa4af641c04f933f36d5529409c78dc060a3e0
+7101| 7:M 07 Dec 2026 06:50:08.203 * Deleting keys in dirty slot 198 on node 1c4ce798e5a48f286ff2e46aecd46f5afbc0708b () in shard 7daa4af641c04f933f36d5529409c78dc060a3e0
+7101| 7:M 07 Dec 2026 06:50:08.203 * Deleting keys in dirty slot 199 on node 1c4ce798e5a48f286ff2e46aecd46f5afbc0708b () in shard 7daa4af641c04f933f36d5529409c78dc060a3e0
+7102| 7:M 07 Dec 2026 06:49:52.653 # WARNING Memory overcommit must be enabled! Without it, a background save or replication may fail under low memory condition. Being disabled, it can also cause failures without low memory condition, see https://github.com/jemalloc/jemalloc/issues/1328. To fix this issue add 'vm.overcommit_memory = 1' to /etc/sysctl.conf and then reboot or run the command 'sysctl vm.overcommit_memory=1' for this to take effect.
+7102| 7:M 07 Dec 2026 06:49:52.654 * oO0OoO0OoO0Oo Valkey is starting oO0OoO0OoO0Oo
+7102| 7:M 07 Dec 2026 06:49:52.654 * Valkey version=9.0.6, bits=64, commit=00000000, modified=0, pid=7, just started
+7102| 7:M 07 Dec 2026 06:49:52.654 * Configuration loaded
+7102| 7:M 07 Dec 2026 06:49:52.654 * Increased maximum number of open files to 10032 (it was originally set to 1024).
+7102| 7:M 07 Dec 2026 06:49:52.654 * monotonic clock: POSIX clock_gettime
+7102| 7:M 07 Dec 2026 06:49:52.654 * Running mode=cluster, port=7102.
+7102| 7:M 07 Dec 2026 06:49:52.655 * No cluster configuration found, I'm 2ea7e56539b4aefd36556bfe87f363b495670774
+7102| 7:M 07 Dec 2026 06:49:52.662 * Server initialized
+7102| 7:M 07 Dec 2026 06:49:52.662 * Ready to accept connections tcp
+7102| 7:M 07 Dec 2026 06:49:54.033 * configEpoch set to 2 via CLUSTER SET-CONFIG-EPOCH
+7102| 7:M 07 Dec 2026 06:49:54.037 * Cluster meet 127.0.0.1:7101 (user request from 'id=4 addr=127.0.0.1:46644 laddr=127.0.0.1:7102 fd=11 name=*redacted* user=*redacted* lib-name= lib-ver=').
+7102| 7:M 07 Dec 2026 06:49:54.109 * Successfully completed handshake with 1c4ce798e5a48f286ff2e46aecd46f5afbc0708b ()
+7102| 7:M 07 Dec 2026 06:49:54.109 * Mismatch in topology information for sender node 1c4ce798e5a48f286ff2e46aecd46f5afbc0708b () in shard e358c601e7232aca72223401483a1a588cb5de79
+7102| 7:M 07 Dec 2026 06:49:54.673 # Cluster is currently down: At least one hash slot is not served by any available node. Please check the 'cluster-require-full-coverage' configuration.
+7102| 7:M 07 Dec 2026 06:49:54.673 * Mismatch in topology information for sender node a4543f2b4adf1887d3d6c6236923d56a88e3bd8a () in shard 8c989435c92672df73938194ffd89d81e89862e7
+7102| 7:M 07 Dec 2026 06:49:54.674 * Cluster state changed: ok
+7102| 7:M 07 Dec 2026 06:49:56.044 * Node c9a9f5caf7f34ce0b5d3613f1c4db69dbe8d359f () is no longer primary of shard fd49f70c48acd76b7276e00bc06fc68f3e10eb69; removed all 0 slot(s) it used to own
+7102| 7:M 07 Dec 2026 06:49:56.044 * Node c9a9f5caf7f34ce0b5d3613f1c4db69dbe8d359f () is now part of shard 0e3b8f15a21db5a41080fef4684c0b05d14d6b1c
+7102| 7:M 07 Dec 2026 06:49:56.044 * Node c9a9f5caf7f34ce0b5d3613f1c4db69dbe8d359f () is now a replica of node 2ea7e56539b4aefd36556bfe87f363b495670774 () in shard 0e3b8f15a21db5a41080fef4684c0b05d14d6b1c
+7102| 7:M 07 Dec 2026 06:49:56.054 * Node 00404e472dfcaffc72f3702b3fe4d24204955237 () is no longer primary of shard 482d9d580f823c0496127c51f5c5a98e762fd83d; removed all 0 slot(s) it used to own
+7102| 7:M 07 Dec 2026 06:49:56.054 * Node 00404e472dfcaffc72f3702b3fe4d24204955237 () is now part of shard 44ac6f01ec9024143cfe854a5cad274684469cb4
+7102| 7:M 07 Dec 2026 06:49:56.054 * Node 00404e472dfcaffc72f3702b3fe4d24204955237 () is now a replica of node a4543f2b4adf1887d3d6c6236923d56a88e3bd8a () in shard 44ac6f01ec9024143cfe854a5cad274684469cb4
+7102| 7:M 07 Dec 2026 06:49:56.065 * Node 57171deb539806da06e349fac4f32077fd9f9bbf () is no longer primary of shard bbcd05b156162633b0eb03263f9bd6bdc7916683; removed all 0 slot(s) it used to own
+7102| 7:M 07 Dec 2026 06:49:56.065 * Node 57171deb539806da06e349fac4f32077fd9f9bbf () is now part of shard 7daa4af641c04f933f36d5529409c78dc060a3e0
+7102| 7:M 07 Dec 2026 06:49:56.065 * Node 57171deb539806da06e349fac4f32077fd9f9bbf () is now a replica of node 1c4ce798e5a48f286ff2e46aecd46f5afbc0708b () in shard 7daa4af641c04f933f36d5529409c78dc060a3e0
+7102| 7:M 07 Dec 2026 06:49:56.065 * Replica 127.0.0.1:7104 asks for synchronization
+7102| 7:M 07 Dec 2026 06:49:56.065 * Full resync requested by replica 127.0.0.1:7104
+7102| 7:M 07 Dec 2026 06:49:56.065 * Replication backlog created, my new replication IDs are 'f59a39c15d08bac2cf467f0c8e6cf67b8113aadc' and '0000000000000000000000000000000000000000'
+7102| 7:M 07 Dec 2026 06:49:56.065 * Delay next BGSAVE for diskless SYNC
+7102| 7:M 07 Dec 2026 06:50:01.716 * Starting BGSAVE for SYNC with target: replicas sockets using: normal sync
+7102| 7:M 07 Dec 2026 06:50:01.717 * Background RDB transfer started by pid 17 to pipe through parent process
+7102| 17:C 07 Dec 2026 06:50:01.718 * Fork CoW for RDB: current 0 MB, peak 0 MB, average 0 MB
+7102| 7:M 07 Dec 2026 06:50:01.718 * Diskless rdb transfer, done reading from pipe, 1 replicas still up.
+7102| 7:M 07 Dec 2026 06:50:01.817 * Background RDB transfer terminated with success
+7102| 7:M 07 Dec 2026 06:50:01.818 * Streamed RDB transfer with replica 127.0.0.1:7104 succeeded (socket). Waiting for REPLCONF ACK from replica to enable streaming
+7102| 7:M 07 Dec 2026 06:50:01.818 * Synchronization with replica 127.0.0.1:7104 succeeded
+7102| 7:M 07 Dec 2026 06:50:08.200 * Mismatch in topology information for sender node a4543f2b4adf1887d3d6c6236923d56a88e3bd8a () in shard 44ac6f01ec9024143cfe854a5cad274684469cb4
+7102| 7:M 07 Dec 2026 06:50:08.201 * Slot range [0, 199] is migrated from node 1c4ce798e5a48f286ff2e46aecd46f5afbc0708b () in shard 7daa4af641c04f933f36d5529409c78dc060a3e0 to node a4543f2b4adf1887d3d6c6236923d56a88e3bd8a () in shard 44ac6f01ec9024143cfe854a5cad274684469cb4.
+7103| 7:M 07 Dec 2026 06:49:53.071 # WARNING Memory overcommit must be enabled! Without it, a background save or replication may fail under low memory condition. Being disabled, it can also cause failures without low memory condition, see https://github.com/jemalloc/jemalloc/issues/1328. To fix this issue add 'vm.overcommit_memory = 1' to /etc/sysctl.conf and then reboot or run the command 'sysctl vm.overcommit_memory=1' for this to take effect.
+7103| 7:M 07 Dec 2026 06:49:53.072 * oO0OoO0OoO0Oo Valkey is starting oO0OoO0OoO0Oo
+7103| 7:M 07 Dec 2026 06:49:53.072 * Valkey version=9.0.6, bits=64, commit=00000000, modified=0, pid=7, just started
+7103| 7:M 07 Dec 2026 06:49:53.072 * Configuration loaded
+7103| 7:M 07 Dec 2026 06:49:53.072 * Increased maximum number of open files to 10032 (it was originally set to 1024).
+7103| 7:M 07 Dec 2026 06:49:53.072 * monotonic clock: POSIX clock_gettime
+7103| 7:M 07 Dec 2026 06:49:53.073 * Running mode=cluster, port=7103.
+7103| 7:M 07 Dec 2026 06:49:53.073 * No cluster configuration found, I'm a4543f2b4adf1887d3d6c6236923d56a88e3bd8a
+7103| 7:M 07 Dec 2026 06:49:53.079 * Server initialized
+7103| 7:M 07 Dec 2026 06:49:53.079 * Ready to accept connections tcp
+7103| 7:M 07 Dec 2026 06:49:54.034 * configEpoch set to 3 via CLUSTER SET-CONFIG-EPOCH
+7103| 7:M 07 Dec 2026 06:49:54.038 * Cluster meet 127.0.0.1:7101 (user request from 'id=4 addr=127.0.0.1:36902 laddr=127.0.0.1:7103 fd=11 name=*redacted* user=*redacted* lib-name= lib-ver=').
+7103| 7:M 07 Dec 2026 06:49:54.110 * Successfully completed handshake with 1c4ce798e5a48f286ff2e46aecd46f5afbc0708b ()
+7103| 7:M 07 Dec 2026 06:49:54.110 * Mismatch in topology information for sender node 1c4ce798e5a48f286ff2e46aecd46f5afbc0708b () in shard 36c0876f55ea3c3b38b05a1f2ebff3395b3e5bfa
+7103| 7:M 07 Dec 2026 06:49:55.090 # Cluster is currently down: At least one hash slot is not served by any available node. Please check the 'cluster-require-full-coverage' configuration.
+7103| 7:M 07 Dec 2026 06:49:55.090 * Mismatch in topology information for sender node 2ea7e56539b4aefd36556bfe87f363b495670774 () in shard 80aa3ac522eabc24a91704597cbbb6cc74be6a7a
+7103| 7:M 07 Dec 2026 06:49:55.091 * Cluster state changed: ok
+7103| 7:M 07 Dec 2026 06:49:56.044 * Node c9a9f5caf7f34ce0b5d3613f1c4db69dbe8d359f () is no longer primary of shard fd49f70c48acd76b7276e00bc06fc68f3e10eb69; removed all 0 slot(s) it used to own
+7103| 7:M 07 Dec 2026 06:49:56.044 * Node c9a9f5caf7f34ce0b5d3613f1c4db69dbe8d359f () is now part of shard 0e3b8f15a21db5a41080fef4684c0b05d14d6b1c
+7103| 7:M 07 Dec 2026 06:49:56.044 * Node c9a9f5caf7f34ce0b5d3613f1c4db69dbe8d359f () is now a replica of node 2ea7e56539b4aefd36556bfe87f363b495670774 () in shard 0e3b8f15a21db5a41080fef4684c0b05d14d6b1c
+7103| 7:M 07 Dec 2026 06:49:56.054 * Node 00404e472dfcaffc72f3702b3fe4d24204955237 () is no longer primary of shard 482d9d580f823c0496127c51f5c5a98e762fd83d; removed all 0 slot(s) it used to own
+7103| 7:M 07 Dec 2026 06:49:56.054 * Node 00404e472dfcaffc72f3702b3fe4d24204955237 () is now part of shard 44ac6f01ec9024143cfe854a5cad274684469cb4
+7103| 7:M 07 Dec 2026 06:49:56.054 * Node 00404e472dfcaffc72f3702b3fe4d24204955237 () is now a replica of node a4543f2b4adf1887d3d6c6236923d56a88e3bd8a () in shard 44ac6f01ec9024143cfe854a5cad274684469cb4
+7103| 7:M 07 Dec 2026 06:49:56.064 * Node 57171deb539806da06e349fac4f32077fd9f9bbf () is no longer primary of shard bbcd05b156162633b0eb03263f9bd6bdc7916683; removed all 0 slot(s) it used to own
+7103| 7:M 07 Dec 2026 06:49:56.064 * Node 57171deb539806da06e349fac4f32077fd9f9bbf () is now part of shard 7daa4af641c04f933f36d5529409c78dc060a3e0
+7103| 7:M 07 Dec 2026 06:49:56.064 * Node 57171deb539806da06e349fac4f32077fd9f9bbf () is now a replica of node 1c4ce798e5a48f286ff2e46aecd46f5afbc0708b () in shard 7daa4af641c04f933f36d5529409c78dc060a3e0
+7103| 7:M 07 Dec 2026 06:49:56.072 * Replica 127.0.0.1:7105 asks for synchronization
+7103| 7:M 07 Dec 2026 06:49:56.072 * Full resync requested by replica 127.0.0.1:7105
+7103| 7:M 07 Dec 2026 06:49:56.072 * Replication backlog created, my new replication IDs are 'a9339898b45d142519b31a49e66a8c533884520f' and '0000000000000000000000000000000000000000'
+7103| 7:M 07 Dec 2026 06:49:56.072 * Delay next BGSAVE for diskless SYNC
+7103| 7:M 07 Dec 2026 06:50:01.128 * Starting BGSAVE for SYNC with target: replicas sockets using: normal sync
+7103| 7:M 07 Dec 2026 06:50:01.129 * Background RDB transfer started by pid 17 to pipe through parent process
+7103| 17:C 07 Dec 2026 06:50:01.131 * Fork CoW for RDB: current 0 MB, peak 0 MB, average 0 MB
+7103| 7:M 07 Dec 2026 06:50:01.131 * Diskless rdb transfer, done reading from pipe, 1 replicas still up.
+7103| 7:M 07 Dec 2026 06:50:01.230 * Background RDB transfer terminated with success
+7103| 7:M 07 Dec 2026 06:50:01.230 * Streamed RDB transfer with replica 127.0.0.1:7105 succeeded (socket). Waiting for REPLCONF ACK from replica to enable streaming
+7103| 7:M 07 Dec 2026 06:50:01.230 * Synchronization with replica 127.0.0.1:7105 succeeded
+7103| 7:M 07 Dec 2026 06:50:08.052 * New slot import job created: {name: 58609584d4f024cf07b5051d80773e0771791abc, operation: import, source_node_id: 1c4ce798e5a48f286ff2e46aecd46f5afbc0708b, slots: 0-199}.
+7103| 7:M 07 Dec 2026 06:50:08.052 * Slot migration {name: 58609584d4f024cf07b5051d80773e0771791abc, operation: import, source_node_id: 1c4ce798e5a48f286ff2e46aecd46f5afbc0708b, slots: 0-199} state transition: waiting-for-ack -> receiving-snapshot
+7103| 7:M 07 Dec 2026 06:50:08.129 * Slot migration {name: 58609584d4f024cf07b5051d80773e0771791abc, operation: import, source_node_id: 1c4ce798e5a48f286ff2e46aecd46f5afbc0708b, slots: 0-199} successfully received slot snapshot. Beginning incremental stream...
+7103| 7:M 07 Dec 2026 06:50:08.129 * Slot migration {name: 58609584d4f024cf07b5051d80773e0771791abc, operation: import, source_node_id: 1c4ce798e5a48f286ff2e46aecd46f5afbc0708b, slots: 0-199} state transition: receiving-snapshot -> waiting-for-paused
+7103| 7:M 07 Dec 2026 06:50:08.191 * Slot migration {name: 58609584d4f024cf07b5051d80773e0771791abc, operation: import, source_node_id: 1c4ce798e5a48f286ff2e46aecd46f5afbc0708b, slots: 0-199} state transition: waiting-for-paused -> failover-requested
+7103| 7:M 07 Dec 2026 06:50:08.191 * Slot migration {name: 58609584d4f024cf07b5051d80773e0771791abc, operation: import, source_node_id: 1c4ce798e5a48f286ff2e46aecd46f5afbc0708b, slots: 0-199} state transition: failover-requested -> failover-granted
+7103| 7:M 07 Dec 2026 06:50:08.191 * New configEpoch set to 7
+7103| 7:M 07 Dec 2026 06:50:08.191 * Slot migration {name: 58609584d4f024cf07b5051d80773e0771791abc, operation: import, source_node_id: 1c4ce798e5a48f286ff2e46aecd46f5afbc0708b, slots: 0-199} completed successfully. This node is now the owner of the slots
+7103| 7:M 07 Dec 2026 06:50:08.191 * Slot migration {name: 58609584d4f024cf07b5051d80773e0771791abc, operation: import, source_node_id: 1c4ce798e5a48f286ff2e46aecd46f5afbc0708b, slots: 0-199} state transition: failover-granted -> success
+7103| 7:M 07 Dec 2026 06:50:08.191 * Slot migration {name: 58609584d4f024cf07b5051d80773e0771791abc, operation: import, source_node_id: 1c4ce798e5a48f286ff2e46aecd46f5afbc0708b, slots: 0-199} finished. State: success, Message: 
+7104| 7:M 07 Dec 2026 06:49:52.860 # WARNING Memory overcommit must be enabled! Without it, a background save or replication may fail under low memory condition. Being disabled, it can also cause failures without low memory condition, see https://github.com/jemalloc/jemalloc/issues/1328. To fix this issue add 'vm.overcommit_memory = 1' to /etc/sysctl.conf and then reboot or run the command 'sysctl vm.overcommit_memory=1' for this to take effect.
+7104| 7:M 07 Dec 2026 06:49:52.860 * oO0OoO0OoO0Oo Valkey is starting oO0OoO0OoO0Oo
+7104| 7:M 07 Dec 2026 06:49:52.860 * Valkey version=9.0.6, bits=64, commit=00000000, modified=0, pid=7, just started
+7104| 7:M 07 Dec 2026 06:49:52.860 * Configuration loaded
+7104| 7:M 07 Dec 2026 06:49:52.860 * Increased maximum number of open files to 10032 (it was originally set to 1024).
+7104| 7:M 07 Dec 2026 06:49:52.860 * monotonic clock: POSIX clock_gettime
+7104| 7:M 07 Dec 2026 06:49:52.861 * Running mode=cluster, port=7104.
+7104| 7:M 07 Dec 2026 06:49:52.861 * No cluster configuration found, I'm c9a9f5caf7f34ce0b5d3613f1c4db69dbe8d359f
+7104| 7:M 07 Dec 2026 06:49:52.869 * Server initialized
+7104| 7:M 07 Dec 2026 06:49:52.869 * Ready to accept connections tcp
+7104| 7:M 07 Dec 2026 06:49:54.035 * configEpoch set to 4 via CLUSTER SET-CONFIG-EPOCH
+7104| 7:M 07 Dec 2026 06:49:54.038 * Cluster meet 127.0.0.1:7101 (user request from 'id=4 addr=127.0.0.1:45940 laddr=127.0.0.1:7104 fd=11 name=*redacted* user=*redacted* lib-name= lib-ver=').
+7104| 7:M 07 Dec 2026 06:49:54.109 * Successfully completed handshake with 1c4ce798e5a48f286ff2e46aecd46f5afbc0708b ()
+7104| 7:M 07 Dec 2026 06:49:54.109 * Mismatch in topology information for sender node 1c4ce798e5a48f286ff2e46aecd46f5afbc0708b () in shard 2ddf8b362b1bb261b72bc094dbb03a5f7cd62339
+7104| 7:M 07 Dec 2026 06:49:54.882 # Cluster is currently down: At least one hash slot is not served by any available node. Please check the 'cluster-require-full-coverage' configuration.
+7104| 7:M 07 Dec 2026 06:49:54.883 * Mismatch in topology information for sender node a4543f2b4adf1887d3d6c6236923d56a88e3bd8a () in shard e05996c596337d95c44b2811d3fbd1d3a5c78405
+7104| 7:M 07 Dec 2026 06:49:54.889 * Mismatch in topology information for sender node 2ea7e56539b4aefd36556bfe87f363b495670774 () in shard a9416de0a1de98d84fb92da1254a729a6122f548
+7104| 7:M 07 Dec 2026 06:49:54.890 * Cluster state changed: ok
+7104| 7:S 07 Dec 2026 06:49:56.043 * Connecting to PRIMARY 127.0.0.1:7102
+7104| 7:S 07 Dec 2026 06:49:56.043 * PRIMARY <-> REPLICA sync started
+7104| 7:S 07 Dec 2026 06:49:56.044 * Non blocking connect for SYNC fired the event.
+7104| 7:S 07 Dec 2026 06:49:56.044 * Primary replied to PING, replication can continue...
+7104| 7:S 07 Dec 2026 06:49:56.045 * Node 00404e472dfcaffc72f3702b3fe4d24204955237 () is no longer primary of shard 482d9d580f823c0496127c51f5c5a98e762fd83d; removed all 0 slot(s) it used to own
+7104| 7:S 07 Dec 2026 06:49:56.045 * Node 00404e472dfcaffc72f3702b3fe4d24204955237 () is now part of shard 44ac6f01ec9024143cfe854a5cad274684469cb4
+7104| 7:S 07 Dec 2026 06:49:56.045 * Node 00404e472dfcaffc72f3702b3fe4d24204955237 () is now a replica of node a4543f2b4adf1887d3d6c6236923d56a88e3bd8a () in shard 44ac6f01ec9024143cfe854a5cad274684469cb4
+7104| 7:S 07 Dec 2026 06:49:56.064 * Partial resynchronization not possible (no cached primary)
+7104| 7:S 07 Dec 2026 06:49:56.064 * Node 57171deb539806da06e349fac4f32077fd9f9bbf () is no longer primary of shard bbcd05b156162633b0eb03263f9bd6bdc7916683; removed all 0 slot(s) it used to own
+7104| 7:S 07 Dec 2026 06:49:56.064 * Node 57171deb539806da06e349fac4f32077fd9f9bbf () is now part of shard 7daa4af641c04f933f36d5529409c78dc060a3e0
+7104| 7:S 07 Dec 2026 06:49:56.064 * Node 57171deb539806da06e349fac4f32077fd9f9bbf () is now a replica of node 1c4ce798e5a48f286ff2e46aecd46f5afbc0708b () in shard 7daa4af641c04f933f36d5529409c78dc060a3e0
+7104| 7:S 07 Dec 2026 06:50:01.716 * Full resync from primary: f59a39c15d08bac2cf467f0c8e6cf67b8113aadc:0
+7104| 7:S 07 Dec 2026 06:50:01.717 * Replica main thread creating Bio thread to save RDB to disk
+7104| 7:S 07 Dec 2026 06:50:01.718 * Replica bio thread: PRIMARY <-> REPLICA sync: receiving streamed RDB from primary with EOF to disk
+7104| 7:S 07 Dec 2026 06:50:01.718 * Replica bio thread: Done downloading RDB
+7104| 7:S 07 Dec 2026 06:50:01.929 * Replica main thread detected RDB download completion in Bio thread
+7104| 7:S 07 Dec 2026 06:50:01.929 * Loading the RDB and finalizing primary-replica sync...
+7104| 7:S 07 Dec 2026 06:50:01.936 * PRIMARY <-> REPLICA sync: Flushing old data
+7104| 7:S 07 Dec 2026 06:50:01.936 * PRIMARY <-> REPLICA sync: Loading DB in memory
+7104| 7:S 07 Dec 2026 06:50:01.937 * Cleaning slot migration log in anticipation of a load operation.
+7104| 7:S 07 Dec 2026 06:50:01.937 * Loading RDB produced by Valkey version 9.0.6
+7104| 7:S 07 Dec 2026 06:50:01.937 * RDB age 0 seconds
+7104| 7:S 07 Dec 2026 06:50:01.937 * RDB memory usage when created 2.83 Mb
+7104| 7:S 07 Dec 2026 06:50:01.937 * Done loading RDB, keys loaded: 0, keys expired: 0.
+7104| 7:S 07 Dec 2026 06:50:01.937 * PRIMARY <-> REPLICA sync: Finished with success
+7104| 7:S 07 Dec 2026 06:50:08.200 * Mismatch in topology information for sender node a4543f2b4adf1887d3d6c6236923d56a88e3bd8a () in shard 44ac6f01ec9024143cfe854a5cad274684469cb4
+7104| 7:S 07 Dec 2026 06:50:08.201 * Slot range [0, 199] is migrated from node 1c4ce798e5a48f286ff2e46aecd46f5afbc0708b () in shard 7daa4af641c04f933f36d5529409c78dc060a3e0 to node a4543f2b4adf1887d3d6c6236923d56a88e3bd8a () in shard 44ac6f01ec9024143cfe854a5cad274684469cb4.
+7105| 6:M 07 Dec 2026 06:49:53.694 # WARNING Memory overcommit must be enabled! Without it, a background save or replication may fail under low memory condition. Being disabled, it can also cause failures without low memory condition, see https://github.com/jemalloc/jemalloc/issues/1328. To fix this issue add 'vm.overcommit_memory = 1' to /etc/sysctl.conf and then reboot or run the command 'sysctl vm.overcommit_memory=1' for this to take effect.
+7105| 6:M 07 Dec 2026 06:49:53.694 * oO0OoO0OoO0Oo Valkey is starting oO0OoO0OoO0Oo
+7105| 6:M 07 Dec 2026 06:49:53.694 * Valkey version=9.0.6, bits=64, commit=00000000, modified=0, pid=6, just started
+7105| 6:M 07 Dec 2026 06:49:53.694 * Configuration loaded
+7105| 6:M 07 Dec 2026 06:49:53.694 * Increased maximum number of open files to 10032 (it was originally set to 1024).
+7105| 6:M 07 Dec 2026 06:49:53.694 * monotonic clock: POSIX clock_gettime
+7105| 6:M 07 Dec 2026 06:49:53.694 * Running mode=cluster, port=7105.
+7105| 6:M 07 Dec 2026 06:49:53.695 * No cluster configuration found, I'm 00404e472dfcaffc72f3702b3fe4d24204955237
+7105| 6:M 07 Dec 2026 06:49:53.702 * Server initialized
+7105| 6:M 07 Dec 2026 06:49:53.702 * Ready to accept connections tcp
+7105| 6:M 07 Dec 2026 06:49:54.036 * configEpoch set to 5 via CLUSTER SET-CONFIG-EPOCH
+7105| 6:M 07 Dec 2026 06:49:54.038 * Cluster meet 127.0.0.1:7101 (user request from 'id=4 addr=127.0.0.1:41444 laddr=127.0.0.1:7105 fd=11 name=*redacted* user=*redacted* lib-name= lib-ver=').
+7105| 6:M 07 Dec 2026 06:49:54.109 * Successfully completed handshake with 1c4ce798e5a48f286ff2e46aecd46f5afbc0708b ()
+7105| 6:M 07 Dec 2026 06:49:54.109 * Mismatch in topology information for sender node 1c4ce798e5a48f286ff2e46aecd46f5afbc0708b () in shard 950d6b1d3eb1f02e4fa3f9ff811b0ffad65c0a43
+7105| 6:M 07 Dec 2026 06:49:54.507 * Mismatch in topology information for sender node 2ea7e56539b4aefd36556bfe87f363b495670774 () in shard 38348eeb0d66baa4816c39876e14152c18be6c4f
+7105| 6:M 07 Dec 2026 06:49:54.514 * Mismatch in topology information for sender node a4543f2b4adf1887d3d6c6236923d56a88e3bd8a () in shard d64edee9b1a486ecded2dae7904d81e7a5d57d54
+7105| 6:M 07 Dec 2026 06:49:55.714 * Cluster state changed: ok
+7105| 6:S 07 Dec 2026 06:49:56.044 * Connecting to PRIMARY 127.0.0.1:7103
+7105| 6:S 07 Dec 2026 06:49:56.044 * PRIMARY <-> REPLICA sync started
+7105| 6:S 07 Dec 2026 06:49:56.045 * Node c9a9f5caf7f34ce0b5d3613f1c4db69dbe8d359f () is no longer primary of shard fd49f70c48acd76b7276e00bc06fc68f3e10eb69; removed all 0 slot(s) it used to own
+7105| 6:S 07 Dec 2026 06:49:56.045 * Node c9a9f5caf7f34ce0b5d3613f1c4db69dbe8d359f () is now part of shard 0e3b8f15a21db5a41080fef4684c0b05d14d6b1c
+7105| 6:S 07 Dec 2026 06:49:56.045 * Node c9a9f5caf7f34ce0b5d3613f1c4db69dbe8d359f () is now a replica of node 2ea7e56539b4aefd36556bfe87f363b495670774 () in shard 0e3b8f15a21db5a41080fef4684c0b05d14d6b1c
+7105| 6:S 07 Dec 2026 06:49:56.045 * Non blocking connect for SYNC fired the event.
+7105| 6:S 07 Dec 2026 06:49:56.064 * Primary replied to PING, replication can continue...
+7105| 6:S 07 Dec 2026 06:49:56.064 * Node 57171deb539806da06e349fac4f32077fd9f9bbf () is no longer primary of shard bbcd05b156162633b0eb03263f9bd6bdc7916683; removed all 0 slot(s) it used to own
+7105| 6:S 07 Dec 2026 06:49:56.064 * Node 57171deb539806da06e349fac4f32077fd9f9bbf () is now part of shard 7daa4af641c04f933f36d5529409c78dc060a3e0
+7105| 6:S 07 Dec 2026 06:49:56.064 * Node 57171deb539806da06e349fac4f32077fd9f9bbf () is now a replica of node 1c4ce798e5a48f286ff2e46aecd46f5afbc0708b () in shard 7daa4af641c04f933f36d5529409c78dc060a3e0
+7105| 6:S 07 Dec 2026 06:49:56.072 * Partial resynchronization not possible (no cached primary)
+7105| 6:S 07 Dec 2026 06:50:01.129 * Full resync from primary: a9339898b45d142519b31a49e66a8c533884520f:0
+7105| 6:S 07 Dec 2026 06:50:01.130 * Replica main thread creating Bio thread to save RDB to disk
+7105| 6:S 07 Dec 2026 06:50:01.130 * Replica bio thread: PRIMARY <-> REPLICA sync: receiving streamed RDB from primary with EOF to disk
+7105| 6:S 07 Dec 2026 06:50:01.130 * Replica bio thread: Done downloading RDB
+7105| 6:S 07 Dec 2026 06:50:01.749 * Replica main thread detected RDB download completion in Bio thread
+7105| 6:S 07 Dec 2026 06:50:01.749 * Loading the RDB and finalizing primary-replica sync...
+7105| 6:S 07 Dec 2026 06:50:01.757 * PRIMARY <-> REPLICA sync: Flushing old data
+7105| 6:S 07 Dec 2026 06:50:01.758 * PRIMARY <-> REPLICA sync: Loading DB in memory
+7105| 6:S 07 Dec 2026 06:50:01.758 * Cleaning slot migration log in anticipation of a load operation.
+7105| 6:S 07 Dec 2026 06:50:01.758 * Loading RDB produced by Valkey version 9.0.6
+7105| 6:S 07 Dec 2026 06:50:01.758 * RDB age 0 seconds
+7105| 6:S 07 Dec 2026 06:50:01.758 * RDB memory usage when created 2.83 Mb
+7105| 6:S 07 Dec 2026 06:50:01.758 * Done loading RDB, keys loaded: 0, keys expired: 0.
+7105| 6:S 07 Dec 2026 06:50:01.758 * PRIMARY <-> REPLICA sync: Finished with success
+7105| 6:S 07 Dec 2026 06:50:08.052 * New slot import job created: {name: 58609584d4f024cf07b5051d80773e0771791abc, operation: import, source_node_id: unknown, slots: 0-199}.
+7105| 6:S 07 Dec 2026 06:50:08.191 * Slot migration {name: 58609584d4f024cf07b5051d80773e0771791abc, operation: import, source_node_id: unknown, slots: 0-199} state transition: occurring-on-primary -> success
+7105| 6:S 07 Dec 2026 06:50:08.191 * Slot migration {name: 58609584d4f024cf07b5051d80773e0771791abc, operation: import, source_node_id: unknown, slots: 0-199} finished. State: success, Message: 
+7105| 6:S 07 Dec 2026 06:50:08.200 * Mismatch in topology information for sender node a4543f2b4adf1887d3d6c6236923d56a88e3bd8a () in shard 44ac6f01ec9024143cfe854a5cad274684469cb4
+7105| 6:S 07 Dec 2026 06:50:08.201 * Slot range [0, 199] is migrated from node 1c4ce798e5a48f286ff2e46aecd46f5afbc0708b () in shard 7daa4af641c04f933f36d5529409c78dc060a3e0 to node a4543f2b4adf1887d3d6c6236923d56a88e3bd8a () in shard 44ac6f01ec9024143cfe854a5cad274684469cb4.
+7106| 7:M 07 Dec 2026 06:49:53.281 # WARNING Memory overcommit must be enabled! Without it, a background save or replication may fail under low memory condition. Being disabled, it can also cause failures without low memory condition, see https://github.com/jemalloc/jemalloc/issues/1328. To fix this issue add 'vm.overcommit_memory = 1' to /etc/sysctl.conf and then reboot or run the command 'sysctl vm.overcommit_memory=1' for this to take effect.
+7106| 7:M 07 Dec 2026 06:49:53.281 * oO0OoO0OoO0Oo Valkey is starting oO0OoO0OoO0Oo
+7106| 7:M 07 Dec 2026 06:49:53.281 * Valkey version=9.0.6, bits=64, commit=00000000, modified=0, pid=7, just started
+7106| 7:M 07 Dec 2026 06:49:53.281 * Configuration loaded
+7106| 7:M 07 Dec 2026 06:49:53.282 * Increased maximum number of open files to 10032 (it was originally set to 1024).
+7106| 7:M 07 Dec 2026 06:49:53.282 * monotonic clock: POSIX clock_gettime
+7106| 7:M 07 Dec 2026 06:49:53.282 * Running mode=cluster, port=7106.
+7106| 7:M 07 Dec 2026 06:49:53.283 * No cluster configuration found, I'm 57171deb539806da06e349fac4f32077fd9f9bbf
+7106| 7:M 07 Dec 2026 06:49:53.290 * Server initialized
+7106| 7:M 07 Dec 2026 06:49:53.290 * Ready to accept connections tcp
+7106| 7:M 07 Dec 2026 06:49:54.036 * configEpoch set to 6 via CLUSTER SET-CONFIG-EPOCH
+7106| 7:M 07 Dec 2026 06:49:54.038 * Cluster meet 127.0.0.1:7101 (user request from 'id=4 addr=127.0.0.1:35224 laddr=127.0.0.1:7106 fd=11 name=*redacted* user=*redacted* lib-name= lib-ver=').
+7106| 7:M 07 Dec 2026 06:49:54.109 * Successfully completed handshake with 1c4ce798e5a48f286ff2e46aecd46f5afbc0708b ()
+7106| 7:M 07 Dec 2026 06:49:54.109 * Mismatch in topology information for sender node 1c4ce798e5a48f286ff2e46aecd46f5afbc0708b () in shard 2470e1488b555a8fec7241d97cb8b072389e1be1
+7106| 7:M 07 Dec 2026 06:49:54.297 * Mismatch in topology information for sender node 2ea7e56539b4aefd36556bfe87f363b495670774 () in shard 2878eef0482e603992ab193b85ac3457268ce98d
+7106| 7:M 07 Dec 2026 06:49:54.699 * Mismatch in topology information for sender node a4543f2b4adf1887d3d6c6236923d56a88e3bd8a () in shard c04aaedd7d38489c5aece7854625185147a2ab89
+7106| 7:M 07 Dec 2026 06:49:55.303 * Cluster state changed: ok
+7106| 7:M 07 Dec 2026 06:49:56.044 * Node c9a9f5caf7f34ce0b5d3613f1c4db69dbe8d359f () is no longer primary of shard fd49f70c48acd76b7276e00bc06fc68f3e10eb69; removed all 0 slot(s) it used to own
+7106| 7:M 07 Dec 2026 06:49:56.044 * Node c9a9f5caf7f34ce0b5d3613f1c4db69dbe8d359f () is now part of shard 0e3b8f15a21db5a41080fef4684c0b05d14d6b1c
+7106| 7:M 07 Dec 2026 06:49:56.044 * Node c9a9f5caf7f34ce0b5d3613f1c4db69dbe8d359f () is now a replica of node 2ea7e56539b4aefd36556bfe87f363b495670774 () in shard 0e3b8f15a21db5a41080fef4684c0b05d14d6b1c
+7106| 7:S 07 Dec 2026 06:49:56.054 * Connecting to PRIMARY 127.0.0.1:7101
+7106| 7:S 07 Dec 2026 06:49:56.054 * PRIMARY <-> REPLICA sync started
+7106| 7:S 07 Dec 2026 06:49:56.054 * Node 00404e472dfcaffc72f3702b3fe4d24204955237 () is no longer primary of shard 482d9d580f823c0496127c51f5c5a98e762fd83d; removed all 0 slot(s) it used to own
+7106| 7:S 07 Dec 2026 06:49:56.054 * Node 00404e472dfcaffc72f3702b3fe4d24204955237 () is now part of shard 44ac6f01ec9024143cfe854a5cad274684469cb4
+7106| 7:S 07 Dec 2026 06:49:56.054 * Node 00404e472dfcaffc72f3702b3fe4d24204955237 () is now a replica of node a4543f2b4adf1887d3d6c6236923d56a88e3bd8a () in shard 44ac6f01ec9024143cfe854a5cad274684469cb4
+7106| 7:S 07 Dec 2026 06:49:56.063 * Non blocking connect for SYNC fired the event.
+7106| 7:S 07 Dec 2026 06:49:56.071 * Primary replied to PING, replication can continue...
+7106| 7:S 07 Dec 2026 06:49:56.072 * Partial resynchronization not possible (no cached primary)
+7106| 7:S 07 Dec 2026 06:50:01.555 * Full resync from primary: ce17564f1c73a6ef37aa67bf43597dc354255a7e:0
+7106| 7:S 07 Dec 2026 06:50:01.556 * Replica main thread creating Bio thread to save RDB to disk
+7106| 7:S 07 Dec 2026 06:50:01.556 * Replica bio thread: PRIMARY <-> REPLICA sync: receiving streamed RDB from primary with EOF to disk
+7106| 7:S 07 Dec 2026 06:50:01.556 * Replica bio thread: Done downloading RDB
+7106| 7:S 07 Dec 2026 06:50:02.349 * Replica main thread detected RDB download completion in Bio thread
+7106| 7:S 07 Dec 2026 06:50:02.349 * Loading the RDB and finalizing primary-replica sync...
+7106| 7:S 07 Dec 2026 06:50:02.356 * PRIMARY <-> REPLICA sync: Flushing old data
+7106| 7:S 07 Dec 2026 06:50:02.356 * PRIMARY <-> REPLICA sync: Loading DB in memory
+7106| 7:S 07 Dec 2026 06:50:02.356 * Cleaning slot migration log in anticipation of a load operation.
+7106| 7:S 07 Dec 2026 06:50:02.356 * Loading RDB produced by Valkey version 9.0.6
+7106| 7:S 07 Dec 2026 06:50:02.356 * RDB age 1 seconds
+7106| 7:S 07 Dec 2026 06:50:02.356 * RDB memory usage when created 2.81 Mb
+7106| 7:S 07 Dec 2026 06:50:02.356 * Done loading RDB, keys loaded: 0, keys expired: 0.
+7106| 7:S 07 Dec 2026 06:50:02.356 * PRIMARY <-> REPLICA sync: Finished with success
+7106| 7:S 07 Dec 2026 06:50:08.200 * Mismatch in topology information for sender node a4543f2b4adf1887d3d6c6236923d56a88e3bd8a () in shard 44ac6f01ec9024143cfe854a5cad274684469cb4
+7106| 7:S 07 Dec 2026 06:50:08.201 * Slot range [0, 199] is migrated from node 1c4ce798e5a48f286ff2e46aecd46f5afbc0708b () in shard 7daa4af641c04f933f36d5529409c78dc060a3e0 to node a4543f2b4adf1887d3d6c6236923d56a88e3bd8a () in shard 44ac6f01ec9024143cfe854a5cad274684469cb4.

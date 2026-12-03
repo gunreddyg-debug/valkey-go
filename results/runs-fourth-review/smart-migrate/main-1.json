@@ -1,0 +1,441 @@
+{
+  "label": "main",
+  "run": 1,
+  "build": "m2",
+  "options": {
+    "ShardsRefreshInterval": "10s"
+  },
+  "args": [
+    "-fail-kind",
+    "migrate",
+    "-migrate-slots",
+    "0-199",
+    "-key-slots",
+    "0-199",
+    "-after-migrate",
+    "10s",
+    "-duration",
+    "60s",
+    "-errorstats-poll",
+    "20ms",
+    "-label",
+    "main",
+    "-run",
+    "1",
+    "-json",
+    "runs-fourth-review/smart-migrate/main-1.json"
+  ],
+  "fail_kind": "migrate",
+  "fail_mode": "migrate",
+  "fail_seconds": 0,
+  "fail_hold_s": 0,
+  "goroutines": 200,
+  "duration_s": 60,
+  "run_length_s": 15.269339648,
+  "timeout_ms": 2000,
+  "addr": "127.0.0.1:16379",
+  "old_primary": "127.0.0.1:7101",
+  "slots": [
+    [
+      0,
+      5460
+    ]
+  ],
+  "key_slots": "0-199",
+  "fail_at_s": 5.002243318,
+  "restored_at_s": 5.261122757,
+  "requests": 4898491,
+  "ok": 4898491,
+  "err_no_slot": 0,
+  "err_deadline": 0,
+  "err_other": 0,
+  "other_errors": null,
+  "ops_per_s": 320805.687274211,
+  "longest_ok_ms": 73.31,
+  "longest_ok_started_at_s": 5.198191399,
+  "first_ok_after_fail_ms": 0.735,
+  "first_err_at_s": -1,
+  "last_err_after_fail_ms": -1,
+  "no_slot_from_ms": -1,
+  "no_slot_to_ms": -1,
+  "flagged_fail_line_ms": -1,
+  "promote_line_ms": -1,
+  "promoted_line_ms": -1,
+  "failed_over_line_ms": -1,
+  "promotion_ms": 260.289,
+  "promotion_source": "watcher",
+  "promotion_to_first_ok_ms": -259.554,
+  "stale_route_ms": 617.467,
+  "last_moved_old_primary_ms": 619.465,
+  "latency_ok_all": {
+    "count": 4898491,
+    "p50_ms": 0.552,
+    "p99_ms": 2.08,
+    "p999_ms": 2.976,
+    "max_ms": 73.728
+  },
+  "latency_ok_failure_window": {
+    "count": 320971,
+    "p50_ms": 0.648,
+    "p99_ms": 2.72,
+    "p999_ms": 4.288,
+    "max_ms": 73.728
+  },
+  "latency_window_from_s": 5.002243318,
+  "latency_window_to_s": 6.262532318,
+  "cluster_shards_init": 1,
+  "cluster_shards_run": 3,
+  "cluster_shards_after_fail": 3,
+  "cluster_shards_in_no_primary_window": 0,
+  "cluster_shards_max_per_s": 2,
+  "cluster_shards_by_addr": {
+    "127.0.0.1:16379": 4
+  },
+  "cluster_shards_times_ms": [
+    875.589,
+    880.714,
+    5509.827
+  ],
+  "cluster_shards_off_endpoint": 0,
+  "cluster_shards_off_endpoint_run": 0,
+  "cluster_shards_off_endpoint_times_ms": null,
+  "getslotmigrations_by_addr": {},
+  "getslotmigrations_run": 0,
+  "getslotmigrations_after_fail": 0,
+  "dials": {
+    "127.0.0.1:16379": 1,
+    "127.0.0.1:7101": 1,
+    "127.0.0.1:7103": 1
+  },
+  "dial_errors": {},
+  "bytes_by_addr_run": {
+    "127.0.0.1:16379": 255,
+    "127.0.0.1:7101": 84932112,
+    "127.0.0.1:7103": 147617868
+  },
+  "server_errors": {
+    "totals": {
+      "MOVED": 117829
+    },
+    "by_node": {
+      "127.0.0.1:7101": {
+        "MOVED": 117829
+      }
+    },
+    "last_at_s": {
+      "127.0.0.1:7101": {
+        "MOVED": 5.881997354
+      }
+    },
+    "per_second": {
+      "MOVED": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        117829,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "poll_interval_ms": 20
+  },
+  "server_moved": 117829,
+  "server_ask": 0,
+  "migration": {
+    "source": "127.0.0.1:7101",
+    "target": "127.0.0.1:7103",
+    "target_id": "a367a676d99952ab8be0f08a5226581509bfb995",
+    "slots": [
+      0,
+      199
+    ],
+    "start_s": 5.002243318,
+    "accepted_ms": 0.347,
+    "reply": "OK",
+    "job": "41490fbfd1102339ea771075094fb1688825e508",
+    "success_ms": 258.879,
+    "target_success_ms": 245.63,
+    "handover_ms": 245.63,
+    "states": [
+      {
+        "ms": 0.429,
+        "node": "127.0.0.1:7101",
+        "state": "reading-establish-response"
+      },
+      {
+        "ms": 0.892,
+        "node": "127.0.0.1:7103",
+        "state": "waiting-for-ack"
+      },
+      {
+        "ms": 6.155,
+        "node": "127.0.0.1:7101",
+        "state": "waiting-to-snapshot"
+      },
+      {
+        "ms": 6.706,
+        "node": "127.0.0.1:7103",
+        "state": "receiving-snapshot"
+      },
+      {
+        "ms": 95.291,
+        "node": "127.0.0.1:7101",
+        "state": "snapshotting"
+      },
+      {
+        "ms": 102.541,
+        "node": "127.0.0.1:7103",
+        "state": "waiting-for-paused"
+      },
+      {
+        "ms": 107.737,
+        "node": "127.0.0.1:7101",
+        "state": "waiting-to-pause"
+      },
+      {
+        "ms": 197.257,
+        "node": "127.0.0.1:7101",
+        "state": "failover-paused"
+      },
+      {
+        "ms": 245.323,
+        "node": "127.0.0.1:7101",
+        "state": "failover-granted"
+      },
+      {
+        "ms": 245.63,
+        "node": "127.0.0.1:7103",
+        "state": "success"
+      },
+      {
+        "ms": 258.879,
+        "node": "127.0.0.1:7101",
+        "state": "success"
+      }
+    ],
+    "polls": 43,
+    "handover_seen_ms": 260.289,
+    "route_converged_ms": 632.126,
+    "source_bytes_after_handover": 5453106,
+    "last_moved_ms": 634.124
+  },
+  "topology": {
+    "fail_flag_seen_ms": -1,
+    "no_primary_start_ms": -1,
+    "no_primary_end_ms": -1,
+    "no_primary_window_ms": -1,
+    "no_primary_polls": 0,
+    "promoted_ms": 260.289,
+    "new_primary": "127.0.0.1:7103",
+    "polls": 1023,
+    "nodes_reporting_no_primary": 0
+  },
+  "timeline": [
+    {
+      "t": 0,
+      "ok": 323804,
+      "no_slot": 0,
+      "deadline": 0,
+      "other": 0,
+      "cluster_shards": 0,
+      "server_moved": 0,
+      "server_ask": 0
+    },
+    {
+      "t": 1,
+      "ok": 331071,
+      "no_slot": 0,
+      "deadline": 0,
+      "other": 0,
+      "cluster_shards": 0,
+      "server_moved": 0,
+      "server_ask": 0
+    },
+    {
+      "t": 2,
+      "ok": 335187,
+      "no_slot": 0,
+      "deadline": 0,
+      "other": 0,
+      "cluster_shards": 0,
+      "server_moved": 0,
+      "server_ask": 0
+    },
+    {
+      "t": 3,
+      "ok": 326024,
+      "no_slot": 0,
+      "deadline": 0,
+      "other": 0,
+      "cluster_shards": 0,
+      "server_moved": 0,
+      "server_ask": 0
+    },
+    {
+      "t": 4,
+      "ok": 335720,
+      "no_slot": 0,
+      "deadline": 0,
+      "other": 0,
+      "cluster_shards": 0,
+      "server_moved": 0,
+      "server_ask": 0
+    },
+    {
+      "t": 5,
+      "ok": 221015,
+      "no_slot": 0,
+      "deadline": 0,
+      "other": 0,
+      "cluster_shards": 2,
+      "server_moved": 117829,
+      "server_ask": 0
+    },
+    {
+      "t": 6,
+      "ok": 327083,
+      "no_slot": 0,
+      "deadline": 0,
+      "other": 0,
+      "cluster_shards": 0,
+      "server_moved": 0,
+      "server_ask": 0
+    },
+    {
+      "t": 7,
+      "ok": 313774,
+      "no_slot": 0,
+      "deadline": 0,
+      "other": 0,
+      "cluster_shards": 0,
+      "server_moved": 0,
+      "server_ask": 0
+    },
+    {
+      "t": 8,
+      "ok": 324098,
+      "no_slot": 0,
+      "deadline": 0,
+      "other": 0,
+      "cluster_shards": 0,
+      "server_moved": 0,
+      "server_ask": 0
+    },
+    {
+      "t": 9,
+      "ok": 325860,
+      "no_slot": 0,
+      "deadline": 0,
+      "other": 0,
+      "cluster_shards": 0,
+      "server_moved": 0,
+      "server_ask": 0
+    },
+    {
+      "t": 10,
+      "ok": 331643,
+      "no_slot": 0,
+      "deadline": 0,
+      "other": 0,
+      "cluster_shards": 1,
+      "server_moved": 0,
+      "server_ask": 0
+    },
+    {
+      "t": 11,
+      "ok": 328213,
+      "no_slot": 0,
+      "deadline": 0,
+      "other": 0,
+      "cluster_shards": 0,
+      "server_moved": 0,
+      "server_ask": 0
+    },
+    {
+      "t": 12,
+      "ok": 331730,
+      "no_slot": 0,
+      "deadline": 0,
+      "other": 0,
+      "cluster_shards": 0,
+      "server_moved": 0,
+      "server_ask": 0
+    },
+    {
+      "t": 13,
+      "ok": 331039,
+      "no_slot": 0,
+      "deadline": 0,
+      "other": 0,
+      "cluster_shards": 0,
+      "server_moved": 0,
+      "server_ask": 0
+    },
+    {
+      "t": 14,
+      "ok": 324136,
+      "no_slot": 0,
+      "deadline": 0,
+      "other": 0,
+      "cluster_shards": 0,
+      "server_moved": 0,
+      "server_ask": 0
+    },
+    {
+      "t": 15,
+      "ok": 88094,
+      "no_slot": 0,
+      "deadline": 0,
+      "other": 0,
+      "cluster_shards": 0,
+      "server_moved": 0,
+      "server_ask": 0
+    },
+    {
+      "t": 16,
+      "ok": 0,
+      "no_slot": 0,
+      "deadline": 0,
+      "other": 0,
+      "cluster_shards": 0,
+      "server_moved": 0,
+      "server_ask": 0
+    },
+    {
+      "t": 17,
+      "ok": 0,
+      "no_slot": 0,
+      "deadline": 0,
+      "other": 0,
+      "cluster_shards": 0,
+      "server_moved": 0,
+      "server_ask": 0
+    }
+  ],
+  "script_output": [
+    "[t= 5.003s] MIGRATESLOTS SLOTSRANGE 0 199 NODE a367a676d99952ab8be0f08a5226581509bfb995 (127.0.0.1:7103) on 127.0.0.1:7101: OK",
+    "[t= 5.003s] migration 41490fbfd1102339ea771075094fb1688825e508 on the source 127.0.0.1:7101: reading-establish-response ",
+    "[t= 5.003s] migration 41490fbfd1102339ea771075094fb1688825e508 on the target 127.0.0.1:7103: waiting-for-ack ",
+    "[t= 5.009s] migration 41490fbfd1102339ea771075094fb1688825e508 on the source 127.0.0.1:7101: waiting-to-snapshot ",
+    "[t= 5.009s] migration 41490fbfd1102339ea771075094fb1688825e508 on the target 127.0.0.1:7103: receiving-snapshot ",
+    "[t= 5.099s] migration 41490fbfd1102339ea771075094fb1688825e508 on the source 127.0.0.1:7101: snapshotting ",
+    "[t= 5.105s] migration 41490fbfd1102339ea771075094fb1688825e508 on the target 127.0.0.1:7103: waiting-for-paused ",
+    "[t= 5.110s] migration 41490fbfd1102339ea771075094fb1688825e508 on the source 127.0.0.1:7101: waiting-to-pause ",
+    "[t= 5.200s] migration 41490fbfd1102339ea771075094fb1688825e508 on the source 127.0.0.1:7101: failover-paused ",
+    "[t= 5.248s] migration 41490fbfd1102339ea771075094fb1688825e508 on the source 127.0.0.1:7101: failover-granted ",
+    "[t= 5.256s] migration 41490fbfd1102339ea771075094fb1688825e508 on the target 127.0.0.1:7103: success ",
+    "[t= 5.269s] migration 41490fbfd1102339ea771075094fb1688825e508 on the source 127.0.0.1:7101: success "
+  ]
+}

@@ -1,0 +1,49 @@
+bench: label=main run=3 build=m3 options=map[ShardsRefreshInterval:10s]
+bench: 200 goroutines, 1m0s, 2s per request, 1000 keys in slots 0-199; migration of slots 0-199 from 127.0.0.1:7101 to 127.0.0.1:7103 at t=5s, run ends 10s after its success
+migrate: [t= 5.003s] MIGRATESLOTS SLOTSRANGE 0 199 NODE 3df67fc6c15692d452a13d6147692057fe57af76 (127.0.0.1:7103) on 127.0.0.1:7101: OK
+migrate: [t= 5.003s] migration d109f94fbefec4680fa36476e237b337f974173f on the source 127.0.0.1:7101: reading-establish-response 
+migrate: [t= 5.003s] migration d109f94fbefec4680fa36476e237b337f974173f on the target 127.0.0.1:7103: waiting-for-ack 
+migrate: [t= 5.009s] migration d109f94fbefec4680fa36476e237b337f974173f on the source 127.0.0.1:7101: waiting-to-snapshot 
+migrate: [t= 5.009s] migration d109f94fbefec4680fa36476e237b337f974173f on the target 127.0.0.1:7103: receiving-snapshot 
+migrate: [t= 5.089s] migration d109f94fbefec4680fa36476e237b337f974173f on the source 127.0.0.1:7101: snapshotting 
+migrate: [t= 5.095s] migration d109f94fbefec4680fa36476e237b337f974173f on the source 127.0.0.1:7101: waiting-to-pause 
+migrate: [t= 5.096s] migration d109f94fbefec4680fa36476e237b337f974173f on the target 127.0.0.1:7103: waiting-for-paused 
+migrate: [t= 5.190s] migration d109f94fbefec4680fa36476e237b337f974173f on the source 127.0.0.1:7101: failover-paused 
+migrate: [t= 5.220s] migration d109f94fbefec4680fa36476e237b337f974173f on the source 127.0.0.1:7101: failover-granted 
+migrate: [t= 5.227s] migration d109f94fbefec4680fa36476e237b337f974173f on the target 127.0.0.1:7103: success 
+migrate: [t= 5.238s] migration d109f94fbefec4680fa36476e237b337f974173f on the source 127.0.0.1:7101: success 
+
+=== result label=main run=3 build=m3 options=map[ShardsRefreshInterval:10s] mode=migrate hold=0s ===
+failed primary 127.0.0.1:7101 (slots [[0 5460]]): failure at t=5.002s, restored at t=5.233s
+requests 5525359: ok 5525359, ErrNoSlot 0, context deadline 0, other 0
+longest success 53.2ms (started at t=5.188s); first success after the failure +0.001s; errors from t=-1.000s to never after the failure; ErrNoSlot from never to never
+CLUSTER SHARDS sent: 1 while creating the client, 2 during the run, 2 after the failure, 0 in the no-primary window, max 1/s; by address map[127.0.0.1:16379:3]
+CLUSTER SHARDS times after the failure (s): +0.608 +5.047
+CLUSTER SHARDS to other addresses than the discovery endpoint 127.0.0.1:16379: 0 (0 during the run); CLUSTER GETSLOTMIGRATIONS: 0 during the run, by address map[]
+dials: 127.0.0.1:16379=1 127.0.0.1:7101=1 127.0.0.1:7103=1
+topology (CLUSTER SHARDS on every node every 100ms): old primary flagged fail never; no online primary from never to never (-1ms, 0 polls on 0 nodes); new primary 127.0.0.1:7103 +0.222s
+promotion +0.222s (watcher; PROMOTE line never, FLAGGED_FAIL line never); promotion → first success -0.222s; client traffic to the old primary until +0.386s after the promotion, its last MOVED +0.399s after it
+server errors (INFO errorstats, all nodes, before → after the run): MOVED 80517, ASK 0, other map[]; restarts map[]
+latency of successes: run n=5525359 p50 0.520ms p99 1.328ms p999 2.080ms max 53.2ms; 362598 ops/s over 15.2s
+latency of successes in the failure window t=5.0s..6.2s: n=398498 p50 0.568ms p99 1.616ms p999 2.720ms max 53.2ms
+migration d109f94fbefec4680fa36476e237b337f974173f of slots 0-199 127.0.0.1:7101 → 127.0.0.1:7103: MIGRATESLOTS at t=5.002s, source success +0.231s, target success +0.218s, handover seen by the watcher +0.222s; client traffic to the source until +0.390s after the handover (3723391 bytes from it on), last MOVED from the source +0.404s after it; error ""
+timeline (by request end time):
+     t        ok  ErrNoSlot   deadline      other  CLUSTER_SHARDS  MOVED(srv)  ASK(srv)
+    0s    351355          0          0          0          0           0         0
+    1s    365320          0          0          0          0           0         0
+    2s    370935          0          0          0          0           0         0
+    3s    371035          0          0          0          0           0         0
+    4s    371475          0          0          0          0           0         0
+    5s    286158          0          0          0          1       80517         0
+    6s    374020          0          0          0          0           0         0
+    7s    369261          0          0          0          0           0         0
+    8s    366679          0          0          0          0           0         0
+    9s    371635          0          0          0          0           0         0
+   10s    359973          0          0          0          1           0         0
+   11s    368482          0          0          0          0           0         0
+   12s    367682          0          0          0          0           0         0
+   13s    372618          0          0          0          0           0         0
+   14s    372416          0          0          0          0           0         0
+   15s     86315          0          0          0          0           0         0
+   16s         0          0          0          0          0           0         0
+   17s         0          0          0          0          0           0         0

@@ -1,0 +1,56 @@
+bench: label=r7 run=1 build=r7 options=map[ShardsRefreshInterval:10s]
+bench: 200 goroutines, 30s, 2s per request, 1000 keys in slots [[0 5460]] of primary 127.0.0.1:7101; pause at t=5s for 12s, promotion held 0s
+fail-primary.sh: [t= 5.147s] FAILED port=7101 mode=pause container=lf-valkey-7101
+fail-primary.sh: [t= 5.150s] [05:46:57] pause lf-valkey-7101 (primary of slot 0) for 12s
+fail-primary.sh: [t=17.244s] RESTORED port=7101
+fail-primary.sh: [t=17.267s] [05:47:09] restored lf-valkey-7101; slot 0 is now owned by port 7106
+
+=== result label=r7 run=1 build=r7 options=map[ShardsRefreshInterval:10s] mode=pause hold=0s ===
+failed primary 127.0.0.1:7101 (slots [[0 5460]]): failure at t=5.147s, restored at t=17.244s
+requests 5473160: ok 5471960, ErrNoSlot 0, context deadline 1112, other 88
+  other       88  first at t=16.999s  i/o timeout
+longest success 253.0ms (started at t=16.999s); first success after the failure +12.104s; errors from t=7.113s to +12.100s after the failure; ErrNoSlot from never to never
+CLUSTER SHARDS sent: 1 while creating the client, 4 during the run, 4 after the failure, 0 in the no-primary window, max 2/s; by address map[127.0.0.1:16379:5]
+CLUSTER SHARDS times after the failure (s): +5.704 +12.049 +12.708 +15.124
+CLUSTER SHARDS to other addresses than the discovery endpoint 127.0.0.1:16379: 0 (0 during the run); CLUSTER GETSLOTMIGRATIONS: 0 during the run, by address map[]
+dials: 127.0.0.1:16379=1 127.0.0.1:7101=3 127.0.0.1:7106=1
+topology (CLUSTER SHARDS on every node every 100ms): old primary flagged fail +7.256s; no online primary from +7.256s to +7.577s (321ms, 30 polls on 5 nodes); new primary 127.0.0.1:7106 +7.537s
+promotion +7.537s (watcher; PROMOTE line never, FLAGGED_FAIL line never); promotion → first success +4.567s; client traffic to the old primary until +4.567s after the promotion, its last MOVED +4.620s after it
+server errors (INFO errorstats, all nodes, before → after the run): MOVED 174, ASK 0, other map[]; restarts map[]
+latency of successes: run n=5471960 p50 0.568ms p99 2.272ms p999 3.168ms max 254.0ms; 182396 ops/s over 30.0s
+latency of successes in the failure window t=5.1s..18.3s: n=341845 p50 0.536ms p99 2.272ms p999 4.000ms max 254.0ms
+timeline (by request end time):
+     t        ok  ErrNoSlot   deadline      other  CLUSTER_SHARDS  MOVED(srv)  ASK(srv)
+    0s    283442          0          0          0          0           0         0
+    1s    288227          0          0          0          0           0         0
+    2s    299393          0          0          0          0           0         0
+    3s    313804          0          0          0          0           0         0
+    4s    303671          0          0          0          0           0         0
+    5s     31571          0          0          0          0           0         0
+    6s         0          0          0          0          0           0         0
+    7s         0          0        200          0          0           0         0
+    8s         0          0          0          0          0           0         0
+    9s         0          0        200          0          0           0         0
+   10s         0          0          0          0          1           0         0
+   11s         0          0        200          0          0           0         0
+   12s         0          0          0          0          0           0         0
+   13s         0          0        200          0          0           0         0
+   14s         0          0          0          0          0           0         0
+   15s         0          0        200          0          0           0         0
+   16s         0          0          0         88          0           0         0
+   17s    237112          0        112          0          2         174         0
+   18s    331884          0          0          0          0           0         0
+   19s    321868          0          0          0          0           0         0
+   20s    333275          0          0          0          1           0         0
+   21s    314037          0          0          0          0           0         0
+   22s    326462          0          0          0          0           0         0
+   23s    300237          0          0          0          0           0         0
+   24s    300986          0          0          0          0           0         0
+   25s    301378          0          0          0          0           0         0
+   26s    297261          0          0          0          0           0         0
+   27s    300102          0          0          0          0           0         0
+   28s    290660          0          0          0          0           0         0
+   29s    296163          0          0          0          0           0         0
+   30s       427          0          0          0          0           0         0
+   31s         0          0          0          0          0           0         0
+   32s         0          0          0          0          0           0         0

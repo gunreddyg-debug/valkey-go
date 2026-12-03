@@ -1,0 +1,12 @@
+--- a/cluster.go
++++ b/cluster.go
+@@ -174,7 +174,8 @@
+ 	c.mu.RLock()
+ 	n := len(c.conns)
+ 	c.mu.RUnlock()
+-	return clusterRefreshAutoMaxDelay(n)
++	_ = n
++	return clusterRefreshAutoMaxDelay(1000) // test bed only: emulate a cluster of 1000 nodes (lazy refresh delay up to 30s)
+ }
+ 
+ func (c *clusterClient) clusterRefreshBatchDelay() time.Duration {

@@ -50,6 +50,26 @@ OUT=runs-closehook-main QUEUE=queues/closehook-main.txt ./run-208-209.sh   # 6 r
 ./analyze-ar.py runs-closehook-main > runs-closehook-main/analysis.md
 ```
 
+The PR after its fourth review (3 December: the refresh timing and the singleflight changes removed, and
+`ShardsRefreshInterval` caps the delay of a lazy refresh), against main. In the same checkout as the runs above, or a
+fresh one:
+
+```bash
+./setup-trees-fourth-review.sh
+cd bench-ar && TREES="m2 m2big r7 r7big" ./build-ar.sh && cd ..
+OUT=runs-fourth-review QUEUE=queues/r7.txt ./run-208-209.sh   # 40 runs, about 35 minutes
+./analyze-ar.py runs-fourth-review > runs-fourth-review/analysis.md
+```
+
+The final PR (the same as after the fourth review, with redirects followed exactly as on main), against main 37d4210:
+
+```bash
+./setup-trees-final.sh
+cd bench-ar && TREES="m3 m3big r8 r8big" ./build-ar.sh && cd ..
+OUT=runs-final QUEUE=queues/final.txt ./run-208-209.sh   # 62 runs, about 55 minutes
+./analyze-ar.py runs-final > runs-final/analysis.md
+```
+
 `run-208-209.sh` brings a fresh cluster up for every run (`up.sh`), runs one line of the queue, saves `<scenario>/<label>-<round>.json` plus the bench, HAProxy and Valkey logs, and takes the cluster down at the end (`down.sh`). The queue file is read again before every run, so lines can be appended while it runs. `touch $OUT/STOP` stops it after the current run.
 
 One bench run by hand, for example a crash with the PR and nothing set:
@@ -74,6 +94,10 @@ bench-ar/bin/bench-final8 -fail-mode kill -fail-seconds 12 -fail-hold 0 -duratio
 
 `setup-trees-closehook.sh` makes trees with some of the same names for `runs-closehook`: `r2` and `r2big` are the PR before its last commit (`905a541`), `r2fix` and `r2fixbig` the PR with it (`6295380`), each merged into main `215a50d` as GitHub tests a pull request, and `m2` and `m2vd` are main `215a50d`.
 
+`setup-trees-fourth-review.sh` makes `m2` (main `215a50d`, as above), `m2big`, `r7` (the PR after its fourth review, merged into main `215a50d`) and `r7big`. `r7` still compared a MOVED with the node that sent it, which the final PR dropped; the script makes it from the final PR with `patches/redirect-back-r7.patch`. The big ones have `patches/emulate-1000-nodes-main.patch`, which fixes the size of the cluster at 1,000 nodes for the delay of a lazy refresh: up to 30 s.
+
+`setup-trees-final.sh` makes `m3` (main `37d4210`), `m3big`, `r8` (the final PR, merged into main `37d4210`) and `r8big`, the big ones with the same patch.
+
 ## Scenarios
 
 | Scenario | Flags | What happens |
@@ -89,6 +113,7 @@ bench-ar/bin/bench-final8 -fail-mode kill -fail-seconds 12 -fail-hold 0 -duratio
 | `smart-idle-kill` | `-idle-from 4s -idle-until 22s -shards-refresh 0s` | The client is idle while the primary crashes and resumes with the dead node in its slot map |
 | `smart-pipe-kill` | `-pipeline 10` | A crash with `DoMulti` pipelines of 10 commands |
 | `smart-big-*` | `bench-final8big`, `bench-m2vd -max-refresh-delay 30s` | The 1,000-node emulation: crash, crash with a 1 s periodic refresh, hung primary, periodic refresh without failure |
+| `smart-big-kill1s` | `-fail-mode kill -shards-refresh 1s`, 1,000-node emulation | A crash with a 1 s `ShardsRefreshInterval`, which caps the delay of a lazy refresh in the PR after its fourth review |
 | `steady` | `-no-fail` | No failure, for throughput and latency |
 | `lifetime-steady`, `lifetime-big-steady` | `-no-fail -shards-refresh 0s -conn-lifetime 1s` | No failure, and every connection is closed after 1 s (`ConnLifetime`), so the refreshes counted are the ones that closing connections start. `big`: the 1,000-node emulation |
 
@@ -99,6 +124,8 @@ The main metric is the time from the promotion (as the watcher sees it) to the f
 | Directory | What | Runs |
 | --- | --- | --- |
 | `results/runs-second-review` | The PR after its second review against main, every scenario, alternating builds | 51 |
+| `results/runs-final` | The final PR against main `37d4210`: planned failover with 1 and 20 clients, migration, crash (6 runs per build), promotion held 3 s, crash with 20 clients, hung primary, idle client, 1,000-node crash with `ShardsRefreshInterval` 10 s and 1 s, periodic refresh without failure, no failure; alternating builds | 62 |
+| `results/runs-fourth-review` | The PR after its fourth review against main `215a50d`: planned failover, migration, crash, hung primary, idle client, 1,000-node crash with `ShardsRefreshInterval` 10 s and 1 s, periodic refresh without failure, no failure; alternating builds | 40 |
 | `results/runs-closehook` | The last commit: the PR before and after it, through a crash, a hung primary, an idle client and `ConnLifetime`, alternating builds | 32 |
 | `results/runs-closehook-main` | `ConnLifetime` on main `215a50d`, to compare with `runs-closehook` | 6 |
 | `results/runs-final8` | The version reviewed on 8 November with nothing set, every scenario | 19 |

@@ -1,0 +1,113 @@
+[06:31:01] removing containers and volumes
+[06:31:01] down
+[06:31:02] starting containers
+ Volume local-failover_data-7101 Creating 
+ Volume local-failover_data-7101 Creating 
+ Volume local-failover_data-7102 Creating 
+ Volume local-failover_data-7102 Creating 
+ Volume local-failover_data-7105 Creating 
+ Volume local-failover_data-7104 Creating 
+ Volume local-failover_data-7103 Creating 
+ Volume local-failover_data-7103 Creating 
+ Volume local-failover_data-7106 Creating 
+ Volume local-failover_data-7106 Creating 
+ Volume local-failover_data-7104 Creating 
+ Volume local-failover_data-7105 Creating 
+ Volume local-failover_data-7101 Created 
+ Volume local-failover_data-7101 Created 
+ Container lf-valkey-7101 Creating 
+ Volume local-failover_data-7106 Created 
+ Volume local-failover_data-7106 Created 
+ Container lf-valkey-7106 Creating 
+ Volume local-failover_data-7104 Created 
+ Volume local-failover_data-7104 Created 
+ Container lf-valkey-7104 Creating 
+ Volume local-failover_data-7102 Created 
+ Volume local-failover_data-7102 Created 
+ Container lf-valkey-7102 Creating 
+ Volume local-failover_data-7103 Created 
+ Volume local-failover_data-7103 Created 
+ Container lf-valkey-7103 Creating 
+ Volume local-failover_data-7105 Created 
+ Volume local-failover_data-7105 Created 
+ Container lf-valkey-7105 Creating 
+ Container lf-valkey-7106 Created 
+ Container lf-valkey-7101 Created 
+ Container lf-valkey-7105 Created 
+ Container lf-valkey-7104 Created 
+ Container lf-valkey-7103 Created 
+ Container lf-valkey-7102 Created 
+ Container lf-haproxy Creating 
+ Container lf-haproxy Created 
+ Container lf-valkey-7106 Starting 
+ Container lf-valkey-7101 Starting 
+ Container lf-valkey-7102 Starting 
+ Container lf-valkey-7103 Starting 
+ Container lf-valkey-7104 Starting 
+ Container lf-valkey-7105 Starting 
+ Container lf-valkey-7106 Started 
+ Container lf-valkey-7101 Started 
+ Container lf-valkey-7102 Started 
+ Container lf-valkey-7103 Started 
+ Container lf-valkey-7104 Started 
+ Container lf-valkey-7105 Started 
+ Container lf-haproxy Starting 
+ Container lf-haproxy Started 
+[06:31:04] creating the cluster
+>>> Performing hash slots allocation on 6 nodes...
+Master[0] -> Slots 0 - 5460
+Master[1] -> Slots 5461 - 10922
+Master[2] -> Slots 10923 - 16383
+Adding replica 127.0.0.1:7105 to 127.0.0.1:7101
+Adding replica 127.0.0.1:7106 to 127.0.0.1:7102
+Adding replica 127.0.0.1:7104 to 127.0.0.1:7103
+>>> Trying to optimize slaves allocation for anti-affinity
+[WARNING] Some slaves are in the same host as their master
+M: 52e9c372afd9d7f3cde132667761247a6ba8d8df 127.0.0.1:7101
+   slots:[0-5460] (5461 slots) master
+M: a8459a302fabda64fa0e4f293112708dd27f22f0 127.0.0.1:7102
+   slots:[5461-10922] (5462 slots) master
+M: 622bce0bbeba381704b5b3e72a7cd68ff0bd0768 127.0.0.1:7103
+   slots:[10923-16383] (5461 slots) master
+S: c2aa09b66dcb0bf31b855cbdc28ffdf3e1d94ef9 127.0.0.1:7104
+   replicates 52e9c372afd9d7f3cde132667761247a6ba8d8df
+S: 724b0377ea9722da98f3ab2940b9865f823ff3b3 127.0.0.1:7105
+   replicates a8459a302fabda64fa0e4f293112708dd27f22f0
+S: 67197d505ab6665884997fc20ae1682c372a8d93 127.0.0.1:7106
+   replicates 622bce0bbeba381704b5b3e72a7cd68ff0bd0768
+>>> Nodes configuration updated
+>>> Assign a different config epoch to each node
+>>> Sending CLUSTER MEET messages to join the cluster
+Waiting for the cluster to join
+..
+>>> Performing Cluster Check (using node 127.0.0.1:7101)
+M: 52e9c372afd9d7f3cde132667761247a6ba8d8df 127.0.0.1:7101
+   slots:[0-5460] (5461 slots) master
+   1 additional replica(s)
+M: a8459a302fabda64fa0e4f293112708dd27f22f0 127.0.0.1:7102
+   slots:[5461-10922] (5462 slots) master
+   1 additional replica(s)
+S: c2aa09b66dcb0bf31b855cbdc28ffdf3e1d94ef9 127.0.0.1:7104
+   slots: (0 slots) slave
+   replicates 52e9c372afd9d7f3cde132667761247a6ba8d8df
+S: 67197d505ab6665884997fc20ae1682c372a8d93 127.0.0.1:7106
+   slots: (0 slots) slave
+   replicates 622bce0bbeba381704b5b3e72a7cd68ff0bd0768
+M: 622bce0bbeba381704b5b3e72a7cd68ff0bd0768 127.0.0.1:7103
+   slots:[10923-16383] (5461 slots) master
+   1 additional replica(s)
+S: 724b0377ea9722da98f3ab2940b9865f823ff3b3 127.0.0.1:7105
+   slots: (0 slots) slave
+   replicates a8459a302fabda64fa0e4f293112708dd27f22f0
+[OK] All nodes agree about slots configuration.
+>>> Check for open slots...
+>>> Check slots coverage...
+[OK] All 16384 slots covered.
+[06:31:07] waiting for cluster_state:ok and replica sync
+[06:31:13] cluster healthy; discovery endpoint 127.0.0.1:16379
+  127.0.0.1:7101   myself,master          0-5460
+  127.0.0.1:7102   master                 5461-10922
+  127.0.0.1:7103   master                 10923-16383
+  127.0.0.1:7104   slave                 
+  127.0.0.1:7105   slave                 
+  127.0.0.1:7106   slave                 
