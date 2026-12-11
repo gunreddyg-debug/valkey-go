@@ -197,6 +197,8 @@ If the OpenTelemetry is enabled by the `valkeyotel.NewClient(option)`, then ther
 - valkey_do_cache_miss
 - valkey_do_cache_hits
 
+In that case, `valkey_command_duration_seconds` samples from `DoCache`/`DoMultiCache` are tagged with a `db.cache.source` attribute (`local` or `remote`) so you can tell which operations were executed against valkey and which were served from the client-side memory.
+
 ### MGET/JSON.MGET Client-Side Caching Helpers
 
 `valkey.MGetCache` and `valkey.JsonMGetCache` are handy helpers fetching multiple keys across different slots through the client-side caching.
@@ -506,7 +508,7 @@ client, err := valkey.NewClient(valkey.ClientOption{
     ClusterOption: valkey.ClusterOption{
         // Set this to periodically refresh the cluster topology.
         // Without it, newly added or removed replicas won't be picked up,
-        // because the topology is only refreshed on MOVED/ASK errors or connection closures.
+        // because the topology is otherwise only refreshed after MOVED replies, errors or closed connections.
         ShardsRefreshInterval: 10 * time.Second,
     },
 })
@@ -515,6 +517,16 @@ client, err := valkey.NewClient(valkey.ClientOption{
 Note that scaling the number of replicas on an existing shard (e.g. via ElastiCache modify-replication-group)
 neither moves slots nor closes existing connections, so without `ShardsRefreshInterval`
 the client never discovers the new replicas and continues reading the old shard.
+
+Requests for a slot whose shard has an online replica but no online primary wait for a primary
+until the request context is done or the client closes. `DisableRetry` returns `ErrNoSlot` instead.
+
+When the client follows a `MOVED` redirect from the node that the slot is routed to, it also routes the slot to the
+node that the redirect names until the next topology refresh, so that the following commands for the slot go there
+directly. With `ReplicaOnly`, where the slot map holds replicas, a `MOVED` reply that names a node the client is
+already connected to leaves the route to the refresh. A refresh that is periodic or scheduled after a `MOVED` reply, an
+error or a closed connection starts after a random delay that spreads the refreshes of many clients: up to 1s, growing
+to 30s in clusters of 1000 nodes, or up to `ShardsRefreshInterval` when that is set and shorter.
 
 ```golang
 // Connect to sentinels
@@ -591,6 +603,8 @@ client, err := valkey.NewClient(valkey.ClientOption{
   },
 })
 ```
+
+On Google Cloud, the `WithZoneAwareReads` option of [valkeygcp](./valkeygcp) detects the zone of the caller and sets these options for you.
 
 For deployments that only provide the availability zone via the INFO command (e.g. AWS ElastiCache for Valkey 7.2+), set the `AZFromInfo`
  option as well as `EnableReplicaAZInfo`.
