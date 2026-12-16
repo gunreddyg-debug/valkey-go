@@ -2954,6 +2954,7 @@
       },
       {
         "type": "block",
+        "optional": true,
         "block": [
           {
             "command": "FROMMEMBER",
@@ -3127,6 +3128,7 @@
       },
       {
         "type": "block",
+        "optional": true,
         "block": [
           {
             "command": "FROMMEMBER",
@@ -3706,6 +3708,24 @@
         "name": "key",
         "type": "key",
         "key_spec_index": 0
+      },
+      {
+        "name": "key-condition",
+        "type": "oneof",
+        "optional": true,
+        "since": "9.1.0",
+        "arguments": [
+          {
+            "name": "nx",
+            "type": "pure-token",
+            "token": "NX"
+          },
+          {
+            "name": "xx",
+            "type": "pure-token",
+            "token": "XX"
+          }
+        ]
       },
       {
         "name": "condition",
@@ -5027,6 +5047,13 @@
       {
         "name": "db",
         "type": "integer"
+      },
+      {
+        "name": "replace",
+        "type": "pure-token",
+        "token": "REPLACE",
+        "optional": true,
+        "since": "9.2.0"
       }
     ],
     "since": "1.0.0",
@@ -6142,6 +6169,13 @@
       {
         "name": "member",
         "type": "string"
+      },
+      {
+        "name": "xx",
+        "type": "pure-token",
+        "token": "XX",
+        "optional": true,
+        "since": "9.2.0"
       }
     ],
     "since": "1.0.0",
@@ -8136,6 +8170,13 @@
           "WITHSCORES"
         ],
         "optional": true
+      },
+      {
+        "name": "xx",
+        "type": "pure-token",
+        "token": "XX",
+        "optional": true,
+        "since": "9.2.0"
       }
     ],
     "since": "1.2.0",
@@ -8168,6 +8209,13 @@
           "integer"
         ],
         "optional": true
+      },
+      {
+        "name": "xx",
+        "type": "pure-token",
+        "token": "XX",
+        "optional": true,
+        "since": "9.2.0"
       }
     ],
     "since": "2.8.9",
@@ -8208,6 +8256,13 @@
           "integer"
         ],
         "optional": true
+      },
+      {
+        "name": "xx",
+        "type": "pure-token",
+        "token": "XX",
+        "optional": true,
+        "since": "9.2.0"
       }
     ],
     "since": "1.0.5",
@@ -8410,6 +8465,13 @@
           "WITHSCORES"
         ],
         "optional": true
+      },
+      {
+        "name": "xx",
+        "type": "pure-token",
+        "token": "XX",
+        "optional": true,
+        "since": "9.2.0"
       }
     ],
     "since": "1.2.0",
@@ -8442,6 +8504,13 @@
           "integer"
         ],
         "optional": true
+      },
+      {
+        "name": "xx",
+        "type": "pure-token",
+        "token": "XX",
+        "optional": true,
+        "since": "9.2.0"
       }
     ],
     "since": "2.8.9",
@@ -8482,6 +8551,13 @@
           "integer"
         ],
         "optional": true
+      },
+      {
+        "name": "xx",
+        "type": "pure-token",
+        "token": "XX",
+        "optional": true,
+        "since": "9.2.0"
       }
     ],
     "since": "2.2.0",
@@ -8648,6 +8724,24 @@
       {
         "name": "key",
         "type": "key"
+      },
+      {
+        "name": "condition",
+        "type": "oneof",
+        "optional": true,
+        "since": "9.2.0",
+        "arguments": [
+          {
+            "name": "nx",
+            "type": "pure-token",
+            "token": "NX"
+          },
+          {
+            "name": "xx",
+            "type": "pure-token",
+            "token": "XX"
+          }
+        ]
       },
       {
         "name": "by",
