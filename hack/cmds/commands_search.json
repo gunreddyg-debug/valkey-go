@@ -90,7 +90,28 @@
         "name": "nooffsets",
         "type": "enum",
         "enum": [
-          "NOOFFSETS"
+          "NOOFFSETS",
+          "WITHOFFSETS"
+        ],
+        "optional": true
+      },
+      {
+        "name": "punctuation",
+        "type": "string",
+        "command": "PUNCTUATION",
+        "optional": true
+      },
+      {
+        "name": "minstemsize",
+        "type": "integer",
+        "command": "MINSTEMSIZE",
+        "optional": true
+      },
+      {
+        "name": "nostem",
+        "type": "enum",
+        "enum": [
+          "NOSTEM"
         ],
         "optional": true
       },
@@ -115,6 +136,14 @@
         "type": "enum",
         "enum": [
           "NOFREQS"
+        ],
+        "optional": true
+      },
+      {
+        "name": "nostopwords",
+        "type": "enum",
+        "enum": [
+          "NOSTOPWORDS"
         ],
         "optional": true
       },
@@ -256,6 +285,14 @@
                 ]
               },
               {
+                "name": "NOSUFFIXTRIE",
+                "type": "enum",
+                "optional": true,
+                "enum": [
+                  "NOSUFFIXTRIE"
+                ]
+              },
+              {
                 "name": "INDEXEMPTY",
                 "type": "enum",
                 "optional": true,
@@ -286,6 +323,34 @@
       {
         "name": "index",
         "type": "string"
+      },
+      {
+        "name": "scope",
+        "type": "enum",
+        "enum": [
+          "LOCAL",
+          "PRIMARY",
+          "CLUSTER"
+        ],
+        "optional": true
+      },
+      {
+        "name": "shard_policy",
+        "type": "enum",
+        "enum": [
+          "ALLSHARDS",
+          "SOMESHARDS"
+        ],
+        "optional": true
+      },
+      {
+        "name": "consistency",
+        "type": "enum",
+        "enum": [
+          "CONSISTENT",
+          "INCONSISTENT"
+        ],
+        "optional": true
       }
     ],
     "since": "1.0.0",
@@ -1178,6 +1243,58 @@
         "optional": true,
         "command": "DIALECT",
         "since": "2.4.3"
+      },
+      {
+        "name": "shard_policy",
+        "type": "enum",
+        "enum": [
+          "ALLSHARDS",
+          "SOMESHARDS"
+        ],
+        "optional": true
+      },
+      {
+        "name": "consistency",
+        "type": "enum",
+        "enum": [
+          "CONSISTENT",
+          "INCONSISTENT"
+        ],
+        "optional": true
+      },
+      {
+        "name": "localonly",
+        "type": "enum",
+        "enum": [
+          "LOCALONLY"
+        ],
+        "optional": true
+      },
+      {
+        "name": "cursor",
+        "type": "block",
+        "optional": true,
+        "block": [
+          {
+            "name": "withcursor",
+            "type": "enum",
+            "enum": [
+              "WITHCURSOR"
+            ]
+          },
+          {
+            "name": "read_size",
+            "type": "integer",
+            "optional": true,
+            "command": "COUNT"
+          },
+          {
+            "name": "idle_time",
+            "type": "integer",
+            "optional": true,
+            "command": "MAXIDLE"
+          }
+        ]
       }
     ],
     "since": "1.0.0",
@@ -1216,6 +1333,20 @@
         "command": "TIMEOUT"
       },
       {
+        "name": "inorder",
+        "type": "enum",
+        "optional": true,
+        "enum": [
+          "INORDER"
+        ]
+      },
+      {
+        "name": "slop",
+        "type": "integer",
+        "optional": true,
+        "command": "SLOP"
+      },
+      {
         "comment": "https://github.com/redis/rueidis/issues/57",
         "name": "op",
         "type": "block",
@@ -1241,9 +1372,22 @@
                 "command": "LOAD"
               },
               {
-                "name": "field",
-                "type": "string",
-                "multiple": true
+                "name": "",
+                "type": "block",
+                "multiple": true,
+                "block": [
+                  {
+                    "name": "field",
+                    "type": "string",
+                    "multiple": true
+                  },
+                  {
+                    "name": "alias",
+                    "type": "string",
+                    "command": "AS",
+                    "optional": true
+                  }
+                ]
               }
             ]
           },
@@ -1478,6 +1622,536 @@
       }
     ],
     "since": "1.1.0",
+    "group": "search"
+  },
+  "FT.HYBRID": {
+    "summary": "Executes a hybrid text and vector similarity query on an index",
+    "complexity": "O(N)",
+    "arguments": [
+      {
+        "name": "index",
+        "type": "string"
+      },
+      {
+        "name": "search",
+        "type": "block",
+        "block": [
+          {
+            "name": "query",
+            "type": "string",
+            "command": "SEARCH"
+          },
+          {
+            "name": "scorer",
+            "type": "string",
+            "command": "SCORER",
+            "optional": true
+          },
+          {
+            "name": "yield_score_as",
+            "type": "string",
+            "command": "YIELD_SCORE_AS",
+            "optional": true
+          }
+        ]
+      },
+      {
+        "name": "vsim",
+        "type": "block",
+        "block": [
+          {
+            "name": "field",
+            "type": "string",
+            "command": "VSIM"
+          },
+          {
+            "name": "param",
+            "type": "string"
+          },
+          {
+            "name": "knn",
+            "type": "block",
+            "optional": true,
+            "block": [
+              {
+                "name": "count",
+                "type": "integer",
+                "command": "KNN"
+              },
+              {
+                "name": "k",
+                "type": "integer",
+                "command": "K",
+                "optional": true
+              },
+              {
+                "name": "ef_runtime",
+                "type": "integer",
+                "command": "EF_RUNTIME",
+                "optional": true
+              },
+              {
+                "name": "shard_k_ratio",
+                "type": "double",
+                "command": "SHARD_K_RATIO",
+                "optional": true
+              }
+            ]
+          },
+          {
+            "name": "vsim_filter",
+            "type": "oneof",
+            "optional": true,
+            "arguments": [
+              {
+                "name": "counted",
+                "type": "block",
+                "block": [
+                  {
+                    "name": "filter_count",
+                    "type": "integer",
+                    "token": "FILTER"
+                  },
+                  {
+                    "name": "expression",
+                    "type": "string"
+                  },
+                  {
+                    "name": "policy",
+                    "type": "block",
+                    "optional": true,
+                    "block": [
+                      {
+                        "name": "policy",
+                        "type": "enum",
+                        "enum": [
+                          "POLICY"
+                        ]
+                      },
+                      {
+                        "name": "mode",
+                        "type": "oneof",
+                        "arguments": [
+                          {
+                            "name": "adhoc",
+                            "type": "enum",
+                            "enum": [
+                              "ADHOC"
+                            ]
+                          },
+                          {
+                            "name": "batches",
+                            "type": "block",
+                            "block": [
+                              {
+                                "name": "batches",
+                                "type": "enum",
+                                "enum": [
+                                  "BATCHES"
+                                ]
+                              },
+                              {
+                                "name": "batch_size",
+                                "type": "integer",
+                                "command": "BATCH_SIZE",
+                                "optional": true
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "name": "filter",
+                "type": "string",
+                "command": "FILTER"
+              }
+            ]
+          },
+          {
+            "name": "yield_score_as",
+            "type": "string",
+            "command": "YIELD_SCORE_AS",
+            "optional": true
+          }
+        ]
+      },
+      {
+        "name": "combine",
+        "type": "block",
+        "optional": true,
+        "block": [
+          {
+            "name": "combine",
+            "type": "enum",
+            "enum": [
+              "COMBINE"
+            ]
+          },
+          {
+            "name": "method",
+            "type": "oneof",
+            "arguments": [
+              {
+                "name": "rrf",
+                "type": "block",
+                "block": [
+                  {
+                    "name": "count",
+                    "type": "integer",
+                    "command": "RRF"
+                  },
+                  {
+                    "name": "constant",
+                    "type": "double",
+                    "command": "CONSTANT",
+                    "optional": true
+                  },
+                  {
+                    "name": "window",
+                    "type": "integer",
+                    "command": "WINDOW",
+                    "optional": true
+                  },
+                  {
+                    "name": "yield_score_as",
+                    "type": "string",
+                    "command": "YIELD_SCORE_AS",
+                    "optional": true
+                  }
+                ]
+              },
+              {
+                "name": "linear",
+                "type": "block",
+                "block": [
+                  {
+                    "name": "count",
+                    "type": "integer",
+                    "command": "LINEAR"
+                  },
+                  {
+                    "name": "weights",
+                    "type": "block",
+                    "optional": true,
+                    "block": [
+                      {
+                        "name": "alpha",
+                        "type": "double",
+                        "command": "ALPHA"
+                      },
+                      {
+                        "name": "beta",
+                        "type": "double",
+                        "command": "BETA"
+                      }
+                    ]
+                  },
+                  {
+                    "name": "window",
+                    "type": "integer",
+                    "command": "WINDOW",
+                    "optional": true
+                  },
+                  {
+                    "name": "yield_score_as",
+                    "type": "string",
+                    "command": "YIELD_SCORE_AS",
+                    "optional": true
+                  }
+                ]
+              },
+              {
+                "name": "function",
+                "type": "block",
+                "block": [
+                  {
+                    "name": "count",
+                    "type": "integer",
+                    "command": "FUNCTION"
+                  },
+                  {
+                    "name": "expr",
+                    "type": "string",
+                    "command": "EXPR"
+                  },
+                  {
+                    "name": "window",
+                    "type": "integer",
+                    "command": "WINDOW",
+                    "optional": true
+                  },
+                  {
+                    "name": "yield_score_as",
+                    "type": "string",
+                    "command": "YIELD_SCORE_AS",
+                    "optional": true
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "localonly",
+        "type": "enum",
+        "enum": [
+          "LOCALONLY"
+        ],
+        "optional": true
+      },
+      {
+        "name": "timeout",
+        "type": "integer",
+        "optional": true,
+        "command": "TIMEOUT"
+      },
+      {
+        "name": "op",
+        "type": "block",
+        "optional": true,
+        "multiple": true,
+        "block": [
+          {
+            "name": "loadall",
+            "type": "enum",
+            "optional": true,
+            "enum": [
+              "LOAD *"
+            ]
+          },
+          {
+            "name": "load",
+            "type": "block",
+            "optional": true,
+            "block": [
+              {
+                "name": "count",
+                "type": "integer",
+                "command": "LOAD"
+              },
+              {
+                "name": "",
+                "type": "block",
+                "multiple": true,
+                "block": [
+                  {
+                    "name": "field",
+                    "type": "string",
+                    "multiple": true
+                  },
+                  {
+                    "name": "alias",
+                    "type": "string",
+                    "command": "AS",
+                    "optional": true
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "name": "apply",
+            "type": "block",
+            "optional": true,
+            "multiple": true,
+            "block": [
+              {
+                "name": "expression",
+                "type": "string",
+                "command": "APPLY"
+              },
+              {
+                "name": "name",
+                "type": "string",
+                "command": "AS"
+              }
+            ]
+          },
+          {
+            "name": "groupby",
+            "type": "block",
+            "optional": true,
+            "multiple": true,
+            "block": [
+              {
+                "name": "nargs",
+                "type": "integer",
+                "command": "GROUPBY"
+              },
+              {
+                "name": "property",
+                "type": "string",
+                "optional": true,
+                "multiple": true
+              },
+              {
+                "name": "reduce",
+                "type": "block",
+                "optional": true,
+                "multiple": true,
+                "block": [
+                  {
+                    "name": "function",
+                    "type": "string",
+                    "command": "REDUCE"
+                  },
+                  {
+                    "name": "nargs",
+                    "type": "integer"
+                  },
+                  {
+                    "name": "arg",
+                    "type": "string",
+                    "optional": true,
+                    "multiple": true
+                  },
+                  {
+                    "name": "as",
+                    "type": "string",
+                    "optional": true,
+                    "command": "AS"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "name": "sortby",
+            "type": "block",
+            "optional": true,
+            "block": [
+              {
+                "name": "nargs",
+                "type": "integer",
+                "command": "SORTBY"
+              },
+              {
+                "name": "fields",
+                "type": "block",
+                "multiple": true,
+                "block": [
+                  {
+                    "name": "property",
+                    "type": "string"
+                  },
+                  {
+                    "name": "order",
+                    "type": "enum",
+                    "optional": true,
+                    "enum": [
+                      "ASC",
+                      "DESC"
+                    ]
+                  }
+                ]
+              },
+              {
+                "name": "num",
+                "type": "integer",
+                "optional": true,
+                "command": "MAX"
+              }
+            ]
+          },
+          {
+            "name": "filter",
+            "type": "string",
+            "optional": true,
+            "command": "FILTER"
+          },
+          {
+            "name": "limit",
+            "type": "block",
+            "optional": true,
+            "block": [
+              {
+                "name": "limit",
+                "type": "enum",
+                "enum": [
+                  "LIMIT"
+                ]
+              },
+              {
+                "name": [
+                  "offset",
+                  "num"
+                ],
+                "type": [
+                  "integer",
+                  "integer"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "cursor",
+        "type": "block",
+        "optional": true,
+        "block": [
+          {
+            "name": "withcursor",
+            "type": "enum",
+            "enum": [
+              "WITHCURSOR"
+            ]
+          },
+          {
+            "name": "read_size",
+            "type": "integer",
+            "optional": true,
+            "command": "COUNT"
+          },
+          {
+            "name": "idle_time",
+            "type": "integer",
+            "optional": true,
+            "command": "MAXIDLE"
+          }
+        ]
+      },
+      {
+        "type": "block",
+        "optional": true,
+        "block": [
+          {
+            "name": "params",
+            "type": "enum",
+            "enum": [
+              "PARAMS"
+            ]
+          },
+          {
+            "name": "NARGS",
+            "type": "integer"
+          },
+          {
+            "name": [
+              "name",
+              "value"
+            ],
+            "type": [
+              "string",
+              "string"
+            ],
+            "multiple": true
+          }
+        ]
+      },
+      {
+        "name": "dialect",
+        "type": "integer",
+        "optional": true,
+        "command": "DIALECT"
+      }
+    ],
+    "since": "1.3.0",
     "group": "search"
   },
   "FT.PROFILE": {
