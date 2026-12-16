@@ -124,6 +124,73 @@ func (c FtAggregateIndex) Query(query string) FtAggregateQuery {
 	return (FtAggregateQuery)(c)
 }
 
+type FtAggregateInorder Incomplete
+
+func (c FtAggregateInorder) Slop(slop int64) FtAggregateSlop {
+	c.cs.s = append(c.cs.s, "SLOP", strconv.FormatInt(slop, 10))
+	return (FtAggregateSlop)(c)
+}
+
+func (c FtAggregateInorder) LoadAll() FtAggregateOpLoadallLoadAll {
+	c.cs.s = append(c.cs.s, "LOAD", "*")
+	return (FtAggregateOpLoadallLoadAll)(c)
+}
+
+func (c FtAggregateInorder) Load(count int64) FtAggregateOpLoadLoad {
+	c.cs.s = append(c.cs.s, "LOAD", strconv.FormatInt(count, 10))
+	return (FtAggregateOpLoadLoad)(c)
+}
+
+func (c FtAggregateInorder) Apply(expression string) FtAggregateOpApplyApply {
+	c.cs.s = append(c.cs.s, "APPLY", expression)
+	return (FtAggregateOpApplyApply)(c)
+}
+
+func (c FtAggregateInorder) Groupby(nargs int64) FtAggregateOpGroupbyGroupby {
+	c.cs.s = append(c.cs.s, "GROUPBY", strconv.FormatInt(nargs, 10))
+	return (FtAggregateOpGroupbyGroupby)(c)
+}
+
+func (c FtAggregateInorder) Sortby(nargs int64) FtAggregateOpSortbySortby {
+	c.cs.s = append(c.cs.s, "SORTBY", strconv.FormatInt(nargs, 10))
+	return (FtAggregateOpSortbySortby)(c)
+}
+
+func (c FtAggregateInorder) Limit() FtAggregateOpLimitLimit {
+	c.cs.s = append(c.cs.s, "LIMIT")
+	return (FtAggregateOpLimitLimit)(c)
+}
+
+func (c FtAggregateInorder) Filter(filter string) FtAggregateOpFilter {
+	c.cs.s = append(c.cs.s, "FILTER", filter)
+	return (FtAggregateOpFilter)(c)
+}
+
+func (c FtAggregateInorder) Withcursor() FtAggregateCursorWithcursor {
+	c.cs.s = append(c.cs.s, "WITHCURSOR")
+	return (FtAggregateCursorWithcursor)(c)
+}
+
+func (c FtAggregateInorder) Params() FtAggregateParamsParams {
+	c.cs.s = append(c.cs.s, "PARAMS")
+	return (FtAggregateParamsParams)(c)
+}
+
+func (c FtAggregateInorder) Addscores() FtAggregateAddscores {
+	c.cs.s = append(c.cs.s, "ADDSCORES")
+	return (FtAggregateAddscores)(c)
+}
+
+func (c FtAggregateInorder) Dialect(dialect int64) FtAggregateDialect {
+	c.cs.s = append(c.cs.s, "DIALECT", strconv.FormatInt(dialect, 10))
+	return (FtAggregateDialect)(c)
+}
+
+func (c FtAggregateInorder) Build() Completed {
+	c.cs.Build()
+	return Completed{cs: c.cs, cf: uint16(c.cf), ks: c.ks}
+}
+
 type FtAggregateOpApplyApply Incomplete
 
 func (c FtAggregateOpApplyApply) As(name string) FtAggregateOpApplyAs {
@@ -952,11 +1019,83 @@ func (c FtAggregateOpLimitOffsetNum) Build() Completed {
 	return Completed{cs: c.cs, cf: uint16(c.cf), ks: c.ks}
 }
 
+type FtAggregateOpLoadAs Incomplete
+
+func (c FtAggregateOpLoadAs) Field(field ...string) FtAggregateOpLoadField {
+	c.cs.s = append(c.cs.s, field...)
+	return (FtAggregateOpLoadField)(c)
+}
+
+func (c FtAggregateOpLoadAs) Apply(expression string) FtAggregateOpApplyApply {
+	c.cs.s = append(c.cs.s, "APPLY", expression)
+	return (FtAggregateOpApplyApply)(c)
+}
+
+func (c FtAggregateOpLoadAs) Groupby(nargs int64) FtAggregateOpGroupbyGroupby {
+	c.cs.s = append(c.cs.s, "GROUPBY", strconv.FormatInt(nargs, 10))
+	return (FtAggregateOpGroupbyGroupby)(c)
+}
+
+func (c FtAggregateOpLoadAs) Sortby(nargs int64) FtAggregateOpSortbySortby {
+	c.cs.s = append(c.cs.s, "SORTBY", strconv.FormatInt(nargs, 10))
+	return (FtAggregateOpSortbySortby)(c)
+}
+
+func (c FtAggregateOpLoadAs) Limit() FtAggregateOpLimitLimit {
+	c.cs.s = append(c.cs.s, "LIMIT")
+	return (FtAggregateOpLimitLimit)(c)
+}
+
+func (c FtAggregateOpLoadAs) Filter(filter string) FtAggregateOpFilter {
+	c.cs.s = append(c.cs.s, "FILTER", filter)
+	return (FtAggregateOpFilter)(c)
+}
+
+func (c FtAggregateOpLoadAs) LoadAll() FtAggregateOpLoadallLoadAll {
+	c.cs.s = append(c.cs.s, "LOAD", "*")
+	return (FtAggregateOpLoadallLoadAll)(c)
+}
+
+func (c FtAggregateOpLoadAs) Load(count int64) FtAggregateOpLoadLoad {
+	c.cs.s = append(c.cs.s, "LOAD", strconv.FormatInt(count, 10))
+	return (FtAggregateOpLoadLoad)(c)
+}
+
+func (c FtAggregateOpLoadAs) Withcursor() FtAggregateCursorWithcursor {
+	c.cs.s = append(c.cs.s, "WITHCURSOR")
+	return (FtAggregateCursorWithcursor)(c)
+}
+
+func (c FtAggregateOpLoadAs) Params() FtAggregateParamsParams {
+	c.cs.s = append(c.cs.s, "PARAMS")
+	return (FtAggregateParamsParams)(c)
+}
+
+func (c FtAggregateOpLoadAs) Addscores() FtAggregateAddscores {
+	c.cs.s = append(c.cs.s, "ADDSCORES")
+	return (FtAggregateAddscores)(c)
+}
+
+func (c FtAggregateOpLoadAs) Dialect(dialect int64) FtAggregateDialect {
+	c.cs.s = append(c.cs.s, "DIALECT", strconv.FormatInt(dialect, 10))
+	return (FtAggregateDialect)(c)
+}
+
+func (c FtAggregateOpLoadAs) Build() Completed {
+	c.cs.Build()
+	return Completed{cs: c.cs, cf: uint16(c.cf), ks: c.ks}
+}
+
 type FtAggregateOpLoadField Incomplete
 
 func (c FtAggregateOpLoadField) Field(field ...string) FtAggregateOpLoadField {
 	c.cs.s = append(c.cs.s, field...)
 	return c
+}
+
+func (c FtAggregateOpLoadField) As(alias string) FtAggregateOpLoadAs {
+	c.cs.s = append(c.cs.s, "AS", alias)
+	return (FtAggregateOpLoadAs)(c)
 }
 
 func (c FtAggregateOpLoadField) Apply(expression string) FtAggregateOpApplyApply {
@@ -1587,6 +1726,16 @@ func (c FtAggregateQuery) Timeout(timeout int64) FtAggregateTimeout {
 	return (FtAggregateTimeout)(c)
 }
 
+func (c FtAggregateQuery) Inorder() FtAggregateInorder {
+	c.cs.s = append(c.cs.s, "INORDER")
+	return (FtAggregateInorder)(c)
+}
+
+func (c FtAggregateQuery) Slop(slop int64) FtAggregateSlop {
+	c.cs.s = append(c.cs.s, "SLOP", strconv.FormatInt(slop, 10))
+	return (FtAggregateSlop)(c)
+}
+
 func (c FtAggregateQuery) LoadAll() FtAggregateOpLoadallLoadAll {
 	c.cs.s = append(c.cs.s, "LOAD", "*")
 	return (FtAggregateOpLoadallLoadAll)(c)
@@ -1654,6 +1803,16 @@ func (c FtAggregateScorer) Timeout(timeout int64) FtAggregateTimeout {
 	return (FtAggregateTimeout)(c)
 }
 
+func (c FtAggregateScorer) Inorder() FtAggregateInorder {
+	c.cs.s = append(c.cs.s, "INORDER")
+	return (FtAggregateInorder)(c)
+}
+
+func (c FtAggregateScorer) Slop(slop int64) FtAggregateSlop {
+	c.cs.s = append(c.cs.s, "SLOP", strconv.FormatInt(slop, 10))
+	return (FtAggregateSlop)(c)
+}
+
 func (c FtAggregateScorer) LoadAll() FtAggregateOpLoadallLoadAll {
 	c.cs.s = append(c.cs.s, "LOAD", "*")
 	return (FtAggregateOpLoadallLoadAll)(c)
@@ -1714,7 +1873,79 @@ func (c FtAggregateScorer) Build() Completed {
 	return Completed{cs: c.cs, cf: uint16(c.cf), ks: c.ks}
 }
 
+type FtAggregateSlop Incomplete
+
+func (c FtAggregateSlop) LoadAll() FtAggregateOpLoadallLoadAll {
+	c.cs.s = append(c.cs.s, "LOAD", "*")
+	return (FtAggregateOpLoadallLoadAll)(c)
+}
+
+func (c FtAggregateSlop) Load(count int64) FtAggregateOpLoadLoad {
+	c.cs.s = append(c.cs.s, "LOAD", strconv.FormatInt(count, 10))
+	return (FtAggregateOpLoadLoad)(c)
+}
+
+func (c FtAggregateSlop) Apply(expression string) FtAggregateOpApplyApply {
+	c.cs.s = append(c.cs.s, "APPLY", expression)
+	return (FtAggregateOpApplyApply)(c)
+}
+
+func (c FtAggregateSlop) Groupby(nargs int64) FtAggregateOpGroupbyGroupby {
+	c.cs.s = append(c.cs.s, "GROUPBY", strconv.FormatInt(nargs, 10))
+	return (FtAggregateOpGroupbyGroupby)(c)
+}
+
+func (c FtAggregateSlop) Sortby(nargs int64) FtAggregateOpSortbySortby {
+	c.cs.s = append(c.cs.s, "SORTBY", strconv.FormatInt(nargs, 10))
+	return (FtAggregateOpSortbySortby)(c)
+}
+
+func (c FtAggregateSlop) Limit() FtAggregateOpLimitLimit {
+	c.cs.s = append(c.cs.s, "LIMIT")
+	return (FtAggregateOpLimitLimit)(c)
+}
+
+func (c FtAggregateSlop) Filter(filter string) FtAggregateOpFilter {
+	c.cs.s = append(c.cs.s, "FILTER", filter)
+	return (FtAggregateOpFilter)(c)
+}
+
+func (c FtAggregateSlop) Withcursor() FtAggregateCursorWithcursor {
+	c.cs.s = append(c.cs.s, "WITHCURSOR")
+	return (FtAggregateCursorWithcursor)(c)
+}
+
+func (c FtAggregateSlop) Params() FtAggregateParamsParams {
+	c.cs.s = append(c.cs.s, "PARAMS")
+	return (FtAggregateParamsParams)(c)
+}
+
+func (c FtAggregateSlop) Addscores() FtAggregateAddscores {
+	c.cs.s = append(c.cs.s, "ADDSCORES")
+	return (FtAggregateAddscores)(c)
+}
+
+func (c FtAggregateSlop) Dialect(dialect int64) FtAggregateDialect {
+	c.cs.s = append(c.cs.s, "DIALECT", strconv.FormatInt(dialect, 10))
+	return (FtAggregateDialect)(c)
+}
+
+func (c FtAggregateSlop) Build() Completed {
+	c.cs.Build()
+	return Completed{cs: c.cs, cf: uint16(c.cf), ks: c.ks}
+}
+
 type FtAggregateTimeout Incomplete
+
+func (c FtAggregateTimeout) Inorder() FtAggregateInorder {
+	c.cs.s = append(c.cs.s, "INORDER")
+	return (FtAggregateInorder)(c)
+}
+
+func (c FtAggregateTimeout) Slop(slop int64) FtAggregateSlop {
+	c.cs.s = append(c.cs.s, "SLOP", strconv.FormatInt(slop, 10))
+	return (FtAggregateSlop)(c)
+}
 
 func (c FtAggregateTimeout) LoadAll() FtAggregateOpLoadallLoadAll {
 	c.cs.s = append(c.cs.s, "LOAD", "*")
@@ -1786,6 +2017,16 @@ func (c FtAggregateVerbatim) Scorer(scorer string) FtAggregateScorer {
 func (c FtAggregateVerbatim) Timeout(timeout int64) FtAggregateTimeout {
 	c.cs.s = append(c.cs.s, "TIMEOUT", strconv.FormatInt(timeout, 10))
 	return (FtAggregateTimeout)(c)
+}
+
+func (c FtAggregateVerbatim) Inorder() FtAggregateInorder {
+	c.cs.s = append(c.cs.s, "INORDER")
+	return (FtAggregateInorder)(c)
+}
+
+func (c FtAggregateVerbatim) Slop(slop int64) FtAggregateSlop {
+	c.cs.s = append(c.cs.s, "SLOP", strconv.FormatInt(slop, 10))
+	return (FtAggregateSlop)(c)
 }
 
 func (c FtAggregateVerbatim) LoadAll() FtAggregateOpLoadallLoadAll {
@@ -2180,6 +2421,11 @@ func (c FtCreateFieldFieldTypeGeo) Withsuffixtrie() FtCreateFieldOptionWithsuffi
 	return (FtCreateFieldOptionWithsuffixtrie)(c)
 }
 
+func (c FtCreateFieldFieldTypeGeo) Nosuffixtrie() FtCreateFieldOptionNosuffixtrie {
+	c.cs.s = append(c.cs.s, "NOSUFFIXTRIE")
+	return (FtCreateFieldOptionNosuffixtrie)(c)
+}
+
 func (c FtCreateFieldFieldTypeGeo) Indexempty() FtCreateFieldOptionIndexempty {
 	c.cs.s = append(c.cs.s, "INDEXEMPTY")
 	return (FtCreateFieldOptionIndexempty)(c)
@@ -2240,6 +2486,11 @@ func (c FtCreateFieldFieldTypeGeoshape) Casesensitive() FtCreateFieldOptionCases
 func (c FtCreateFieldFieldTypeGeoshape) Withsuffixtrie() FtCreateFieldOptionWithsuffixtrie {
 	c.cs.s = append(c.cs.s, "WITHSUFFIXTRIE")
 	return (FtCreateFieldOptionWithsuffixtrie)(c)
+}
+
+func (c FtCreateFieldFieldTypeGeoshape) Nosuffixtrie() FtCreateFieldOptionNosuffixtrie {
+	c.cs.s = append(c.cs.s, "NOSUFFIXTRIE")
+	return (FtCreateFieldOptionNosuffixtrie)(c)
 }
 
 func (c FtCreateFieldFieldTypeGeoshape) Indexempty() FtCreateFieldOptionIndexempty {
@@ -2304,6 +2555,11 @@ func (c FtCreateFieldFieldTypeNumeric) Withsuffixtrie() FtCreateFieldOptionWiths
 	return (FtCreateFieldOptionWithsuffixtrie)(c)
 }
 
+func (c FtCreateFieldFieldTypeNumeric) Nosuffixtrie() FtCreateFieldOptionNosuffixtrie {
+	c.cs.s = append(c.cs.s, "NOSUFFIXTRIE")
+	return (FtCreateFieldOptionNosuffixtrie)(c)
+}
+
 func (c FtCreateFieldFieldTypeNumeric) Indexempty() FtCreateFieldOptionIndexempty {
 	c.cs.s = append(c.cs.s, "INDEXEMPTY")
 	return (FtCreateFieldOptionIndexempty)(c)
@@ -2364,6 +2620,11 @@ func (c FtCreateFieldFieldTypeTag) Casesensitive() FtCreateFieldOptionCasesensit
 func (c FtCreateFieldFieldTypeTag) Withsuffixtrie() FtCreateFieldOptionWithsuffixtrie {
 	c.cs.s = append(c.cs.s, "WITHSUFFIXTRIE")
 	return (FtCreateFieldOptionWithsuffixtrie)(c)
+}
+
+func (c FtCreateFieldFieldTypeTag) Nosuffixtrie() FtCreateFieldOptionNosuffixtrie {
+	c.cs.s = append(c.cs.s, "NOSUFFIXTRIE")
+	return (FtCreateFieldOptionNosuffixtrie)(c)
 }
 
 func (c FtCreateFieldFieldTypeTag) Indexempty() FtCreateFieldOptionIndexempty {
@@ -2428,6 +2689,11 @@ func (c FtCreateFieldFieldTypeText) Withsuffixtrie() FtCreateFieldOptionWithsuff
 	return (FtCreateFieldOptionWithsuffixtrie)(c)
 }
 
+func (c FtCreateFieldFieldTypeText) Nosuffixtrie() FtCreateFieldOptionNosuffixtrie {
+	c.cs.s = append(c.cs.s, "NOSUFFIXTRIE")
+	return (FtCreateFieldOptionNosuffixtrie)(c)
+}
+
 func (c FtCreateFieldFieldTypeText) Indexempty() FtCreateFieldOptionIndexempty {
 	c.cs.s = append(c.cs.s, "INDEXEMPTY")
 	return (FtCreateFieldOptionIndexempty)(c)
@@ -2490,6 +2756,11 @@ func (c FtCreateFieldFieldTypeVector) Withsuffixtrie() FtCreateFieldOptionWithsu
 	return (FtCreateFieldOptionWithsuffixtrie)(c)
 }
 
+func (c FtCreateFieldFieldTypeVector) Nosuffixtrie() FtCreateFieldOptionNosuffixtrie {
+	c.cs.s = append(c.cs.s, "NOSUFFIXTRIE")
+	return (FtCreateFieldOptionNosuffixtrie)(c)
+}
+
 func (c FtCreateFieldFieldTypeVector) Indexempty() FtCreateFieldOptionIndexempty {
 	c.cs.s = append(c.cs.s, "INDEXEMPTY")
 	return (FtCreateFieldOptionIndexempty)(c)
@@ -2515,6 +2786,11 @@ type FtCreateFieldOptionCasesensitive Incomplete
 func (c FtCreateFieldOptionCasesensitive) Withsuffixtrie() FtCreateFieldOptionWithsuffixtrie {
 	c.cs.s = append(c.cs.s, "WITHSUFFIXTRIE")
 	return (FtCreateFieldOptionWithsuffixtrie)(c)
+}
+
+func (c FtCreateFieldOptionCasesensitive) Nosuffixtrie() FtCreateFieldOptionNosuffixtrie {
+	c.cs.s = append(c.cs.s, "NOSUFFIXTRIE")
+	return (FtCreateFieldOptionNosuffixtrie)(c)
 }
 
 func (c FtCreateFieldOptionCasesensitive) Indexempty() FtCreateFieldOptionIndexempty {
@@ -2619,6 +2895,11 @@ func (c FtCreateFieldOptionIndexempty) Withsuffixtrie() FtCreateFieldOptionWiths
 	return (FtCreateFieldOptionWithsuffixtrie)(c)
 }
 
+func (c FtCreateFieldOptionIndexempty) Nosuffixtrie() FtCreateFieldOptionNosuffixtrie {
+	c.cs.s = append(c.cs.s, "NOSUFFIXTRIE")
+	return (FtCreateFieldOptionNosuffixtrie)(c)
+}
+
 func (c FtCreateFieldOptionIndexempty) Indexempty() FtCreateFieldOptionIndexempty {
 	c.cs.s = append(c.cs.s, "INDEXEMPTY")
 	return c
@@ -2676,6 +2957,11 @@ func (c FtCreateFieldOptionIndexmissing) Withsuffixtrie() FtCreateFieldOptionWit
 	return (FtCreateFieldOptionWithsuffixtrie)(c)
 }
 
+func (c FtCreateFieldOptionIndexmissing) Nosuffixtrie() FtCreateFieldOptionNosuffixtrie {
+	c.cs.s = append(c.cs.s, "NOSUFFIXTRIE")
+	return (FtCreateFieldOptionNosuffixtrie)(c)
+}
+
 func (c FtCreateFieldOptionIndexmissing) Indexempty() FtCreateFieldOptionIndexempty {
 	c.cs.s = append(c.cs.s, "INDEXEMPTY")
 	return (FtCreateFieldOptionIndexempty)(c)
@@ -2726,6 +3012,11 @@ func (c FtCreateFieldOptionNoindex) Casesensitive() FtCreateFieldOptionCasesensi
 func (c FtCreateFieldOptionNoindex) Withsuffixtrie() FtCreateFieldOptionWithsuffixtrie {
 	c.cs.s = append(c.cs.s, "WITHSUFFIXTRIE")
 	return (FtCreateFieldOptionWithsuffixtrie)(c)
+}
+
+func (c FtCreateFieldOptionNoindex) Nosuffixtrie() FtCreateFieldOptionNosuffixtrie {
+	c.cs.s = append(c.cs.s, "NOSUFFIXTRIE")
+	return (FtCreateFieldOptionNosuffixtrie)(c)
 }
 
 func (c FtCreateFieldOptionNoindex) Indexempty() FtCreateFieldOptionIndexempty {
@@ -2785,6 +3076,11 @@ func (c FtCreateFieldOptionNostem) Withsuffixtrie() FtCreateFieldOptionWithsuffi
 	return (FtCreateFieldOptionWithsuffixtrie)(c)
 }
 
+func (c FtCreateFieldOptionNostem) Nosuffixtrie() FtCreateFieldOptionNosuffixtrie {
+	c.cs.s = append(c.cs.s, "NOSUFFIXTRIE")
+	return (FtCreateFieldOptionNosuffixtrie)(c)
+}
+
 func (c FtCreateFieldOptionNostem) Indexempty() FtCreateFieldOptionIndexempty {
 	c.cs.s = append(c.cs.s, "INDEXEMPTY")
 	return (FtCreateFieldOptionIndexempty)(c)
@@ -2820,6 +3116,73 @@ func (c FtCreateFieldOptionNostem) Build() Completed {
 	return Completed{cs: c.cs, cf: uint16(c.cf), ks: c.ks}
 }
 
+type FtCreateFieldOptionNosuffixtrie Incomplete
+
+func (c FtCreateFieldOptionNosuffixtrie) Indexempty() FtCreateFieldOptionIndexempty {
+	c.cs.s = append(c.cs.s, "INDEXEMPTY")
+	return (FtCreateFieldOptionIndexempty)(c)
+}
+
+func (c FtCreateFieldOptionNosuffixtrie) Indexmissing() FtCreateFieldOptionIndexmissing {
+	c.cs.s = append(c.cs.s, "INDEXMISSING")
+	return (FtCreateFieldOptionIndexmissing)(c)
+}
+
+func (c FtCreateFieldOptionNosuffixtrie) Sortable() FtCreateFieldOptionSortableSortable {
+	c.cs.s = append(c.cs.s, "SORTABLE")
+	return (FtCreateFieldOptionSortableSortable)(c)
+}
+
+func (c FtCreateFieldOptionNosuffixtrie) Noindex() FtCreateFieldOptionNoindex {
+	c.cs.s = append(c.cs.s, "NOINDEX")
+	return (FtCreateFieldOptionNoindex)(c)
+}
+
+func (c FtCreateFieldOptionNosuffixtrie) Nostem() FtCreateFieldOptionNostem {
+	c.cs.s = append(c.cs.s, "NOSTEM")
+	return (FtCreateFieldOptionNostem)(c)
+}
+
+func (c FtCreateFieldOptionNosuffixtrie) Phonetic(phonetic string) FtCreateFieldOptionPhonetic {
+	c.cs.s = append(c.cs.s, "PHONETIC", phonetic)
+	return (FtCreateFieldOptionPhonetic)(c)
+}
+
+func (c FtCreateFieldOptionNosuffixtrie) Weight(weight float64) FtCreateFieldOptionWeight {
+	c.cs.s = append(c.cs.s, "WEIGHT", strconv.FormatFloat(weight, 'f', -1, 64))
+	return (FtCreateFieldOptionWeight)(c)
+}
+
+func (c FtCreateFieldOptionNosuffixtrie) Separator(separator string) FtCreateFieldOptionSeparator {
+	c.cs.s = append(c.cs.s, "SEPARATOR", separator)
+	return (FtCreateFieldOptionSeparator)(c)
+}
+
+func (c FtCreateFieldOptionNosuffixtrie) Casesensitive() FtCreateFieldOptionCasesensitive {
+	c.cs.s = append(c.cs.s, "CASESENSITIVE")
+	return (FtCreateFieldOptionCasesensitive)(c)
+}
+
+func (c FtCreateFieldOptionNosuffixtrie) Withsuffixtrie() FtCreateFieldOptionWithsuffixtrie {
+	c.cs.s = append(c.cs.s, "WITHSUFFIXTRIE")
+	return (FtCreateFieldOptionWithsuffixtrie)(c)
+}
+
+func (c FtCreateFieldOptionNosuffixtrie) Nosuffixtrie() FtCreateFieldOptionNosuffixtrie {
+	c.cs.s = append(c.cs.s, "NOSUFFIXTRIE")
+	return c
+}
+
+func (c FtCreateFieldOptionNosuffixtrie) FieldName(fieldName string) FtCreateFieldFieldName {
+	c.cs.s = append(c.cs.s, fieldName)
+	return (FtCreateFieldFieldName)(c)
+}
+
+func (c FtCreateFieldOptionNosuffixtrie) Build() Completed {
+	c.cs.Build()
+	return Completed{cs: c.cs, cf: uint16(c.cf), ks: c.ks}
+}
+
 type FtCreateFieldOptionPhonetic Incomplete
 
 func (c FtCreateFieldOptionPhonetic) Weight(weight float64) FtCreateFieldOptionWeight {
@@ -2840,6 +3203,11 @@ func (c FtCreateFieldOptionPhonetic) Casesensitive() FtCreateFieldOptionCasesens
 func (c FtCreateFieldOptionPhonetic) Withsuffixtrie() FtCreateFieldOptionWithsuffixtrie {
 	c.cs.s = append(c.cs.s, "WITHSUFFIXTRIE")
 	return (FtCreateFieldOptionWithsuffixtrie)(c)
+}
+
+func (c FtCreateFieldOptionPhonetic) Nosuffixtrie() FtCreateFieldOptionNosuffixtrie {
+	c.cs.s = append(c.cs.s, "NOSUFFIXTRIE")
+	return (FtCreateFieldOptionNosuffixtrie)(c)
 }
 
 func (c FtCreateFieldOptionPhonetic) Indexempty() FtCreateFieldOptionIndexempty {
@@ -2892,6 +3260,11 @@ func (c FtCreateFieldOptionSeparator) Casesensitive() FtCreateFieldOptionCasesen
 func (c FtCreateFieldOptionSeparator) Withsuffixtrie() FtCreateFieldOptionWithsuffixtrie {
 	c.cs.s = append(c.cs.s, "WITHSUFFIXTRIE")
 	return (FtCreateFieldOptionWithsuffixtrie)(c)
+}
+
+func (c FtCreateFieldOptionSeparator) Nosuffixtrie() FtCreateFieldOptionNosuffixtrie {
+	c.cs.s = append(c.cs.s, "NOSUFFIXTRIE")
+	return (FtCreateFieldOptionNosuffixtrie)(c)
 }
 
 func (c FtCreateFieldOptionSeparator) Indexempty() FtCreateFieldOptionIndexempty {
@@ -2986,6 +3359,11 @@ func (c FtCreateFieldOptionSortableSortable) Withsuffixtrie() FtCreateFieldOptio
 	return (FtCreateFieldOptionWithsuffixtrie)(c)
 }
 
+func (c FtCreateFieldOptionSortableSortable) Nosuffixtrie() FtCreateFieldOptionNosuffixtrie {
+	c.cs.s = append(c.cs.s, "NOSUFFIXTRIE")
+	return (FtCreateFieldOptionNosuffixtrie)(c)
+}
+
 func (c FtCreateFieldOptionSortableSortable) Indexempty() FtCreateFieldOptionIndexempty {
 	c.cs.s = append(c.cs.s, "INDEXEMPTY")
 	return (FtCreateFieldOptionIndexempty)(c)
@@ -3048,6 +3426,11 @@ func (c FtCreateFieldOptionSortableUnf) Withsuffixtrie() FtCreateFieldOptionWith
 	return (FtCreateFieldOptionWithsuffixtrie)(c)
 }
 
+func (c FtCreateFieldOptionSortableUnf) Nosuffixtrie() FtCreateFieldOptionNosuffixtrie {
+	c.cs.s = append(c.cs.s, "NOSUFFIXTRIE")
+	return (FtCreateFieldOptionNosuffixtrie)(c)
+}
+
 func (c FtCreateFieldOptionSortableUnf) Indexempty() FtCreateFieldOptionIndexempty {
 	c.cs.s = append(c.cs.s, "INDEXEMPTY")
 	return (FtCreateFieldOptionIndexempty)(c)
@@ -3088,6 +3471,11 @@ func (c FtCreateFieldOptionWeight) Casesensitive() FtCreateFieldOptionCasesensit
 func (c FtCreateFieldOptionWeight) Withsuffixtrie() FtCreateFieldOptionWithsuffixtrie {
 	c.cs.s = append(c.cs.s, "WITHSUFFIXTRIE")
 	return (FtCreateFieldOptionWithsuffixtrie)(c)
+}
+
+func (c FtCreateFieldOptionWeight) Nosuffixtrie() FtCreateFieldOptionNosuffixtrie {
+	c.cs.s = append(c.cs.s, "NOSUFFIXTRIE")
+	return (FtCreateFieldOptionNosuffixtrie)(c)
 }
 
 func (c FtCreateFieldOptionWeight) Indexempty() FtCreateFieldOptionIndexempty {
@@ -3136,6 +3524,11 @@ func (c FtCreateFieldOptionWeight) Build() Completed {
 }
 
 type FtCreateFieldOptionWithsuffixtrie Incomplete
+
+func (c FtCreateFieldOptionWithsuffixtrie) Nosuffixtrie() FtCreateFieldOptionNosuffixtrie {
+	c.cs.s = append(c.cs.s, "NOSUFFIXTRIE")
+	return (FtCreateFieldOptionNosuffixtrie)(c)
+}
 
 func (c FtCreateFieldOptionWithsuffixtrie) Indexempty() FtCreateFieldOptionIndexempty {
 	c.cs.s = append(c.cs.s, "INDEXEMPTY")
@@ -3239,6 +3632,26 @@ func (c FtCreateFilter) Nooffsets() FtCreateNooffsets {
 	return (FtCreateNooffsets)(c)
 }
 
+func (c FtCreateFilter) Withoffsets() FtCreateNooffsetsWithoffsets {
+	c.cs.s = append(c.cs.s, "WITHOFFSETS")
+	return (FtCreateNooffsetsWithoffsets)(c)
+}
+
+func (c FtCreateFilter) Punctuation(punctuation string) FtCreatePunctuation {
+	c.cs.s = append(c.cs.s, "PUNCTUATION", punctuation)
+	return (FtCreatePunctuation)(c)
+}
+
+func (c FtCreateFilter) Minstemsize(minstemsize int64) FtCreateMinstemsize {
+	c.cs.s = append(c.cs.s, "MINSTEMSIZE", strconv.FormatInt(minstemsize, 10))
+	return (FtCreateMinstemsize)(c)
+}
+
+func (c FtCreateFilter) Nostem() FtCreateNostem {
+	c.cs.s = append(c.cs.s, "NOSTEM")
+	return (FtCreateNostem)(c)
+}
+
 func (c FtCreateFilter) Nohl() FtCreateNohl {
 	c.cs.s = append(c.cs.s, "NOHL")
 	return (FtCreateNohl)(c)
@@ -3252,6 +3665,11 @@ func (c FtCreateFilter) Nofields() FtCreateNofields {
 func (c FtCreateFilter) Nofreqs() FtCreateNofreqs {
 	c.cs.s = append(c.cs.s, "NOFREQS")
 	return (FtCreateNofreqs)(c)
+}
+
+func (c FtCreateFilter) Nostopwords() FtCreateNostopwords {
+	c.cs.s = append(c.cs.s, "NOSTOPWORDS")
+	return (FtCreateNostopwords)(c)
 }
 
 func (c FtCreateFilter) Stopwords(count int64) FtCreateStopwordsStopwords {
@@ -3331,6 +3749,26 @@ func (c FtCreateIndex) Nooffsets() FtCreateNooffsets {
 	return (FtCreateNooffsets)(c)
 }
 
+func (c FtCreateIndex) Withoffsets() FtCreateNooffsetsWithoffsets {
+	c.cs.s = append(c.cs.s, "WITHOFFSETS")
+	return (FtCreateNooffsetsWithoffsets)(c)
+}
+
+func (c FtCreateIndex) Punctuation(punctuation string) FtCreatePunctuation {
+	c.cs.s = append(c.cs.s, "PUNCTUATION", punctuation)
+	return (FtCreatePunctuation)(c)
+}
+
+func (c FtCreateIndex) Minstemsize(minstemsize int64) FtCreateMinstemsize {
+	c.cs.s = append(c.cs.s, "MINSTEMSIZE", strconv.FormatInt(minstemsize, 10))
+	return (FtCreateMinstemsize)(c)
+}
+
+func (c FtCreateIndex) Nostem() FtCreateNostem {
+	c.cs.s = append(c.cs.s, "NOSTEM")
+	return (FtCreateNostem)(c)
+}
+
 func (c FtCreateIndex) Nohl() FtCreateNohl {
 	c.cs.s = append(c.cs.s, "NOHL")
 	return (FtCreateNohl)(c)
@@ -3344,6 +3782,11 @@ func (c FtCreateIndex) Nofields() FtCreateNofields {
 func (c FtCreateIndex) Nofreqs() FtCreateNofreqs {
 	c.cs.s = append(c.cs.s, "NOFREQS")
 	return (FtCreateNofreqs)(c)
+}
+
+func (c FtCreateIndex) Nostopwords() FtCreateNostopwords {
+	c.cs.s = append(c.cs.s, "NOSTOPWORDS")
+	return (FtCreateNostopwords)(c)
 }
 
 func (c FtCreateIndex) Stopwords(count int64) FtCreateStopwordsStopwords {
@@ -3398,6 +3841,26 @@ func (c FtCreateLanguage) Nooffsets() FtCreateNooffsets {
 	return (FtCreateNooffsets)(c)
 }
 
+func (c FtCreateLanguage) Withoffsets() FtCreateNooffsetsWithoffsets {
+	c.cs.s = append(c.cs.s, "WITHOFFSETS")
+	return (FtCreateNooffsetsWithoffsets)(c)
+}
+
+func (c FtCreateLanguage) Punctuation(punctuation string) FtCreatePunctuation {
+	c.cs.s = append(c.cs.s, "PUNCTUATION", punctuation)
+	return (FtCreatePunctuation)(c)
+}
+
+func (c FtCreateLanguage) Minstemsize(minstemsize int64) FtCreateMinstemsize {
+	c.cs.s = append(c.cs.s, "MINSTEMSIZE", strconv.FormatInt(minstemsize, 10))
+	return (FtCreateMinstemsize)(c)
+}
+
+func (c FtCreateLanguage) Nostem() FtCreateNostem {
+	c.cs.s = append(c.cs.s, "NOSTEM")
+	return (FtCreateNostem)(c)
+}
+
 func (c FtCreateLanguage) Nohl() FtCreateNohl {
 	c.cs.s = append(c.cs.s, "NOHL")
 	return (FtCreateNohl)(c)
@@ -3411,6 +3874,11 @@ func (c FtCreateLanguage) Nofields() FtCreateNofields {
 func (c FtCreateLanguage) Nofreqs() FtCreateNofreqs {
 	c.cs.s = append(c.cs.s, "NOFREQS")
 	return (FtCreateNofreqs)(c)
+}
+
+func (c FtCreateLanguage) Nostopwords() FtCreateNostopwords {
+	c.cs.s = append(c.cs.s, "NOSTOPWORDS")
+	return (FtCreateNostopwords)(c)
 }
 
 func (c FtCreateLanguage) Stopwords(count int64) FtCreateStopwordsStopwords {
@@ -3460,6 +3928,26 @@ func (c FtCreateLanguageField) Nooffsets() FtCreateNooffsets {
 	return (FtCreateNooffsets)(c)
 }
 
+func (c FtCreateLanguageField) Withoffsets() FtCreateNooffsetsWithoffsets {
+	c.cs.s = append(c.cs.s, "WITHOFFSETS")
+	return (FtCreateNooffsetsWithoffsets)(c)
+}
+
+func (c FtCreateLanguageField) Punctuation(punctuation string) FtCreatePunctuation {
+	c.cs.s = append(c.cs.s, "PUNCTUATION", punctuation)
+	return (FtCreatePunctuation)(c)
+}
+
+func (c FtCreateLanguageField) Minstemsize(minstemsize int64) FtCreateMinstemsize {
+	c.cs.s = append(c.cs.s, "MINSTEMSIZE", strconv.FormatInt(minstemsize, 10))
+	return (FtCreateMinstemsize)(c)
+}
+
+func (c FtCreateLanguageField) Nostem() FtCreateNostem {
+	c.cs.s = append(c.cs.s, "NOSTEM")
+	return (FtCreateNostem)(c)
+}
+
 func (c FtCreateLanguageField) Nohl() FtCreateNohl {
 	c.cs.s = append(c.cs.s, "NOHL")
 	return (FtCreateNohl)(c)
@@ -3473,6 +3961,11 @@ func (c FtCreateLanguageField) Nofields() FtCreateNofields {
 func (c FtCreateLanguageField) Nofreqs() FtCreateNofreqs {
 	c.cs.s = append(c.cs.s, "NOFREQS")
 	return (FtCreateNofreqs)(c)
+}
+
+func (c FtCreateLanguageField) Nostopwords() FtCreateNostopwords {
+	c.cs.s = append(c.cs.s, "NOSTOPWORDS")
+	return (FtCreateNostopwords)(c)
 }
 
 func (c FtCreateLanguageField) Stopwords(count int64) FtCreateStopwordsStopwords {
@@ -3502,6 +3995,26 @@ func (c FtCreateMaxtextfields) Nooffsets() FtCreateNooffsets {
 	return (FtCreateNooffsets)(c)
 }
 
+func (c FtCreateMaxtextfields) Withoffsets() FtCreateNooffsetsWithoffsets {
+	c.cs.s = append(c.cs.s, "WITHOFFSETS")
+	return (FtCreateNooffsetsWithoffsets)(c)
+}
+
+func (c FtCreateMaxtextfields) Punctuation(punctuation string) FtCreatePunctuation {
+	c.cs.s = append(c.cs.s, "PUNCTUATION", punctuation)
+	return (FtCreatePunctuation)(c)
+}
+
+func (c FtCreateMaxtextfields) Minstemsize(minstemsize int64) FtCreateMinstemsize {
+	c.cs.s = append(c.cs.s, "MINSTEMSIZE", strconv.FormatInt(minstemsize, 10))
+	return (FtCreateMinstemsize)(c)
+}
+
+func (c FtCreateMaxtextfields) Nostem() FtCreateNostem {
+	c.cs.s = append(c.cs.s, "NOSTEM")
+	return (FtCreateNostem)(c)
+}
+
 func (c FtCreateMaxtextfields) Nohl() FtCreateNohl {
 	c.cs.s = append(c.cs.s, "NOHL")
 	return (FtCreateNohl)(c)
@@ -3515,6 +4028,11 @@ func (c FtCreateMaxtextfields) Nofields() FtCreateNofields {
 func (c FtCreateMaxtextfields) Nofreqs() FtCreateNofreqs {
 	c.cs.s = append(c.cs.s, "NOFREQS")
 	return (FtCreateNofreqs)(c)
+}
+
+func (c FtCreateMaxtextfields) Nostopwords() FtCreateNostopwords {
+	c.cs.s = append(c.cs.s, "NOSTOPWORDS")
+	return (FtCreateNostopwords)(c)
 }
 
 func (c FtCreateMaxtextfields) Stopwords(count int64) FtCreateStopwordsStopwords {
@@ -3532,11 +4050,58 @@ func (c FtCreateMaxtextfields) Schema() FtCreateSchema {
 	return (FtCreateSchema)(c)
 }
 
+type FtCreateMinstemsize Incomplete
+
+func (c FtCreateMinstemsize) Nostem() FtCreateNostem {
+	c.cs.s = append(c.cs.s, "NOSTEM")
+	return (FtCreateNostem)(c)
+}
+
+func (c FtCreateMinstemsize) Nohl() FtCreateNohl {
+	c.cs.s = append(c.cs.s, "NOHL")
+	return (FtCreateNohl)(c)
+}
+
+func (c FtCreateMinstemsize) Nofields() FtCreateNofields {
+	c.cs.s = append(c.cs.s, "NOFIELDS")
+	return (FtCreateNofields)(c)
+}
+
+func (c FtCreateMinstemsize) Nofreqs() FtCreateNofreqs {
+	c.cs.s = append(c.cs.s, "NOFREQS")
+	return (FtCreateNofreqs)(c)
+}
+
+func (c FtCreateMinstemsize) Nostopwords() FtCreateNostopwords {
+	c.cs.s = append(c.cs.s, "NOSTOPWORDS")
+	return (FtCreateNostopwords)(c)
+}
+
+func (c FtCreateMinstemsize) Stopwords(count int64) FtCreateStopwordsStopwords {
+	c.cs.s = append(c.cs.s, "STOPWORDS", strconv.FormatInt(count, 10))
+	return (FtCreateStopwordsStopwords)(c)
+}
+
+func (c FtCreateMinstemsize) Skipinitialscan() FtCreateSkipinitialscan {
+	c.cs.s = append(c.cs.s, "SKIPINITIALSCAN")
+	return (FtCreateSkipinitialscan)(c)
+}
+
+func (c FtCreateMinstemsize) Schema() FtCreateSchema {
+	c.cs.s = append(c.cs.s, "SCHEMA")
+	return (FtCreateSchema)(c)
+}
+
 type FtCreateNofields Incomplete
 
 func (c FtCreateNofields) Nofreqs() FtCreateNofreqs {
 	c.cs.s = append(c.cs.s, "NOFREQS")
 	return (FtCreateNofreqs)(c)
+}
+
+func (c FtCreateNofields) Nostopwords() FtCreateNostopwords {
+	c.cs.s = append(c.cs.s, "NOSTOPWORDS")
+	return (FtCreateNostopwords)(c)
 }
 
 func (c FtCreateNofields) Stopwords(count int64) FtCreateStopwordsStopwords {
@@ -3555,6 +4120,11 @@ func (c FtCreateNofields) Schema() FtCreateSchema {
 }
 
 type FtCreateNofreqs Incomplete
+
+func (c FtCreateNofreqs) Nostopwords() FtCreateNostopwords {
+	c.cs.s = append(c.cs.s, "NOSTOPWORDS")
+	return (FtCreateNostopwords)(c)
+}
 
 func (c FtCreateNofreqs) Stopwords(count int64) FtCreateStopwordsStopwords {
 	c.cs.s = append(c.cs.s, "STOPWORDS", strconv.FormatInt(count, 10))
@@ -3583,6 +4153,11 @@ func (c FtCreateNohl) Nofreqs() FtCreateNofreqs {
 	return (FtCreateNofreqs)(c)
 }
 
+func (c FtCreateNohl) Nostopwords() FtCreateNostopwords {
+	c.cs.s = append(c.cs.s, "NOSTOPWORDS")
+	return (FtCreateNostopwords)(c)
+}
+
 func (c FtCreateNohl) Stopwords(count int64) FtCreateStopwordsStopwords {
 	c.cs.s = append(c.cs.s, "STOPWORDS", strconv.FormatInt(count, 10))
 	return (FtCreateStopwordsStopwords)(c)
@@ -3600,6 +4175,21 @@ func (c FtCreateNohl) Schema() FtCreateSchema {
 
 type FtCreateNooffsets Incomplete
 
+func (c FtCreateNooffsets) Punctuation(punctuation string) FtCreatePunctuation {
+	c.cs.s = append(c.cs.s, "PUNCTUATION", punctuation)
+	return (FtCreatePunctuation)(c)
+}
+
+func (c FtCreateNooffsets) Minstemsize(minstemsize int64) FtCreateMinstemsize {
+	c.cs.s = append(c.cs.s, "MINSTEMSIZE", strconv.FormatInt(minstemsize, 10))
+	return (FtCreateMinstemsize)(c)
+}
+
+func (c FtCreateNooffsets) Nostem() FtCreateNostem {
+	c.cs.s = append(c.cs.s, "NOSTEM")
+	return (FtCreateNostem)(c)
+}
+
 func (c FtCreateNooffsets) Nohl() FtCreateNohl {
 	c.cs.s = append(c.cs.s, "NOHL")
 	return (FtCreateNohl)(c)
@@ -3615,6 +4205,11 @@ func (c FtCreateNooffsets) Nofreqs() FtCreateNofreqs {
 	return (FtCreateNofreqs)(c)
 }
 
+func (c FtCreateNooffsets) Nostopwords() FtCreateNostopwords {
+	c.cs.s = append(c.cs.s, "NOSTOPWORDS")
+	return (FtCreateNostopwords)(c)
+}
+
 func (c FtCreateNooffsets) Stopwords(count int64) FtCreateStopwordsStopwords {
 	c.cs.s = append(c.cs.s, "STOPWORDS", strconv.FormatInt(count, 10))
 	return (FtCreateStopwordsStopwords)(c)
@@ -3626,6 +4221,112 @@ func (c FtCreateNooffsets) Skipinitialscan() FtCreateSkipinitialscan {
 }
 
 func (c FtCreateNooffsets) Schema() FtCreateSchema {
+	c.cs.s = append(c.cs.s, "SCHEMA")
+	return (FtCreateSchema)(c)
+}
+
+type FtCreateNooffsetsWithoffsets Incomplete
+
+func (c FtCreateNooffsetsWithoffsets) Punctuation(punctuation string) FtCreatePunctuation {
+	c.cs.s = append(c.cs.s, "PUNCTUATION", punctuation)
+	return (FtCreatePunctuation)(c)
+}
+
+func (c FtCreateNooffsetsWithoffsets) Minstemsize(minstemsize int64) FtCreateMinstemsize {
+	c.cs.s = append(c.cs.s, "MINSTEMSIZE", strconv.FormatInt(minstemsize, 10))
+	return (FtCreateMinstemsize)(c)
+}
+
+func (c FtCreateNooffsetsWithoffsets) Nostem() FtCreateNostem {
+	c.cs.s = append(c.cs.s, "NOSTEM")
+	return (FtCreateNostem)(c)
+}
+
+func (c FtCreateNooffsetsWithoffsets) Nohl() FtCreateNohl {
+	c.cs.s = append(c.cs.s, "NOHL")
+	return (FtCreateNohl)(c)
+}
+
+func (c FtCreateNooffsetsWithoffsets) Nofields() FtCreateNofields {
+	c.cs.s = append(c.cs.s, "NOFIELDS")
+	return (FtCreateNofields)(c)
+}
+
+func (c FtCreateNooffsetsWithoffsets) Nofreqs() FtCreateNofreqs {
+	c.cs.s = append(c.cs.s, "NOFREQS")
+	return (FtCreateNofreqs)(c)
+}
+
+func (c FtCreateNooffsetsWithoffsets) Nostopwords() FtCreateNostopwords {
+	c.cs.s = append(c.cs.s, "NOSTOPWORDS")
+	return (FtCreateNostopwords)(c)
+}
+
+func (c FtCreateNooffsetsWithoffsets) Stopwords(count int64) FtCreateStopwordsStopwords {
+	c.cs.s = append(c.cs.s, "STOPWORDS", strconv.FormatInt(count, 10))
+	return (FtCreateStopwordsStopwords)(c)
+}
+
+func (c FtCreateNooffsetsWithoffsets) Skipinitialscan() FtCreateSkipinitialscan {
+	c.cs.s = append(c.cs.s, "SKIPINITIALSCAN")
+	return (FtCreateSkipinitialscan)(c)
+}
+
+func (c FtCreateNooffsetsWithoffsets) Schema() FtCreateSchema {
+	c.cs.s = append(c.cs.s, "SCHEMA")
+	return (FtCreateSchema)(c)
+}
+
+type FtCreateNostem Incomplete
+
+func (c FtCreateNostem) Nohl() FtCreateNohl {
+	c.cs.s = append(c.cs.s, "NOHL")
+	return (FtCreateNohl)(c)
+}
+
+func (c FtCreateNostem) Nofields() FtCreateNofields {
+	c.cs.s = append(c.cs.s, "NOFIELDS")
+	return (FtCreateNofields)(c)
+}
+
+func (c FtCreateNostem) Nofreqs() FtCreateNofreqs {
+	c.cs.s = append(c.cs.s, "NOFREQS")
+	return (FtCreateNofreqs)(c)
+}
+
+func (c FtCreateNostem) Nostopwords() FtCreateNostopwords {
+	c.cs.s = append(c.cs.s, "NOSTOPWORDS")
+	return (FtCreateNostopwords)(c)
+}
+
+func (c FtCreateNostem) Stopwords(count int64) FtCreateStopwordsStopwords {
+	c.cs.s = append(c.cs.s, "STOPWORDS", strconv.FormatInt(count, 10))
+	return (FtCreateStopwordsStopwords)(c)
+}
+
+func (c FtCreateNostem) Skipinitialscan() FtCreateSkipinitialscan {
+	c.cs.s = append(c.cs.s, "SKIPINITIALSCAN")
+	return (FtCreateSkipinitialscan)(c)
+}
+
+func (c FtCreateNostem) Schema() FtCreateSchema {
+	c.cs.s = append(c.cs.s, "SCHEMA")
+	return (FtCreateSchema)(c)
+}
+
+type FtCreateNostopwords Incomplete
+
+func (c FtCreateNostopwords) Stopwords(count int64) FtCreateStopwordsStopwords {
+	c.cs.s = append(c.cs.s, "STOPWORDS", strconv.FormatInt(count, 10))
+	return (FtCreateStopwordsStopwords)(c)
+}
+
+func (c FtCreateNostopwords) Skipinitialscan() FtCreateSkipinitialscan {
+	c.cs.s = append(c.cs.s, "SKIPINITIALSCAN")
+	return (FtCreateSkipinitialscan)(c)
+}
+
+func (c FtCreateNostopwords) Schema() FtCreateSchema {
 	c.cs.s = append(c.cs.s, "SCHEMA")
 	return (FtCreateSchema)(c)
 }
@@ -3682,6 +4383,26 @@ func (c FtCreateOnHash) Nooffsets() FtCreateNooffsets {
 	return (FtCreateNooffsets)(c)
 }
 
+func (c FtCreateOnHash) Withoffsets() FtCreateNooffsetsWithoffsets {
+	c.cs.s = append(c.cs.s, "WITHOFFSETS")
+	return (FtCreateNooffsetsWithoffsets)(c)
+}
+
+func (c FtCreateOnHash) Punctuation(punctuation string) FtCreatePunctuation {
+	c.cs.s = append(c.cs.s, "PUNCTUATION", punctuation)
+	return (FtCreatePunctuation)(c)
+}
+
+func (c FtCreateOnHash) Minstemsize(minstemsize int64) FtCreateMinstemsize {
+	c.cs.s = append(c.cs.s, "MINSTEMSIZE", strconv.FormatInt(minstemsize, 10))
+	return (FtCreateMinstemsize)(c)
+}
+
+func (c FtCreateOnHash) Nostem() FtCreateNostem {
+	c.cs.s = append(c.cs.s, "NOSTEM")
+	return (FtCreateNostem)(c)
+}
+
 func (c FtCreateOnHash) Nohl() FtCreateNohl {
 	c.cs.s = append(c.cs.s, "NOHL")
 	return (FtCreateNohl)(c)
@@ -3695,6 +4416,11 @@ func (c FtCreateOnHash) Nofields() FtCreateNofields {
 func (c FtCreateOnHash) Nofreqs() FtCreateNofreqs {
 	c.cs.s = append(c.cs.s, "NOFREQS")
 	return (FtCreateNofreqs)(c)
+}
+
+func (c FtCreateOnHash) Nostopwords() FtCreateNostopwords {
+	c.cs.s = append(c.cs.s, "NOSTOPWORDS")
+	return (FtCreateNostopwords)(c)
 }
 
 func (c FtCreateOnHash) Stopwords(count int64) FtCreateStopwordsStopwords {
@@ -3764,6 +4490,26 @@ func (c FtCreateOnJson) Nooffsets() FtCreateNooffsets {
 	return (FtCreateNooffsets)(c)
 }
 
+func (c FtCreateOnJson) Withoffsets() FtCreateNooffsetsWithoffsets {
+	c.cs.s = append(c.cs.s, "WITHOFFSETS")
+	return (FtCreateNooffsetsWithoffsets)(c)
+}
+
+func (c FtCreateOnJson) Punctuation(punctuation string) FtCreatePunctuation {
+	c.cs.s = append(c.cs.s, "PUNCTUATION", punctuation)
+	return (FtCreatePunctuation)(c)
+}
+
+func (c FtCreateOnJson) Minstemsize(minstemsize int64) FtCreateMinstemsize {
+	c.cs.s = append(c.cs.s, "MINSTEMSIZE", strconv.FormatInt(minstemsize, 10))
+	return (FtCreateMinstemsize)(c)
+}
+
+func (c FtCreateOnJson) Nostem() FtCreateNostem {
+	c.cs.s = append(c.cs.s, "NOSTEM")
+	return (FtCreateNostem)(c)
+}
+
 func (c FtCreateOnJson) Nohl() FtCreateNohl {
 	c.cs.s = append(c.cs.s, "NOHL")
 	return (FtCreateNohl)(c)
@@ -3777,6 +4523,11 @@ func (c FtCreateOnJson) Nofields() FtCreateNofields {
 func (c FtCreateOnJson) Nofreqs() FtCreateNofreqs {
 	c.cs.s = append(c.cs.s, "NOFREQS")
 	return (FtCreateNofreqs)(c)
+}
+
+func (c FtCreateOnJson) Nostopwords() FtCreateNostopwords {
+	c.cs.s = append(c.cs.s, "NOSTOPWORDS")
+	return (FtCreateNostopwords)(c)
 }
 
 func (c FtCreateOnJson) Stopwords(count int64) FtCreateStopwordsStopwords {
@@ -3811,6 +4562,26 @@ func (c FtCreatePayloadField) Nooffsets() FtCreateNooffsets {
 	return (FtCreateNooffsets)(c)
 }
 
+func (c FtCreatePayloadField) Withoffsets() FtCreateNooffsetsWithoffsets {
+	c.cs.s = append(c.cs.s, "WITHOFFSETS")
+	return (FtCreateNooffsetsWithoffsets)(c)
+}
+
+func (c FtCreatePayloadField) Punctuation(punctuation string) FtCreatePunctuation {
+	c.cs.s = append(c.cs.s, "PUNCTUATION", punctuation)
+	return (FtCreatePunctuation)(c)
+}
+
+func (c FtCreatePayloadField) Minstemsize(minstemsize int64) FtCreateMinstemsize {
+	c.cs.s = append(c.cs.s, "MINSTEMSIZE", strconv.FormatInt(minstemsize, 10))
+	return (FtCreateMinstemsize)(c)
+}
+
+func (c FtCreatePayloadField) Nostem() FtCreateNostem {
+	c.cs.s = append(c.cs.s, "NOSTEM")
+	return (FtCreateNostem)(c)
+}
+
 func (c FtCreatePayloadField) Nohl() FtCreateNohl {
 	c.cs.s = append(c.cs.s, "NOHL")
 	return (FtCreateNohl)(c)
@@ -3824,6 +4595,11 @@ func (c FtCreatePayloadField) Nofields() FtCreateNofields {
 func (c FtCreatePayloadField) Nofreqs() FtCreateNofreqs {
 	c.cs.s = append(c.cs.s, "NOFREQS")
 	return (FtCreateNofreqs)(c)
+}
+
+func (c FtCreatePayloadField) Nostopwords() FtCreateNostopwords {
+	c.cs.s = append(c.cs.s, "NOSTOPWORDS")
+	return (FtCreateNostopwords)(c)
 }
 
 func (c FtCreatePayloadField) Stopwords(count int64) FtCreateStopwordsStopwords {
@@ -3900,6 +4676,26 @@ func (c FtCreatePrefixPrefix) Nooffsets() FtCreateNooffsets {
 	return (FtCreateNooffsets)(c)
 }
 
+func (c FtCreatePrefixPrefix) Withoffsets() FtCreateNooffsetsWithoffsets {
+	c.cs.s = append(c.cs.s, "WITHOFFSETS")
+	return (FtCreateNooffsetsWithoffsets)(c)
+}
+
+func (c FtCreatePrefixPrefix) Punctuation(punctuation string) FtCreatePunctuation {
+	c.cs.s = append(c.cs.s, "PUNCTUATION", punctuation)
+	return (FtCreatePunctuation)(c)
+}
+
+func (c FtCreatePrefixPrefix) Minstemsize(minstemsize int64) FtCreateMinstemsize {
+	c.cs.s = append(c.cs.s, "MINSTEMSIZE", strconv.FormatInt(minstemsize, 10))
+	return (FtCreateMinstemsize)(c)
+}
+
+func (c FtCreatePrefixPrefix) Nostem() FtCreateNostem {
+	c.cs.s = append(c.cs.s, "NOSTEM")
+	return (FtCreateNostem)(c)
+}
+
 func (c FtCreatePrefixPrefix) Nohl() FtCreateNohl {
 	c.cs.s = append(c.cs.s, "NOHL")
 	return (FtCreateNohl)(c)
@@ -3915,6 +4711,11 @@ func (c FtCreatePrefixPrefix) Nofreqs() FtCreateNofreqs {
 	return (FtCreateNofreqs)(c)
 }
 
+func (c FtCreatePrefixPrefix) Nostopwords() FtCreateNostopwords {
+	c.cs.s = append(c.cs.s, "NOSTOPWORDS")
+	return (FtCreateNostopwords)(c)
+}
+
 func (c FtCreatePrefixPrefix) Stopwords(count int64) FtCreateStopwordsStopwords {
 	c.cs.s = append(c.cs.s, "STOPWORDS", strconv.FormatInt(count, 10))
 	return (FtCreateStopwordsStopwords)(c)
@@ -3926,6 +4727,53 @@ func (c FtCreatePrefixPrefix) Skipinitialscan() FtCreateSkipinitialscan {
 }
 
 func (c FtCreatePrefixPrefix) Schema() FtCreateSchema {
+	c.cs.s = append(c.cs.s, "SCHEMA")
+	return (FtCreateSchema)(c)
+}
+
+type FtCreatePunctuation Incomplete
+
+func (c FtCreatePunctuation) Minstemsize(minstemsize int64) FtCreateMinstemsize {
+	c.cs.s = append(c.cs.s, "MINSTEMSIZE", strconv.FormatInt(minstemsize, 10))
+	return (FtCreateMinstemsize)(c)
+}
+
+func (c FtCreatePunctuation) Nostem() FtCreateNostem {
+	c.cs.s = append(c.cs.s, "NOSTEM")
+	return (FtCreateNostem)(c)
+}
+
+func (c FtCreatePunctuation) Nohl() FtCreateNohl {
+	c.cs.s = append(c.cs.s, "NOHL")
+	return (FtCreateNohl)(c)
+}
+
+func (c FtCreatePunctuation) Nofields() FtCreateNofields {
+	c.cs.s = append(c.cs.s, "NOFIELDS")
+	return (FtCreateNofields)(c)
+}
+
+func (c FtCreatePunctuation) Nofreqs() FtCreateNofreqs {
+	c.cs.s = append(c.cs.s, "NOFREQS")
+	return (FtCreateNofreqs)(c)
+}
+
+func (c FtCreatePunctuation) Nostopwords() FtCreateNostopwords {
+	c.cs.s = append(c.cs.s, "NOSTOPWORDS")
+	return (FtCreateNostopwords)(c)
+}
+
+func (c FtCreatePunctuation) Stopwords(count int64) FtCreateStopwordsStopwords {
+	c.cs.s = append(c.cs.s, "STOPWORDS", strconv.FormatInt(count, 10))
+	return (FtCreateStopwordsStopwords)(c)
+}
+
+func (c FtCreatePunctuation) Skipinitialscan() FtCreateSkipinitialscan {
+	c.cs.s = append(c.cs.s, "SKIPINITIALSCAN")
+	return (FtCreateSkipinitialscan)(c)
+}
+
+func (c FtCreatePunctuation) Schema() FtCreateSchema {
 	c.cs.s = append(c.cs.s, "SCHEMA")
 	return (FtCreateSchema)(c)
 }
@@ -3964,6 +4812,26 @@ func (c FtCreateScore) Nooffsets() FtCreateNooffsets {
 	return (FtCreateNooffsets)(c)
 }
 
+func (c FtCreateScore) Withoffsets() FtCreateNooffsetsWithoffsets {
+	c.cs.s = append(c.cs.s, "WITHOFFSETS")
+	return (FtCreateNooffsetsWithoffsets)(c)
+}
+
+func (c FtCreateScore) Punctuation(punctuation string) FtCreatePunctuation {
+	c.cs.s = append(c.cs.s, "PUNCTUATION", punctuation)
+	return (FtCreatePunctuation)(c)
+}
+
+func (c FtCreateScore) Minstemsize(minstemsize int64) FtCreateMinstemsize {
+	c.cs.s = append(c.cs.s, "MINSTEMSIZE", strconv.FormatInt(minstemsize, 10))
+	return (FtCreateMinstemsize)(c)
+}
+
+func (c FtCreateScore) Nostem() FtCreateNostem {
+	c.cs.s = append(c.cs.s, "NOSTEM")
+	return (FtCreateNostem)(c)
+}
+
 func (c FtCreateScore) Nohl() FtCreateNohl {
 	c.cs.s = append(c.cs.s, "NOHL")
 	return (FtCreateNohl)(c)
@@ -3977,6 +4845,11 @@ func (c FtCreateScore) Nofields() FtCreateNofields {
 func (c FtCreateScore) Nofreqs() FtCreateNofreqs {
 	c.cs.s = append(c.cs.s, "NOFREQS")
 	return (FtCreateNofreqs)(c)
+}
+
+func (c FtCreateScore) Nostopwords() FtCreateNostopwords {
+	c.cs.s = append(c.cs.s, "NOSTOPWORDS")
+	return (FtCreateNostopwords)(c)
 }
 
 func (c FtCreateScore) Stopwords(count int64) FtCreateStopwordsStopwords {
@@ -4016,6 +4889,26 @@ func (c FtCreateScoreField) Nooffsets() FtCreateNooffsets {
 	return (FtCreateNooffsets)(c)
 }
 
+func (c FtCreateScoreField) Withoffsets() FtCreateNooffsetsWithoffsets {
+	c.cs.s = append(c.cs.s, "WITHOFFSETS")
+	return (FtCreateNooffsetsWithoffsets)(c)
+}
+
+func (c FtCreateScoreField) Punctuation(punctuation string) FtCreatePunctuation {
+	c.cs.s = append(c.cs.s, "PUNCTUATION", punctuation)
+	return (FtCreatePunctuation)(c)
+}
+
+func (c FtCreateScoreField) Minstemsize(minstemsize int64) FtCreateMinstemsize {
+	c.cs.s = append(c.cs.s, "MINSTEMSIZE", strconv.FormatInt(minstemsize, 10))
+	return (FtCreateMinstemsize)(c)
+}
+
+func (c FtCreateScoreField) Nostem() FtCreateNostem {
+	c.cs.s = append(c.cs.s, "NOSTEM")
+	return (FtCreateNostem)(c)
+}
+
 func (c FtCreateScoreField) Nohl() FtCreateNohl {
 	c.cs.s = append(c.cs.s, "NOHL")
 	return (FtCreateNohl)(c)
@@ -4029,6 +4922,11 @@ func (c FtCreateScoreField) Nofields() FtCreateNofields {
 func (c FtCreateScoreField) Nofreqs() FtCreateNofreqs {
 	c.cs.s = append(c.cs.s, "NOFREQS")
 	return (FtCreateNofreqs)(c)
+}
+
+func (c FtCreateScoreField) Nostopwords() FtCreateNostopwords {
+	c.cs.s = append(c.cs.s, "NOSTOPWORDS")
+	return (FtCreateNostopwords)(c)
 }
 
 func (c FtCreateScoreField) Stopwords(count int64) FtCreateStopwordsStopwords {
@@ -4094,6 +4992,26 @@ func (c FtCreateTemporary) Nooffsets() FtCreateNooffsets {
 	return (FtCreateNooffsets)(c)
 }
 
+func (c FtCreateTemporary) Withoffsets() FtCreateNooffsetsWithoffsets {
+	c.cs.s = append(c.cs.s, "WITHOFFSETS")
+	return (FtCreateNooffsetsWithoffsets)(c)
+}
+
+func (c FtCreateTemporary) Punctuation(punctuation string) FtCreatePunctuation {
+	c.cs.s = append(c.cs.s, "PUNCTUATION", punctuation)
+	return (FtCreatePunctuation)(c)
+}
+
+func (c FtCreateTemporary) Minstemsize(minstemsize int64) FtCreateMinstemsize {
+	c.cs.s = append(c.cs.s, "MINSTEMSIZE", strconv.FormatInt(minstemsize, 10))
+	return (FtCreateMinstemsize)(c)
+}
+
+func (c FtCreateTemporary) Nostem() FtCreateNostem {
+	c.cs.s = append(c.cs.s, "NOSTEM")
+	return (FtCreateNostem)(c)
+}
+
 func (c FtCreateTemporary) Nohl() FtCreateNohl {
 	c.cs.s = append(c.cs.s, "NOHL")
 	return (FtCreateNohl)(c)
@@ -4107,6 +5025,11 @@ func (c FtCreateTemporary) Nofields() FtCreateNofields {
 func (c FtCreateTemporary) Nofreqs() FtCreateNofreqs {
 	c.cs.s = append(c.cs.s, "NOFREQS")
 	return (FtCreateNofreqs)(c)
+}
+
+func (c FtCreateTemporary) Nostopwords() FtCreateNostopwords {
+	c.cs.s = append(c.cs.s, "NOSTOPWORDS")
+	return (FtCreateNostopwords)(c)
 }
 
 func (c FtCreateTemporary) Stopwords(count int64) FtCreateStopwordsStopwords {
@@ -4384,10 +5307,3069 @@ func (c FtExplaincliQuery) Build() Completed {
 	return Completed{cs: c.cs, cf: uint16(c.cf), ks: c.ks}
 }
 
+type FtHybrid Incomplete
+
+func (b Builder) FtHybrid() (c FtHybrid) {
+	c = FtHybrid{cs: get(), ks: b.ks, cf: int16(readonly)}
+	c.cs.s = append(c.cs.s, "FT.HYBRID")
+	return c
+}
+
+func (c FtHybrid) Index(index string) FtHybridIndex {
+	c.cs.s = append(c.cs.s, index)
+	return (FtHybridIndex)(c)
+}
+
+type FtHybridCombineCombine Incomplete
+
+func (c FtHybridCombineCombine) Rrf(count int64) FtHybridCombineMethodRrfRrf {
+	c.cs.s = append(c.cs.s, "RRF", strconv.FormatInt(count, 10))
+	return (FtHybridCombineMethodRrfRrf)(c)
+}
+
+func (c FtHybridCombineCombine) Linear(count int64) FtHybridCombineMethodLinearLinear {
+	c.cs.s = append(c.cs.s, "LINEAR", strconv.FormatInt(count, 10))
+	return (FtHybridCombineMethodLinearLinear)(c)
+}
+
+func (c FtHybridCombineCombine) Function(count int64) FtHybridCombineMethodFunctionFunction {
+	c.cs.s = append(c.cs.s, "FUNCTION", strconv.FormatInt(count, 10))
+	return (FtHybridCombineMethodFunctionFunction)(c)
+}
+
+type FtHybridCombineMethodFunctionExpr Incomplete
+
+func (c FtHybridCombineMethodFunctionExpr) Window(window int64) FtHybridCombineMethodFunctionWindow {
+	c.cs.s = append(c.cs.s, "WINDOW", strconv.FormatInt(window, 10))
+	return (FtHybridCombineMethodFunctionWindow)(c)
+}
+
+func (c FtHybridCombineMethodFunctionExpr) YieldScoreAs(yieldScoreAs string) FtHybridCombineMethodFunctionYieldScoreAs {
+	c.cs.s = append(c.cs.s, "YIELD_SCORE_AS", yieldScoreAs)
+	return (FtHybridCombineMethodFunctionYieldScoreAs)(c)
+}
+
+func (c FtHybridCombineMethodFunctionExpr) Localonly() FtHybridLocalonly {
+	c.cs.s = append(c.cs.s, "LOCALONLY")
+	return (FtHybridLocalonly)(c)
+}
+
+func (c FtHybridCombineMethodFunctionExpr) Timeout(timeout int64) FtHybridTimeout {
+	c.cs.s = append(c.cs.s, "TIMEOUT", strconv.FormatInt(timeout, 10))
+	return (FtHybridTimeout)(c)
+}
+
+func (c FtHybridCombineMethodFunctionExpr) LoadAll() FtHybridOpLoadallLoadAll {
+	c.cs.s = append(c.cs.s, "LOAD", "*")
+	return (FtHybridOpLoadallLoadAll)(c)
+}
+
+func (c FtHybridCombineMethodFunctionExpr) Load(count int64) FtHybridOpLoadLoad {
+	c.cs.s = append(c.cs.s, "LOAD", strconv.FormatInt(count, 10))
+	return (FtHybridOpLoadLoad)(c)
+}
+
+func (c FtHybridCombineMethodFunctionExpr) Apply(expression string) FtHybridOpApplyApply {
+	c.cs.s = append(c.cs.s, "APPLY", expression)
+	return (FtHybridOpApplyApply)(c)
+}
+
+func (c FtHybridCombineMethodFunctionExpr) Groupby(nargs int64) FtHybridOpGroupbyGroupby {
+	c.cs.s = append(c.cs.s, "GROUPBY", strconv.FormatInt(nargs, 10))
+	return (FtHybridOpGroupbyGroupby)(c)
+}
+
+func (c FtHybridCombineMethodFunctionExpr) Sortby(nargs int64) FtHybridOpSortbySortby {
+	c.cs.s = append(c.cs.s, "SORTBY", strconv.FormatInt(nargs, 10))
+	return (FtHybridOpSortbySortby)(c)
+}
+
+func (c FtHybridCombineMethodFunctionExpr) Filter(filter string) FtHybridOpFilter {
+	c.cs.s = append(c.cs.s, "FILTER", filter)
+	return (FtHybridOpFilter)(c)
+}
+
+func (c FtHybridCombineMethodFunctionExpr) Limit() FtHybridOpLimitLimit {
+	c.cs.s = append(c.cs.s, "LIMIT")
+	return (FtHybridOpLimitLimit)(c)
+}
+
+func (c FtHybridCombineMethodFunctionExpr) Withcursor() FtHybridCursorWithcursor {
+	c.cs.s = append(c.cs.s, "WITHCURSOR")
+	return (FtHybridCursorWithcursor)(c)
+}
+
+func (c FtHybridCombineMethodFunctionExpr) Params() FtHybridParamsParams {
+	c.cs.s = append(c.cs.s, "PARAMS")
+	return (FtHybridParamsParams)(c)
+}
+
+func (c FtHybridCombineMethodFunctionExpr) Dialect(dialect int64) FtHybridDialect {
+	c.cs.s = append(c.cs.s, "DIALECT", strconv.FormatInt(dialect, 10))
+	return (FtHybridDialect)(c)
+}
+
+func (c FtHybridCombineMethodFunctionExpr) Build() Completed {
+	c.cs.Build()
+	return Completed{cs: c.cs, cf: uint16(c.cf), ks: c.ks}
+}
+
+type FtHybridCombineMethodFunctionFunction Incomplete
+
+func (c FtHybridCombineMethodFunctionFunction) Expr(expr string) FtHybridCombineMethodFunctionExpr {
+	c.cs.s = append(c.cs.s, "EXPR", expr)
+	return (FtHybridCombineMethodFunctionExpr)(c)
+}
+
+type FtHybridCombineMethodFunctionWindow Incomplete
+
+func (c FtHybridCombineMethodFunctionWindow) YieldScoreAs(yieldScoreAs string) FtHybridCombineMethodFunctionYieldScoreAs {
+	c.cs.s = append(c.cs.s, "YIELD_SCORE_AS", yieldScoreAs)
+	return (FtHybridCombineMethodFunctionYieldScoreAs)(c)
+}
+
+func (c FtHybridCombineMethodFunctionWindow) Localonly() FtHybridLocalonly {
+	c.cs.s = append(c.cs.s, "LOCALONLY")
+	return (FtHybridLocalonly)(c)
+}
+
+func (c FtHybridCombineMethodFunctionWindow) Timeout(timeout int64) FtHybridTimeout {
+	c.cs.s = append(c.cs.s, "TIMEOUT", strconv.FormatInt(timeout, 10))
+	return (FtHybridTimeout)(c)
+}
+
+func (c FtHybridCombineMethodFunctionWindow) LoadAll() FtHybridOpLoadallLoadAll {
+	c.cs.s = append(c.cs.s, "LOAD", "*")
+	return (FtHybridOpLoadallLoadAll)(c)
+}
+
+func (c FtHybridCombineMethodFunctionWindow) Load(count int64) FtHybridOpLoadLoad {
+	c.cs.s = append(c.cs.s, "LOAD", strconv.FormatInt(count, 10))
+	return (FtHybridOpLoadLoad)(c)
+}
+
+func (c FtHybridCombineMethodFunctionWindow) Apply(expression string) FtHybridOpApplyApply {
+	c.cs.s = append(c.cs.s, "APPLY", expression)
+	return (FtHybridOpApplyApply)(c)
+}
+
+func (c FtHybridCombineMethodFunctionWindow) Groupby(nargs int64) FtHybridOpGroupbyGroupby {
+	c.cs.s = append(c.cs.s, "GROUPBY", strconv.FormatInt(nargs, 10))
+	return (FtHybridOpGroupbyGroupby)(c)
+}
+
+func (c FtHybridCombineMethodFunctionWindow) Sortby(nargs int64) FtHybridOpSortbySortby {
+	c.cs.s = append(c.cs.s, "SORTBY", strconv.FormatInt(nargs, 10))
+	return (FtHybridOpSortbySortby)(c)
+}
+
+func (c FtHybridCombineMethodFunctionWindow) Filter(filter string) FtHybridOpFilter {
+	c.cs.s = append(c.cs.s, "FILTER", filter)
+	return (FtHybridOpFilter)(c)
+}
+
+func (c FtHybridCombineMethodFunctionWindow) Limit() FtHybridOpLimitLimit {
+	c.cs.s = append(c.cs.s, "LIMIT")
+	return (FtHybridOpLimitLimit)(c)
+}
+
+func (c FtHybridCombineMethodFunctionWindow) Withcursor() FtHybridCursorWithcursor {
+	c.cs.s = append(c.cs.s, "WITHCURSOR")
+	return (FtHybridCursorWithcursor)(c)
+}
+
+func (c FtHybridCombineMethodFunctionWindow) Params() FtHybridParamsParams {
+	c.cs.s = append(c.cs.s, "PARAMS")
+	return (FtHybridParamsParams)(c)
+}
+
+func (c FtHybridCombineMethodFunctionWindow) Dialect(dialect int64) FtHybridDialect {
+	c.cs.s = append(c.cs.s, "DIALECT", strconv.FormatInt(dialect, 10))
+	return (FtHybridDialect)(c)
+}
+
+func (c FtHybridCombineMethodFunctionWindow) Build() Completed {
+	c.cs.Build()
+	return Completed{cs: c.cs, cf: uint16(c.cf), ks: c.ks}
+}
+
+type FtHybridCombineMethodFunctionYieldScoreAs Incomplete
+
+func (c FtHybridCombineMethodFunctionYieldScoreAs) Localonly() FtHybridLocalonly {
+	c.cs.s = append(c.cs.s, "LOCALONLY")
+	return (FtHybridLocalonly)(c)
+}
+
+func (c FtHybridCombineMethodFunctionYieldScoreAs) Timeout(timeout int64) FtHybridTimeout {
+	c.cs.s = append(c.cs.s, "TIMEOUT", strconv.FormatInt(timeout, 10))
+	return (FtHybridTimeout)(c)
+}
+
+func (c FtHybridCombineMethodFunctionYieldScoreAs) LoadAll() FtHybridOpLoadallLoadAll {
+	c.cs.s = append(c.cs.s, "LOAD", "*")
+	return (FtHybridOpLoadallLoadAll)(c)
+}
+
+func (c FtHybridCombineMethodFunctionYieldScoreAs) Load(count int64) FtHybridOpLoadLoad {
+	c.cs.s = append(c.cs.s, "LOAD", strconv.FormatInt(count, 10))
+	return (FtHybridOpLoadLoad)(c)
+}
+
+func (c FtHybridCombineMethodFunctionYieldScoreAs) Apply(expression string) FtHybridOpApplyApply {
+	c.cs.s = append(c.cs.s, "APPLY", expression)
+	return (FtHybridOpApplyApply)(c)
+}
+
+func (c FtHybridCombineMethodFunctionYieldScoreAs) Groupby(nargs int64) FtHybridOpGroupbyGroupby {
+	c.cs.s = append(c.cs.s, "GROUPBY", strconv.FormatInt(nargs, 10))
+	return (FtHybridOpGroupbyGroupby)(c)
+}
+
+func (c FtHybridCombineMethodFunctionYieldScoreAs) Sortby(nargs int64) FtHybridOpSortbySortby {
+	c.cs.s = append(c.cs.s, "SORTBY", strconv.FormatInt(nargs, 10))
+	return (FtHybridOpSortbySortby)(c)
+}
+
+func (c FtHybridCombineMethodFunctionYieldScoreAs) Filter(filter string) FtHybridOpFilter {
+	c.cs.s = append(c.cs.s, "FILTER", filter)
+	return (FtHybridOpFilter)(c)
+}
+
+func (c FtHybridCombineMethodFunctionYieldScoreAs) Limit() FtHybridOpLimitLimit {
+	c.cs.s = append(c.cs.s, "LIMIT")
+	return (FtHybridOpLimitLimit)(c)
+}
+
+func (c FtHybridCombineMethodFunctionYieldScoreAs) Withcursor() FtHybridCursorWithcursor {
+	c.cs.s = append(c.cs.s, "WITHCURSOR")
+	return (FtHybridCursorWithcursor)(c)
+}
+
+func (c FtHybridCombineMethodFunctionYieldScoreAs) Params() FtHybridParamsParams {
+	c.cs.s = append(c.cs.s, "PARAMS")
+	return (FtHybridParamsParams)(c)
+}
+
+func (c FtHybridCombineMethodFunctionYieldScoreAs) Dialect(dialect int64) FtHybridDialect {
+	c.cs.s = append(c.cs.s, "DIALECT", strconv.FormatInt(dialect, 10))
+	return (FtHybridDialect)(c)
+}
+
+func (c FtHybridCombineMethodFunctionYieldScoreAs) Build() Completed {
+	c.cs.Build()
+	return Completed{cs: c.cs, cf: uint16(c.cf), ks: c.ks}
+}
+
+type FtHybridCombineMethodLinearLinear Incomplete
+
+func (c FtHybridCombineMethodLinearLinear) Alpha(alpha float64) FtHybridCombineMethodLinearWeightsAlpha {
+	c.cs.s = append(c.cs.s, "ALPHA", strconv.FormatFloat(alpha, 'f', -1, 64))
+	return (FtHybridCombineMethodLinearWeightsAlpha)(c)
+}
+
+func (c FtHybridCombineMethodLinearLinear) Window(window int64) FtHybridCombineMethodLinearWindow {
+	c.cs.s = append(c.cs.s, "WINDOW", strconv.FormatInt(window, 10))
+	return (FtHybridCombineMethodLinearWindow)(c)
+}
+
+func (c FtHybridCombineMethodLinearLinear) YieldScoreAs(yieldScoreAs string) FtHybridCombineMethodLinearYieldScoreAs {
+	c.cs.s = append(c.cs.s, "YIELD_SCORE_AS", yieldScoreAs)
+	return (FtHybridCombineMethodLinearYieldScoreAs)(c)
+}
+
+func (c FtHybridCombineMethodLinearLinear) Localonly() FtHybridLocalonly {
+	c.cs.s = append(c.cs.s, "LOCALONLY")
+	return (FtHybridLocalonly)(c)
+}
+
+func (c FtHybridCombineMethodLinearLinear) Timeout(timeout int64) FtHybridTimeout {
+	c.cs.s = append(c.cs.s, "TIMEOUT", strconv.FormatInt(timeout, 10))
+	return (FtHybridTimeout)(c)
+}
+
+func (c FtHybridCombineMethodLinearLinear) LoadAll() FtHybridOpLoadallLoadAll {
+	c.cs.s = append(c.cs.s, "LOAD", "*")
+	return (FtHybridOpLoadallLoadAll)(c)
+}
+
+func (c FtHybridCombineMethodLinearLinear) Load(count int64) FtHybridOpLoadLoad {
+	c.cs.s = append(c.cs.s, "LOAD", strconv.FormatInt(count, 10))
+	return (FtHybridOpLoadLoad)(c)
+}
+
+func (c FtHybridCombineMethodLinearLinear) Apply(expression string) FtHybridOpApplyApply {
+	c.cs.s = append(c.cs.s, "APPLY", expression)
+	return (FtHybridOpApplyApply)(c)
+}
+
+func (c FtHybridCombineMethodLinearLinear) Groupby(nargs int64) FtHybridOpGroupbyGroupby {
+	c.cs.s = append(c.cs.s, "GROUPBY", strconv.FormatInt(nargs, 10))
+	return (FtHybridOpGroupbyGroupby)(c)
+}
+
+func (c FtHybridCombineMethodLinearLinear) Sortby(nargs int64) FtHybridOpSortbySortby {
+	c.cs.s = append(c.cs.s, "SORTBY", strconv.FormatInt(nargs, 10))
+	return (FtHybridOpSortbySortby)(c)
+}
+
+func (c FtHybridCombineMethodLinearLinear) Filter(filter string) FtHybridOpFilter {
+	c.cs.s = append(c.cs.s, "FILTER", filter)
+	return (FtHybridOpFilter)(c)
+}
+
+func (c FtHybridCombineMethodLinearLinear) Limit() FtHybridOpLimitLimit {
+	c.cs.s = append(c.cs.s, "LIMIT")
+	return (FtHybridOpLimitLimit)(c)
+}
+
+func (c FtHybridCombineMethodLinearLinear) Withcursor() FtHybridCursorWithcursor {
+	c.cs.s = append(c.cs.s, "WITHCURSOR")
+	return (FtHybridCursorWithcursor)(c)
+}
+
+func (c FtHybridCombineMethodLinearLinear) Params() FtHybridParamsParams {
+	c.cs.s = append(c.cs.s, "PARAMS")
+	return (FtHybridParamsParams)(c)
+}
+
+func (c FtHybridCombineMethodLinearLinear) Dialect(dialect int64) FtHybridDialect {
+	c.cs.s = append(c.cs.s, "DIALECT", strconv.FormatInt(dialect, 10))
+	return (FtHybridDialect)(c)
+}
+
+func (c FtHybridCombineMethodLinearLinear) Build() Completed {
+	c.cs.Build()
+	return Completed{cs: c.cs, cf: uint16(c.cf), ks: c.ks}
+}
+
+type FtHybridCombineMethodLinearWeightsAlpha Incomplete
+
+func (c FtHybridCombineMethodLinearWeightsAlpha) Beta(beta float64) FtHybridCombineMethodLinearWeightsBeta {
+	c.cs.s = append(c.cs.s, "BETA", strconv.FormatFloat(beta, 'f', -1, 64))
+	return (FtHybridCombineMethodLinearWeightsBeta)(c)
+}
+
+type FtHybridCombineMethodLinearWeightsBeta Incomplete
+
+func (c FtHybridCombineMethodLinearWeightsBeta) Window(window int64) FtHybridCombineMethodLinearWindow {
+	c.cs.s = append(c.cs.s, "WINDOW", strconv.FormatInt(window, 10))
+	return (FtHybridCombineMethodLinearWindow)(c)
+}
+
+func (c FtHybridCombineMethodLinearWeightsBeta) YieldScoreAs(yieldScoreAs string) FtHybridCombineMethodLinearYieldScoreAs {
+	c.cs.s = append(c.cs.s, "YIELD_SCORE_AS", yieldScoreAs)
+	return (FtHybridCombineMethodLinearYieldScoreAs)(c)
+}
+
+func (c FtHybridCombineMethodLinearWeightsBeta) Localonly() FtHybridLocalonly {
+	c.cs.s = append(c.cs.s, "LOCALONLY")
+	return (FtHybridLocalonly)(c)
+}
+
+func (c FtHybridCombineMethodLinearWeightsBeta) Timeout(timeout int64) FtHybridTimeout {
+	c.cs.s = append(c.cs.s, "TIMEOUT", strconv.FormatInt(timeout, 10))
+	return (FtHybridTimeout)(c)
+}
+
+func (c FtHybridCombineMethodLinearWeightsBeta) LoadAll() FtHybridOpLoadallLoadAll {
+	c.cs.s = append(c.cs.s, "LOAD", "*")
+	return (FtHybridOpLoadallLoadAll)(c)
+}
+
+func (c FtHybridCombineMethodLinearWeightsBeta) Load(count int64) FtHybridOpLoadLoad {
+	c.cs.s = append(c.cs.s, "LOAD", strconv.FormatInt(count, 10))
+	return (FtHybridOpLoadLoad)(c)
+}
+
+func (c FtHybridCombineMethodLinearWeightsBeta) Apply(expression string) FtHybridOpApplyApply {
+	c.cs.s = append(c.cs.s, "APPLY", expression)
+	return (FtHybridOpApplyApply)(c)
+}
+
+func (c FtHybridCombineMethodLinearWeightsBeta) Groupby(nargs int64) FtHybridOpGroupbyGroupby {
+	c.cs.s = append(c.cs.s, "GROUPBY", strconv.FormatInt(nargs, 10))
+	return (FtHybridOpGroupbyGroupby)(c)
+}
+
+func (c FtHybridCombineMethodLinearWeightsBeta) Sortby(nargs int64) FtHybridOpSortbySortby {
+	c.cs.s = append(c.cs.s, "SORTBY", strconv.FormatInt(nargs, 10))
+	return (FtHybridOpSortbySortby)(c)
+}
+
+func (c FtHybridCombineMethodLinearWeightsBeta) Filter(filter string) FtHybridOpFilter {
+	c.cs.s = append(c.cs.s, "FILTER", filter)
+	return (FtHybridOpFilter)(c)
+}
+
+func (c FtHybridCombineMethodLinearWeightsBeta) Limit() FtHybridOpLimitLimit {
+	c.cs.s = append(c.cs.s, "LIMIT")
+	return (FtHybridOpLimitLimit)(c)
+}
+
+func (c FtHybridCombineMethodLinearWeightsBeta) Withcursor() FtHybridCursorWithcursor {
+	c.cs.s = append(c.cs.s, "WITHCURSOR")
+	return (FtHybridCursorWithcursor)(c)
+}
+
+func (c FtHybridCombineMethodLinearWeightsBeta) Params() FtHybridParamsParams {
+	c.cs.s = append(c.cs.s, "PARAMS")
+	return (FtHybridParamsParams)(c)
+}
+
+func (c FtHybridCombineMethodLinearWeightsBeta) Dialect(dialect int64) FtHybridDialect {
+	c.cs.s = append(c.cs.s, "DIALECT", strconv.FormatInt(dialect, 10))
+	return (FtHybridDialect)(c)
+}
+
+func (c FtHybridCombineMethodLinearWeightsBeta) Build() Completed {
+	c.cs.Build()
+	return Completed{cs: c.cs, cf: uint16(c.cf), ks: c.ks}
+}
+
+type FtHybridCombineMethodLinearWindow Incomplete
+
+func (c FtHybridCombineMethodLinearWindow) YieldScoreAs(yieldScoreAs string) FtHybridCombineMethodLinearYieldScoreAs {
+	c.cs.s = append(c.cs.s, "YIELD_SCORE_AS", yieldScoreAs)
+	return (FtHybridCombineMethodLinearYieldScoreAs)(c)
+}
+
+func (c FtHybridCombineMethodLinearWindow) Localonly() FtHybridLocalonly {
+	c.cs.s = append(c.cs.s, "LOCALONLY")
+	return (FtHybridLocalonly)(c)
+}
+
+func (c FtHybridCombineMethodLinearWindow) Timeout(timeout int64) FtHybridTimeout {
+	c.cs.s = append(c.cs.s, "TIMEOUT", strconv.FormatInt(timeout, 10))
+	return (FtHybridTimeout)(c)
+}
+
+func (c FtHybridCombineMethodLinearWindow) LoadAll() FtHybridOpLoadallLoadAll {
+	c.cs.s = append(c.cs.s, "LOAD", "*")
+	return (FtHybridOpLoadallLoadAll)(c)
+}
+
+func (c FtHybridCombineMethodLinearWindow) Load(count int64) FtHybridOpLoadLoad {
+	c.cs.s = append(c.cs.s, "LOAD", strconv.FormatInt(count, 10))
+	return (FtHybridOpLoadLoad)(c)
+}
+
+func (c FtHybridCombineMethodLinearWindow) Apply(expression string) FtHybridOpApplyApply {
+	c.cs.s = append(c.cs.s, "APPLY", expression)
+	return (FtHybridOpApplyApply)(c)
+}
+
+func (c FtHybridCombineMethodLinearWindow) Groupby(nargs int64) FtHybridOpGroupbyGroupby {
+	c.cs.s = append(c.cs.s, "GROUPBY", strconv.FormatInt(nargs, 10))
+	return (FtHybridOpGroupbyGroupby)(c)
+}
+
+func (c FtHybridCombineMethodLinearWindow) Sortby(nargs int64) FtHybridOpSortbySortby {
+	c.cs.s = append(c.cs.s, "SORTBY", strconv.FormatInt(nargs, 10))
+	return (FtHybridOpSortbySortby)(c)
+}
+
+func (c FtHybridCombineMethodLinearWindow) Filter(filter string) FtHybridOpFilter {
+	c.cs.s = append(c.cs.s, "FILTER", filter)
+	return (FtHybridOpFilter)(c)
+}
+
+func (c FtHybridCombineMethodLinearWindow) Limit() FtHybridOpLimitLimit {
+	c.cs.s = append(c.cs.s, "LIMIT")
+	return (FtHybridOpLimitLimit)(c)
+}
+
+func (c FtHybridCombineMethodLinearWindow) Withcursor() FtHybridCursorWithcursor {
+	c.cs.s = append(c.cs.s, "WITHCURSOR")
+	return (FtHybridCursorWithcursor)(c)
+}
+
+func (c FtHybridCombineMethodLinearWindow) Params() FtHybridParamsParams {
+	c.cs.s = append(c.cs.s, "PARAMS")
+	return (FtHybridParamsParams)(c)
+}
+
+func (c FtHybridCombineMethodLinearWindow) Dialect(dialect int64) FtHybridDialect {
+	c.cs.s = append(c.cs.s, "DIALECT", strconv.FormatInt(dialect, 10))
+	return (FtHybridDialect)(c)
+}
+
+func (c FtHybridCombineMethodLinearWindow) Build() Completed {
+	c.cs.Build()
+	return Completed{cs: c.cs, cf: uint16(c.cf), ks: c.ks}
+}
+
+type FtHybridCombineMethodLinearYieldScoreAs Incomplete
+
+func (c FtHybridCombineMethodLinearYieldScoreAs) Localonly() FtHybridLocalonly {
+	c.cs.s = append(c.cs.s, "LOCALONLY")
+	return (FtHybridLocalonly)(c)
+}
+
+func (c FtHybridCombineMethodLinearYieldScoreAs) Timeout(timeout int64) FtHybridTimeout {
+	c.cs.s = append(c.cs.s, "TIMEOUT", strconv.FormatInt(timeout, 10))
+	return (FtHybridTimeout)(c)
+}
+
+func (c FtHybridCombineMethodLinearYieldScoreAs) LoadAll() FtHybridOpLoadallLoadAll {
+	c.cs.s = append(c.cs.s, "LOAD", "*")
+	return (FtHybridOpLoadallLoadAll)(c)
+}
+
+func (c FtHybridCombineMethodLinearYieldScoreAs) Load(count int64) FtHybridOpLoadLoad {
+	c.cs.s = append(c.cs.s, "LOAD", strconv.FormatInt(count, 10))
+	return (FtHybridOpLoadLoad)(c)
+}
+
+func (c FtHybridCombineMethodLinearYieldScoreAs) Apply(expression string) FtHybridOpApplyApply {
+	c.cs.s = append(c.cs.s, "APPLY", expression)
+	return (FtHybridOpApplyApply)(c)
+}
+
+func (c FtHybridCombineMethodLinearYieldScoreAs) Groupby(nargs int64) FtHybridOpGroupbyGroupby {
+	c.cs.s = append(c.cs.s, "GROUPBY", strconv.FormatInt(nargs, 10))
+	return (FtHybridOpGroupbyGroupby)(c)
+}
+
+func (c FtHybridCombineMethodLinearYieldScoreAs) Sortby(nargs int64) FtHybridOpSortbySortby {
+	c.cs.s = append(c.cs.s, "SORTBY", strconv.FormatInt(nargs, 10))
+	return (FtHybridOpSortbySortby)(c)
+}
+
+func (c FtHybridCombineMethodLinearYieldScoreAs) Filter(filter string) FtHybridOpFilter {
+	c.cs.s = append(c.cs.s, "FILTER", filter)
+	return (FtHybridOpFilter)(c)
+}
+
+func (c FtHybridCombineMethodLinearYieldScoreAs) Limit() FtHybridOpLimitLimit {
+	c.cs.s = append(c.cs.s, "LIMIT")
+	return (FtHybridOpLimitLimit)(c)
+}
+
+func (c FtHybridCombineMethodLinearYieldScoreAs) Withcursor() FtHybridCursorWithcursor {
+	c.cs.s = append(c.cs.s, "WITHCURSOR")
+	return (FtHybridCursorWithcursor)(c)
+}
+
+func (c FtHybridCombineMethodLinearYieldScoreAs) Params() FtHybridParamsParams {
+	c.cs.s = append(c.cs.s, "PARAMS")
+	return (FtHybridParamsParams)(c)
+}
+
+func (c FtHybridCombineMethodLinearYieldScoreAs) Dialect(dialect int64) FtHybridDialect {
+	c.cs.s = append(c.cs.s, "DIALECT", strconv.FormatInt(dialect, 10))
+	return (FtHybridDialect)(c)
+}
+
+func (c FtHybridCombineMethodLinearYieldScoreAs) Build() Completed {
+	c.cs.Build()
+	return Completed{cs: c.cs, cf: uint16(c.cf), ks: c.ks}
+}
+
+type FtHybridCombineMethodRrfConstant Incomplete
+
+func (c FtHybridCombineMethodRrfConstant) Window(window int64) FtHybridCombineMethodRrfWindow {
+	c.cs.s = append(c.cs.s, "WINDOW", strconv.FormatInt(window, 10))
+	return (FtHybridCombineMethodRrfWindow)(c)
+}
+
+func (c FtHybridCombineMethodRrfConstant) YieldScoreAs(yieldScoreAs string) FtHybridCombineMethodRrfYieldScoreAs {
+	c.cs.s = append(c.cs.s, "YIELD_SCORE_AS", yieldScoreAs)
+	return (FtHybridCombineMethodRrfYieldScoreAs)(c)
+}
+
+func (c FtHybridCombineMethodRrfConstant) Localonly() FtHybridLocalonly {
+	c.cs.s = append(c.cs.s, "LOCALONLY")
+	return (FtHybridLocalonly)(c)
+}
+
+func (c FtHybridCombineMethodRrfConstant) Timeout(timeout int64) FtHybridTimeout {
+	c.cs.s = append(c.cs.s, "TIMEOUT", strconv.FormatInt(timeout, 10))
+	return (FtHybridTimeout)(c)
+}
+
+func (c FtHybridCombineMethodRrfConstant) LoadAll() FtHybridOpLoadallLoadAll {
+	c.cs.s = append(c.cs.s, "LOAD", "*")
+	return (FtHybridOpLoadallLoadAll)(c)
+}
+
+func (c FtHybridCombineMethodRrfConstant) Load(count int64) FtHybridOpLoadLoad {
+	c.cs.s = append(c.cs.s, "LOAD", strconv.FormatInt(count, 10))
+	return (FtHybridOpLoadLoad)(c)
+}
+
+func (c FtHybridCombineMethodRrfConstant) Apply(expression string) FtHybridOpApplyApply {
+	c.cs.s = append(c.cs.s, "APPLY", expression)
+	return (FtHybridOpApplyApply)(c)
+}
+
+func (c FtHybridCombineMethodRrfConstant) Groupby(nargs int64) FtHybridOpGroupbyGroupby {
+	c.cs.s = append(c.cs.s, "GROUPBY", strconv.FormatInt(nargs, 10))
+	return (FtHybridOpGroupbyGroupby)(c)
+}
+
+func (c FtHybridCombineMethodRrfConstant) Sortby(nargs int64) FtHybridOpSortbySortby {
+	c.cs.s = append(c.cs.s, "SORTBY", strconv.FormatInt(nargs, 10))
+	return (FtHybridOpSortbySortby)(c)
+}
+
+func (c FtHybridCombineMethodRrfConstant) Filter(filter string) FtHybridOpFilter {
+	c.cs.s = append(c.cs.s, "FILTER", filter)
+	return (FtHybridOpFilter)(c)
+}
+
+func (c FtHybridCombineMethodRrfConstant) Limit() FtHybridOpLimitLimit {
+	c.cs.s = append(c.cs.s, "LIMIT")
+	return (FtHybridOpLimitLimit)(c)
+}
+
+func (c FtHybridCombineMethodRrfConstant) Withcursor() FtHybridCursorWithcursor {
+	c.cs.s = append(c.cs.s, "WITHCURSOR")
+	return (FtHybridCursorWithcursor)(c)
+}
+
+func (c FtHybridCombineMethodRrfConstant) Params() FtHybridParamsParams {
+	c.cs.s = append(c.cs.s, "PARAMS")
+	return (FtHybridParamsParams)(c)
+}
+
+func (c FtHybridCombineMethodRrfConstant) Dialect(dialect int64) FtHybridDialect {
+	c.cs.s = append(c.cs.s, "DIALECT", strconv.FormatInt(dialect, 10))
+	return (FtHybridDialect)(c)
+}
+
+func (c FtHybridCombineMethodRrfConstant) Build() Completed {
+	c.cs.Build()
+	return Completed{cs: c.cs, cf: uint16(c.cf), ks: c.ks}
+}
+
+type FtHybridCombineMethodRrfRrf Incomplete
+
+func (c FtHybridCombineMethodRrfRrf) Constant(constant float64) FtHybridCombineMethodRrfConstant {
+	c.cs.s = append(c.cs.s, "CONSTANT", strconv.FormatFloat(constant, 'f', -1, 64))
+	return (FtHybridCombineMethodRrfConstant)(c)
+}
+
+func (c FtHybridCombineMethodRrfRrf) Window(window int64) FtHybridCombineMethodRrfWindow {
+	c.cs.s = append(c.cs.s, "WINDOW", strconv.FormatInt(window, 10))
+	return (FtHybridCombineMethodRrfWindow)(c)
+}
+
+func (c FtHybridCombineMethodRrfRrf) YieldScoreAs(yieldScoreAs string) FtHybridCombineMethodRrfYieldScoreAs {
+	c.cs.s = append(c.cs.s, "YIELD_SCORE_AS", yieldScoreAs)
+	return (FtHybridCombineMethodRrfYieldScoreAs)(c)
+}
+
+func (c FtHybridCombineMethodRrfRrf) Localonly() FtHybridLocalonly {
+	c.cs.s = append(c.cs.s, "LOCALONLY")
+	return (FtHybridLocalonly)(c)
+}
+
+func (c FtHybridCombineMethodRrfRrf) Timeout(timeout int64) FtHybridTimeout {
+	c.cs.s = append(c.cs.s, "TIMEOUT", strconv.FormatInt(timeout, 10))
+	return (FtHybridTimeout)(c)
+}
+
+func (c FtHybridCombineMethodRrfRrf) LoadAll() FtHybridOpLoadallLoadAll {
+	c.cs.s = append(c.cs.s, "LOAD", "*")
+	return (FtHybridOpLoadallLoadAll)(c)
+}
+
+func (c FtHybridCombineMethodRrfRrf) Load(count int64) FtHybridOpLoadLoad {
+	c.cs.s = append(c.cs.s, "LOAD", strconv.FormatInt(count, 10))
+	return (FtHybridOpLoadLoad)(c)
+}
+
+func (c FtHybridCombineMethodRrfRrf) Apply(expression string) FtHybridOpApplyApply {
+	c.cs.s = append(c.cs.s, "APPLY", expression)
+	return (FtHybridOpApplyApply)(c)
+}
+
+func (c FtHybridCombineMethodRrfRrf) Groupby(nargs int64) FtHybridOpGroupbyGroupby {
+	c.cs.s = append(c.cs.s, "GROUPBY", strconv.FormatInt(nargs, 10))
+	return (FtHybridOpGroupbyGroupby)(c)
+}
+
+func (c FtHybridCombineMethodRrfRrf) Sortby(nargs int64) FtHybridOpSortbySortby {
+	c.cs.s = append(c.cs.s, "SORTBY", strconv.FormatInt(nargs, 10))
+	return (FtHybridOpSortbySortby)(c)
+}
+
+func (c FtHybridCombineMethodRrfRrf) Filter(filter string) FtHybridOpFilter {
+	c.cs.s = append(c.cs.s, "FILTER", filter)
+	return (FtHybridOpFilter)(c)
+}
+
+func (c FtHybridCombineMethodRrfRrf) Limit() FtHybridOpLimitLimit {
+	c.cs.s = append(c.cs.s, "LIMIT")
+	return (FtHybridOpLimitLimit)(c)
+}
+
+func (c FtHybridCombineMethodRrfRrf) Withcursor() FtHybridCursorWithcursor {
+	c.cs.s = append(c.cs.s, "WITHCURSOR")
+	return (FtHybridCursorWithcursor)(c)
+}
+
+func (c FtHybridCombineMethodRrfRrf) Params() FtHybridParamsParams {
+	c.cs.s = append(c.cs.s, "PARAMS")
+	return (FtHybridParamsParams)(c)
+}
+
+func (c FtHybridCombineMethodRrfRrf) Dialect(dialect int64) FtHybridDialect {
+	c.cs.s = append(c.cs.s, "DIALECT", strconv.FormatInt(dialect, 10))
+	return (FtHybridDialect)(c)
+}
+
+func (c FtHybridCombineMethodRrfRrf) Build() Completed {
+	c.cs.Build()
+	return Completed{cs: c.cs, cf: uint16(c.cf), ks: c.ks}
+}
+
+type FtHybridCombineMethodRrfWindow Incomplete
+
+func (c FtHybridCombineMethodRrfWindow) YieldScoreAs(yieldScoreAs string) FtHybridCombineMethodRrfYieldScoreAs {
+	c.cs.s = append(c.cs.s, "YIELD_SCORE_AS", yieldScoreAs)
+	return (FtHybridCombineMethodRrfYieldScoreAs)(c)
+}
+
+func (c FtHybridCombineMethodRrfWindow) Localonly() FtHybridLocalonly {
+	c.cs.s = append(c.cs.s, "LOCALONLY")
+	return (FtHybridLocalonly)(c)
+}
+
+func (c FtHybridCombineMethodRrfWindow) Timeout(timeout int64) FtHybridTimeout {
+	c.cs.s = append(c.cs.s, "TIMEOUT", strconv.FormatInt(timeout, 10))
+	return (FtHybridTimeout)(c)
+}
+
+func (c FtHybridCombineMethodRrfWindow) LoadAll() FtHybridOpLoadallLoadAll {
+	c.cs.s = append(c.cs.s, "LOAD", "*")
+	return (FtHybridOpLoadallLoadAll)(c)
+}
+
+func (c FtHybridCombineMethodRrfWindow) Load(count int64) FtHybridOpLoadLoad {
+	c.cs.s = append(c.cs.s, "LOAD", strconv.FormatInt(count, 10))
+	return (FtHybridOpLoadLoad)(c)
+}
+
+func (c FtHybridCombineMethodRrfWindow) Apply(expression string) FtHybridOpApplyApply {
+	c.cs.s = append(c.cs.s, "APPLY", expression)
+	return (FtHybridOpApplyApply)(c)
+}
+
+func (c FtHybridCombineMethodRrfWindow) Groupby(nargs int64) FtHybridOpGroupbyGroupby {
+	c.cs.s = append(c.cs.s, "GROUPBY", strconv.FormatInt(nargs, 10))
+	return (FtHybridOpGroupbyGroupby)(c)
+}
+
+func (c FtHybridCombineMethodRrfWindow) Sortby(nargs int64) FtHybridOpSortbySortby {
+	c.cs.s = append(c.cs.s, "SORTBY", strconv.FormatInt(nargs, 10))
+	return (FtHybridOpSortbySortby)(c)
+}
+
+func (c FtHybridCombineMethodRrfWindow) Filter(filter string) FtHybridOpFilter {
+	c.cs.s = append(c.cs.s, "FILTER", filter)
+	return (FtHybridOpFilter)(c)
+}
+
+func (c FtHybridCombineMethodRrfWindow) Limit() FtHybridOpLimitLimit {
+	c.cs.s = append(c.cs.s, "LIMIT")
+	return (FtHybridOpLimitLimit)(c)
+}
+
+func (c FtHybridCombineMethodRrfWindow) Withcursor() FtHybridCursorWithcursor {
+	c.cs.s = append(c.cs.s, "WITHCURSOR")
+	return (FtHybridCursorWithcursor)(c)
+}
+
+func (c FtHybridCombineMethodRrfWindow) Params() FtHybridParamsParams {
+	c.cs.s = append(c.cs.s, "PARAMS")
+	return (FtHybridParamsParams)(c)
+}
+
+func (c FtHybridCombineMethodRrfWindow) Dialect(dialect int64) FtHybridDialect {
+	c.cs.s = append(c.cs.s, "DIALECT", strconv.FormatInt(dialect, 10))
+	return (FtHybridDialect)(c)
+}
+
+func (c FtHybridCombineMethodRrfWindow) Build() Completed {
+	c.cs.Build()
+	return Completed{cs: c.cs, cf: uint16(c.cf), ks: c.ks}
+}
+
+type FtHybridCombineMethodRrfYieldScoreAs Incomplete
+
+func (c FtHybridCombineMethodRrfYieldScoreAs) Localonly() FtHybridLocalonly {
+	c.cs.s = append(c.cs.s, "LOCALONLY")
+	return (FtHybridLocalonly)(c)
+}
+
+func (c FtHybridCombineMethodRrfYieldScoreAs) Timeout(timeout int64) FtHybridTimeout {
+	c.cs.s = append(c.cs.s, "TIMEOUT", strconv.FormatInt(timeout, 10))
+	return (FtHybridTimeout)(c)
+}
+
+func (c FtHybridCombineMethodRrfYieldScoreAs) LoadAll() FtHybridOpLoadallLoadAll {
+	c.cs.s = append(c.cs.s, "LOAD", "*")
+	return (FtHybridOpLoadallLoadAll)(c)
+}
+
+func (c FtHybridCombineMethodRrfYieldScoreAs) Load(count int64) FtHybridOpLoadLoad {
+	c.cs.s = append(c.cs.s, "LOAD", strconv.FormatInt(count, 10))
+	return (FtHybridOpLoadLoad)(c)
+}
+
+func (c FtHybridCombineMethodRrfYieldScoreAs) Apply(expression string) FtHybridOpApplyApply {
+	c.cs.s = append(c.cs.s, "APPLY", expression)
+	return (FtHybridOpApplyApply)(c)
+}
+
+func (c FtHybridCombineMethodRrfYieldScoreAs) Groupby(nargs int64) FtHybridOpGroupbyGroupby {
+	c.cs.s = append(c.cs.s, "GROUPBY", strconv.FormatInt(nargs, 10))
+	return (FtHybridOpGroupbyGroupby)(c)
+}
+
+func (c FtHybridCombineMethodRrfYieldScoreAs) Sortby(nargs int64) FtHybridOpSortbySortby {
+	c.cs.s = append(c.cs.s, "SORTBY", strconv.FormatInt(nargs, 10))
+	return (FtHybridOpSortbySortby)(c)
+}
+
+func (c FtHybridCombineMethodRrfYieldScoreAs) Filter(filter string) FtHybridOpFilter {
+	c.cs.s = append(c.cs.s, "FILTER", filter)
+	return (FtHybridOpFilter)(c)
+}
+
+func (c FtHybridCombineMethodRrfYieldScoreAs) Limit() FtHybridOpLimitLimit {
+	c.cs.s = append(c.cs.s, "LIMIT")
+	return (FtHybridOpLimitLimit)(c)
+}
+
+func (c FtHybridCombineMethodRrfYieldScoreAs) Withcursor() FtHybridCursorWithcursor {
+	c.cs.s = append(c.cs.s, "WITHCURSOR")
+	return (FtHybridCursorWithcursor)(c)
+}
+
+func (c FtHybridCombineMethodRrfYieldScoreAs) Params() FtHybridParamsParams {
+	c.cs.s = append(c.cs.s, "PARAMS")
+	return (FtHybridParamsParams)(c)
+}
+
+func (c FtHybridCombineMethodRrfYieldScoreAs) Dialect(dialect int64) FtHybridDialect {
+	c.cs.s = append(c.cs.s, "DIALECT", strconv.FormatInt(dialect, 10))
+	return (FtHybridDialect)(c)
+}
+
+func (c FtHybridCombineMethodRrfYieldScoreAs) Build() Completed {
+	c.cs.Build()
+	return Completed{cs: c.cs, cf: uint16(c.cf), ks: c.ks}
+}
+
+type FtHybridCursorCount Incomplete
+
+func (c FtHybridCursorCount) Maxidle(idleTime int64) FtHybridCursorMaxidle {
+	c.cs.s = append(c.cs.s, "MAXIDLE", strconv.FormatInt(idleTime, 10))
+	return (FtHybridCursorMaxidle)(c)
+}
+
+func (c FtHybridCursorCount) Params() FtHybridParamsParams {
+	c.cs.s = append(c.cs.s, "PARAMS")
+	return (FtHybridParamsParams)(c)
+}
+
+func (c FtHybridCursorCount) Dialect(dialect int64) FtHybridDialect {
+	c.cs.s = append(c.cs.s, "DIALECT", strconv.FormatInt(dialect, 10))
+	return (FtHybridDialect)(c)
+}
+
+func (c FtHybridCursorCount) Build() Completed {
+	c.cs.Build()
+	return Completed{cs: c.cs, cf: uint16(c.cf), ks: c.ks}
+}
+
+type FtHybridCursorMaxidle Incomplete
+
+func (c FtHybridCursorMaxidle) Params() FtHybridParamsParams {
+	c.cs.s = append(c.cs.s, "PARAMS")
+	return (FtHybridParamsParams)(c)
+}
+
+func (c FtHybridCursorMaxidle) Dialect(dialect int64) FtHybridDialect {
+	c.cs.s = append(c.cs.s, "DIALECT", strconv.FormatInt(dialect, 10))
+	return (FtHybridDialect)(c)
+}
+
+func (c FtHybridCursorMaxidle) Build() Completed {
+	c.cs.Build()
+	return Completed{cs: c.cs, cf: uint16(c.cf), ks: c.ks}
+}
+
+type FtHybridCursorWithcursor Incomplete
+
+func (c FtHybridCursorWithcursor) Count(readSize int64) FtHybridCursorCount {
+	c.cs.s = append(c.cs.s, "COUNT", strconv.FormatInt(readSize, 10))
+	return (FtHybridCursorCount)(c)
+}
+
+func (c FtHybridCursorWithcursor) Maxidle(idleTime int64) FtHybridCursorMaxidle {
+	c.cs.s = append(c.cs.s, "MAXIDLE", strconv.FormatInt(idleTime, 10))
+	return (FtHybridCursorMaxidle)(c)
+}
+
+func (c FtHybridCursorWithcursor) Params() FtHybridParamsParams {
+	c.cs.s = append(c.cs.s, "PARAMS")
+	return (FtHybridParamsParams)(c)
+}
+
+func (c FtHybridCursorWithcursor) Dialect(dialect int64) FtHybridDialect {
+	c.cs.s = append(c.cs.s, "DIALECT", strconv.FormatInt(dialect, 10))
+	return (FtHybridDialect)(c)
+}
+
+func (c FtHybridCursorWithcursor) Build() Completed {
+	c.cs.Build()
+	return Completed{cs: c.cs, cf: uint16(c.cf), ks: c.ks}
+}
+
+type FtHybridDialect Incomplete
+
+func (c FtHybridDialect) Build() Completed {
+	c.cs.Build()
+	return Completed{cs: c.cs, cf: uint16(c.cf), ks: c.ks}
+}
+
+type FtHybridIndex Incomplete
+
+func (c FtHybridIndex) Search(query string) FtHybridSearchSearch {
+	c.cs.s = append(c.cs.s, "SEARCH", query)
+	return (FtHybridSearchSearch)(c)
+}
+
+type FtHybridLocalonly Incomplete
+
+func (c FtHybridLocalonly) Timeout(timeout int64) FtHybridTimeout {
+	c.cs.s = append(c.cs.s, "TIMEOUT", strconv.FormatInt(timeout, 10))
+	return (FtHybridTimeout)(c)
+}
+
+func (c FtHybridLocalonly) LoadAll() FtHybridOpLoadallLoadAll {
+	c.cs.s = append(c.cs.s, "LOAD", "*")
+	return (FtHybridOpLoadallLoadAll)(c)
+}
+
+func (c FtHybridLocalonly) Load(count int64) FtHybridOpLoadLoad {
+	c.cs.s = append(c.cs.s, "LOAD", strconv.FormatInt(count, 10))
+	return (FtHybridOpLoadLoad)(c)
+}
+
+func (c FtHybridLocalonly) Apply(expression string) FtHybridOpApplyApply {
+	c.cs.s = append(c.cs.s, "APPLY", expression)
+	return (FtHybridOpApplyApply)(c)
+}
+
+func (c FtHybridLocalonly) Groupby(nargs int64) FtHybridOpGroupbyGroupby {
+	c.cs.s = append(c.cs.s, "GROUPBY", strconv.FormatInt(nargs, 10))
+	return (FtHybridOpGroupbyGroupby)(c)
+}
+
+func (c FtHybridLocalonly) Sortby(nargs int64) FtHybridOpSortbySortby {
+	c.cs.s = append(c.cs.s, "SORTBY", strconv.FormatInt(nargs, 10))
+	return (FtHybridOpSortbySortby)(c)
+}
+
+func (c FtHybridLocalonly) Filter(filter string) FtHybridOpFilter {
+	c.cs.s = append(c.cs.s, "FILTER", filter)
+	return (FtHybridOpFilter)(c)
+}
+
+func (c FtHybridLocalonly) Limit() FtHybridOpLimitLimit {
+	c.cs.s = append(c.cs.s, "LIMIT")
+	return (FtHybridOpLimitLimit)(c)
+}
+
+func (c FtHybridLocalonly) Withcursor() FtHybridCursorWithcursor {
+	c.cs.s = append(c.cs.s, "WITHCURSOR")
+	return (FtHybridCursorWithcursor)(c)
+}
+
+func (c FtHybridLocalonly) Params() FtHybridParamsParams {
+	c.cs.s = append(c.cs.s, "PARAMS")
+	return (FtHybridParamsParams)(c)
+}
+
+func (c FtHybridLocalonly) Dialect(dialect int64) FtHybridDialect {
+	c.cs.s = append(c.cs.s, "DIALECT", strconv.FormatInt(dialect, 10))
+	return (FtHybridDialect)(c)
+}
+
+func (c FtHybridLocalonly) Build() Completed {
+	c.cs.Build()
+	return Completed{cs: c.cs, cf: uint16(c.cf), ks: c.ks}
+}
+
+type FtHybridOpApplyApply Incomplete
+
+func (c FtHybridOpApplyApply) As(name string) FtHybridOpApplyAs {
+	c.cs.s = append(c.cs.s, "AS", name)
+	return (FtHybridOpApplyAs)(c)
+}
+
+type FtHybridOpApplyAs Incomplete
+
+func (c FtHybridOpApplyAs) Apply(expression string) FtHybridOpApplyApply {
+	c.cs.s = append(c.cs.s, "APPLY", expression)
+	return (FtHybridOpApplyApply)(c)
+}
+
+func (c FtHybridOpApplyAs) Groupby(nargs int64) FtHybridOpGroupbyGroupby {
+	c.cs.s = append(c.cs.s, "GROUPBY", strconv.FormatInt(nargs, 10))
+	return (FtHybridOpGroupbyGroupby)(c)
+}
+
+func (c FtHybridOpApplyAs) Sortby(nargs int64) FtHybridOpSortbySortby {
+	c.cs.s = append(c.cs.s, "SORTBY", strconv.FormatInt(nargs, 10))
+	return (FtHybridOpSortbySortby)(c)
+}
+
+func (c FtHybridOpApplyAs) Filter(filter string) FtHybridOpFilter {
+	c.cs.s = append(c.cs.s, "FILTER", filter)
+	return (FtHybridOpFilter)(c)
+}
+
+func (c FtHybridOpApplyAs) Limit() FtHybridOpLimitLimit {
+	c.cs.s = append(c.cs.s, "LIMIT")
+	return (FtHybridOpLimitLimit)(c)
+}
+
+func (c FtHybridOpApplyAs) LoadAll() FtHybridOpLoadallLoadAll {
+	c.cs.s = append(c.cs.s, "LOAD", "*")
+	return (FtHybridOpLoadallLoadAll)(c)
+}
+
+func (c FtHybridOpApplyAs) Load(count int64) FtHybridOpLoadLoad {
+	c.cs.s = append(c.cs.s, "LOAD", strconv.FormatInt(count, 10))
+	return (FtHybridOpLoadLoad)(c)
+}
+
+func (c FtHybridOpApplyAs) Withcursor() FtHybridCursorWithcursor {
+	c.cs.s = append(c.cs.s, "WITHCURSOR")
+	return (FtHybridCursorWithcursor)(c)
+}
+
+func (c FtHybridOpApplyAs) Params() FtHybridParamsParams {
+	c.cs.s = append(c.cs.s, "PARAMS")
+	return (FtHybridParamsParams)(c)
+}
+
+func (c FtHybridOpApplyAs) Dialect(dialect int64) FtHybridDialect {
+	c.cs.s = append(c.cs.s, "DIALECT", strconv.FormatInt(dialect, 10))
+	return (FtHybridDialect)(c)
+}
+
+func (c FtHybridOpApplyAs) Build() Completed {
+	c.cs.Build()
+	return Completed{cs: c.cs, cf: uint16(c.cf), ks: c.ks}
+}
+
+type FtHybridOpFilter Incomplete
+
+func (c FtHybridOpFilter) Limit() FtHybridOpLimitLimit {
+	c.cs.s = append(c.cs.s, "LIMIT")
+	return (FtHybridOpLimitLimit)(c)
+}
+
+func (c FtHybridOpFilter) LoadAll() FtHybridOpLoadallLoadAll {
+	c.cs.s = append(c.cs.s, "LOAD", "*")
+	return (FtHybridOpLoadallLoadAll)(c)
+}
+
+func (c FtHybridOpFilter) Load(count int64) FtHybridOpLoadLoad {
+	c.cs.s = append(c.cs.s, "LOAD", strconv.FormatInt(count, 10))
+	return (FtHybridOpLoadLoad)(c)
+}
+
+func (c FtHybridOpFilter) Apply(expression string) FtHybridOpApplyApply {
+	c.cs.s = append(c.cs.s, "APPLY", expression)
+	return (FtHybridOpApplyApply)(c)
+}
+
+func (c FtHybridOpFilter) Groupby(nargs int64) FtHybridOpGroupbyGroupby {
+	c.cs.s = append(c.cs.s, "GROUPBY", strconv.FormatInt(nargs, 10))
+	return (FtHybridOpGroupbyGroupby)(c)
+}
+
+func (c FtHybridOpFilter) Sortby(nargs int64) FtHybridOpSortbySortby {
+	c.cs.s = append(c.cs.s, "SORTBY", strconv.FormatInt(nargs, 10))
+	return (FtHybridOpSortbySortby)(c)
+}
+
+func (c FtHybridOpFilter) Filter(filter string) FtHybridOpFilter {
+	c.cs.s = append(c.cs.s, "FILTER", filter)
+	return c
+}
+
+func (c FtHybridOpFilter) Withcursor() FtHybridCursorWithcursor {
+	c.cs.s = append(c.cs.s, "WITHCURSOR")
+	return (FtHybridCursorWithcursor)(c)
+}
+
+func (c FtHybridOpFilter) Params() FtHybridParamsParams {
+	c.cs.s = append(c.cs.s, "PARAMS")
+	return (FtHybridParamsParams)(c)
+}
+
+func (c FtHybridOpFilter) Dialect(dialect int64) FtHybridDialect {
+	c.cs.s = append(c.cs.s, "DIALECT", strconv.FormatInt(dialect, 10))
+	return (FtHybridDialect)(c)
+}
+
+func (c FtHybridOpFilter) Build() Completed {
+	c.cs.Build()
+	return Completed{cs: c.cs, cf: uint16(c.cf), ks: c.ks}
+}
+
+type FtHybridOpGroupbyGroupby Incomplete
+
+func (c FtHybridOpGroupbyGroupby) Property(property ...string) FtHybridOpGroupbyProperty {
+	c.cs.s = append(c.cs.s, property...)
+	return (FtHybridOpGroupbyProperty)(c)
+}
+
+func (c FtHybridOpGroupbyGroupby) Reduce(function string) FtHybridOpGroupbyReduceReduce {
+	c.cs.s = append(c.cs.s, "REDUCE", function)
+	return (FtHybridOpGroupbyReduceReduce)(c)
+}
+
+func (c FtHybridOpGroupbyGroupby) Groupby(nargs int64) FtHybridOpGroupbyGroupby {
+	c.cs.s = append(c.cs.s, "GROUPBY", strconv.FormatInt(nargs, 10))
+	return c
+}
+
+func (c FtHybridOpGroupbyGroupby) Sortby(nargs int64) FtHybridOpSortbySortby {
+	c.cs.s = append(c.cs.s, "SORTBY", strconv.FormatInt(nargs, 10))
+	return (FtHybridOpSortbySortby)(c)
+}
+
+func (c FtHybridOpGroupbyGroupby) Filter(filter string) FtHybridOpFilter {
+	c.cs.s = append(c.cs.s, "FILTER", filter)
+	return (FtHybridOpFilter)(c)
+}
+
+func (c FtHybridOpGroupbyGroupby) Limit() FtHybridOpLimitLimit {
+	c.cs.s = append(c.cs.s, "LIMIT")
+	return (FtHybridOpLimitLimit)(c)
+}
+
+func (c FtHybridOpGroupbyGroupby) LoadAll() FtHybridOpLoadallLoadAll {
+	c.cs.s = append(c.cs.s, "LOAD", "*")
+	return (FtHybridOpLoadallLoadAll)(c)
+}
+
+func (c FtHybridOpGroupbyGroupby) Load(count int64) FtHybridOpLoadLoad {
+	c.cs.s = append(c.cs.s, "LOAD", strconv.FormatInt(count, 10))
+	return (FtHybridOpLoadLoad)(c)
+}
+
+func (c FtHybridOpGroupbyGroupby) Apply(expression string) FtHybridOpApplyApply {
+	c.cs.s = append(c.cs.s, "APPLY", expression)
+	return (FtHybridOpApplyApply)(c)
+}
+
+func (c FtHybridOpGroupbyGroupby) Withcursor() FtHybridCursorWithcursor {
+	c.cs.s = append(c.cs.s, "WITHCURSOR")
+	return (FtHybridCursorWithcursor)(c)
+}
+
+func (c FtHybridOpGroupbyGroupby) Params() FtHybridParamsParams {
+	c.cs.s = append(c.cs.s, "PARAMS")
+	return (FtHybridParamsParams)(c)
+}
+
+func (c FtHybridOpGroupbyGroupby) Dialect(dialect int64) FtHybridDialect {
+	c.cs.s = append(c.cs.s, "DIALECT", strconv.FormatInt(dialect, 10))
+	return (FtHybridDialect)(c)
+}
+
+func (c FtHybridOpGroupbyGroupby) Build() Completed {
+	c.cs.Build()
+	return Completed{cs: c.cs, cf: uint16(c.cf), ks: c.ks}
+}
+
+type FtHybridOpGroupbyProperty Incomplete
+
+func (c FtHybridOpGroupbyProperty) Property(property ...string) FtHybridOpGroupbyProperty {
+	c.cs.s = append(c.cs.s, property...)
+	return c
+}
+
+func (c FtHybridOpGroupbyProperty) Reduce(function string) FtHybridOpGroupbyReduceReduce {
+	c.cs.s = append(c.cs.s, "REDUCE", function)
+	return (FtHybridOpGroupbyReduceReduce)(c)
+}
+
+func (c FtHybridOpGroupbyProperty) Groupby(nargs int64) FtHybridOpGroupbyGroupby {
+	c.cs.s = append(c.cs.s, "GROUPBY", strconv.FormatInt(nargs, 10))
+	return (FtHybridOpGroupbyGroupby)(c)
+}
+
+func (c FtHybridOpGroupbyProperty) Sortby(nargs int64) FtHybridOpSortbySortby {
+	c.cs.s = append(c.cs.s, "SORTBY", strconv.FormatInt(nargs, 10))
+	return (FtHybridOpSortbySortby)(c)
+}
+
+func (c FtHybridOpGroupbyProperty) Filter(filter string) FtHybridOpFilter {
+	c.cs.s = append(c.cs.s, "FILTER", filter)
+	return (FtHybridOpFilter)(c)
+}
+
+func (c FtHybridOpGroupbyProperty) Limit() FtHybridOpLimitLimit {
+	c.cs.s = append(c.cs.s, "LIMIT")
+	return (FtHybridOpLimitLimit)(c)
+}
+
+func (c FtHybridOpGroupbyProperty) LoadAll() FtHybridOpLoadallLoadAll {
+	c.cs.s = append(c.cs.s, "LOAD", "*")
+	return (FtHybridOpLoadallLoadAll)(c)
+}
+
+func (c FtHybridOpGroupbyProperty) Load(count int64) FtHybridOpLoadLoad {
+	c.cs.s = append(c.cs.s, "LOAD", strconv.FormatInt(count, 10))
+	return (FtHybridOpLoadLoad)(c)
+}
+
+func (c FtHybridOpGroupbyProperty) Apply(expression string) FtHybridOpApplyApply {
+	c.cs.s = append(c.cs.s, "APPLY", expression)
+	return (FtHybridOpApplyApply)(c)
+}
+
+func (c FtHybridOpGroupbyProperty) Withcursor() FtHybridCursorWithcursor {
+	c.cs.s = append(c.cs.s, "WITHCURSOR")
+	return (FtHybridCursorWithcursor)(c)
+}
+
+func (c FtHybridOpGroupbyProperty) Params() FtHybridParamsParams {
+	c.cs.s = append(c.cs.s, "PARAMS")
+	return (FtHybridParamsParams)(c)
+}
+
+func (c FtHybridOpGroupbyProperty) Dialect(dialect int64) FtHybridDialect {
+	c.cs.s = append(c.cs.s, "DIALECT", strconv.FormatInt(dialect, 10))
+	return (FtHybridDialect)(c)
+}
+
+func (c FtHybridOpGroupbyProperty) Build() Completed {
+	c.cs.Build()
+	return Completed{cs: c.cs, cf: uint16(c.cf), ks: c.ks}
+}
+
+type FtHybridOpGroupbyReduceArg Incomplete
+
+func (c FtHybridOpGroupbyReduceArg) Arg(arg ...string) FtHybridOpGroupbyReduceArg {
+	c.cs.s = append(c.cs.s, arg...)
+	return c
+}
+
+func (c FtHybridOpGroupbyReduceArg) As(as string) FtHybridOpGroupbyReduceAs {
+	c.cs.s = append(c.cs.s, "AS", as)
+	return (FtHybridOpGroupbyReduceAs)(c)
+}
+
+func (c FtHybridOpGroupbyReduceArg) Reduce(function string) FtHybridOpGroupbyReduceReduce {
+	c.cs.s = append(c.cs.s, "REDUCE", function)
+	return (FtHybridOpGroupbyReduceReduce)(c)
+}
+
+func (c FtHybridOpGroupbyReduceArg) Groupby(nargs int64) FtHybridOpGroupbyGroupby {
+	c.cs.s = append(c.cs.s, "GROUPBY", strconv.FormatInt(nargs, 10))
+	return (FtHybridOpGroupbyGroupby)(c)
+}
+
+func (c FtHybridOpGroupbyReduceArg) Sortby(nargs int64) FtHybridOpSortbySortby {
+	c.cs.s = append(c.cs.s, "SORTBY", strconv.FormatInt(nargs, 10))
+	return (FtHybridOpSortbySortby)(c)
+}
+
+func (c FtHybridOpGroupbyReduceArg) Filter(filter string) FtHybridOpFilter {
+	c.cs.s = append(c.cs.s, "FILTER", filter)
+	return (FtHybridOpFilter)(c)
+}
+
+func (c FtHybridOpGroupbyReduceArg) Limit() FtHybridOpLimitLimit {
+	c.cs.s = append(c.cs.s, "LIMIT")
+	return (FtHybridOpLimitLimit)(c)
+}
+
+func (c FtHybridOpGroupbyReduceArg) LoadAll() FtHybridOpLoadallLoadAll {
+	c.cs.s = append(c.cs.s, "LOAD", "*")
+	return (FtHybridOpLoadallLoadAll)(c)
+}
+
+func (c FtHybridOpGroupbyReduceArg) Load(count int64) FtHybridOpLoadLoad {
+	c.cs.s = append(c.cs.s, "LOAD", strconv.FormatInt(count, 10))
+	return (FtHybridOpLoadLoad)(c)
+}
+
+func (c FtHybridOpGroupbyReduceArg) Apply(expression string) FtHybridOpApplyApply {
+	c.cs.s = append(c.cs.s, "APPLY", expression)
+	return (FtHybridOpApplyApply)(c)
+}
+
+func (c FtHybridOpGroupbyReduceArg) Withcursor() FtHybridCursorWithcursor {
+	c.cs.s = append(c.cs.s, "WITHCURSOR")
+	return (FtHybridCursorWithcursor)(c)
+}
+
+func (c FtHybridOpGroupbyReduceArg) Params() FtHybridParamsParams {
+	c.cs.s = append(c.cs.s, "PARAMS")
+	return (FtHybridParamsParams)(c)
+}
+
+func (c FtHybridOpGroupbyReduceArg) Dialect(dialect int64) FtHybridDialect {
+	c.cs.s = append(c.cs.s, "DIALECT", strconv.FormatInt(dialect, 10))
+	return (FtHybridDialect)(c)
+}
+
+func (c FtHybridOpGroupbyReduceArg) Build() Completed {
+	c.cs.Build()
+	return Completed{cs: c.cs, cf: uint16(c.cf), ks: c.ks}
+}
+
+type FtHybridOpGroupbyReduceAs Incomplete
+
+func (c FtHybridOpGroupbyReduceAs) Reduce(function string) FtHybridOpGroupbyReduceReduce {
+	c.cs.s = append(c.cs.s, "REDUCE", function)
+	return (FtHybridOpGroupbyReduceReduce)(c)
+}
+
+func (c FtHybridOpGroupbyReduceAs) Groupby(nargs int64) FtHybridOpGroupbyGroupby {
+	c.cs.s = append(c.cs.s, "GROUPBY", strconv.FormatInt(nargs, 10))
+	return (FtHybridOpGroupbyGroupby)(c)
+}
+
+func (c FtHybridOpGroupbyReduceAs) Sortby(nargs int64) FtHybridOpSortbySortby {
+	c.cs.s = append(c.cs.s, "SORTBY", strconv.FormatInt(nargs, 10))
+	return (FtHybridOpSortbySortby)(c)
+}
+
+func (c FtHybridOpGroupbyReduceAs) Filter(filter string) FtHybridOpFilter {
+	c.cs.s = append(c.cs.s, "FILTER", filter)
+	return (FtHybridOpFilter)(c)
+}
+
+func (c FtHybridOpGroupbyReduceAs) Limit() FtHybridOpLimitLimit {
+	c.cs.s = append(c.cs.s, "LIMIT")
+	return (FtHybridOpLimitLimit)(c)
+}
+
+func (c FtHybridOpGroupbyReduceAs) LoadAll() FtHybridOpLoadallLoadAll {
+	c.cs.s = append(c.cs.s, "LOAD", "*")
+	return (FtHybridOpLoadallLoadAll)(c)
+}
+
+func (c FtHybridOpGroupbyReduceAs) Load(count int64) FtHybridOpLoadLoad {
+	c.cs.s = append(c.cs.s, "LOAD", strconv.FormatInt(count, 10))
+	return (FtHybridOpLoadLoad)(c)
+}
+
+func (c FtHybridOpGroupbyReduceAs) Apply(expression string) FtHybridOpApplyApply {
+	c.cs.s = append(c.cs.s, "APPLY", expression)
+	return (FtHybridOpApplyApply)(c)
+}
+
+func (c FtHybridOpGroupbyReduceAs) Withcursor() FtHybridCursorWithcursor {
+	c.cs.s = append(c.cs.s, "WITHCURSOR")
+	return (FtHybridCursorWithcursor)(c)
+}
+
+func (c FtHybridOpGroupbyReduceAs) Params() FtHybridParamsParams {
+	c.cs.s = append(c.cs.s, "PARAMS")
+	return (FtHybridParamsParams)(c)
+}
+
+func (c FtHybridOpGroupbyReduceAs) Dialect(dialect int64) FtHybridDialect {
+	c.cs.s = append(c.cs.s, "DIALECT", strconv.FormatInt(dialect, 10))
+	return (FtHybridDialect)(c)
+}
+
+func (c FtHybridOpGroupbyReduceAs) Build() Completed {
+	c.cs.Build()
+	return Completed{cs: c.cs, cf: uint16(c.cf), ks: c.ks}
+}
+
+type FtHybridOpGroupbyReduceNargs Incomplete
+
+func (c FtHybridOpGroupbyReduceNargs) Arg(arg ...string) FtHybridOpGroupbyReduceArg {
+	c.cs.s = append(c.cs.s, arg...)
+	return (FtHybridOpGroupbyReduceArg)(c)
+}
+
+func (c FtHybridOpGroupbyReduceNargs) As(as string) FtHybridOpGroupbyReduceAs {
+	c.cs.s = append(c.cs.s, "AS", as)
+	return (FtHybridOpGroupbyReduceAs)(c)
+}
+
+func (c FtHybridOpGroupbyReduceNargs) Reduce(function string) FtHybridOpGroupbyReduceReduce {
+	c.cs.s = append(c.cs.s, "REDUCE", function)
+	return (FtHybridOpGroupbyReduceReduce)(c)
+}
+
+func (c FtHybridOpGroupbyReduceNargs) Groupby(nargs int64) FtHybridOpGroupbyGroupby {
+	c.cs.s = append(c.cs.s, "GROUPBY", strconv.FormatInt(nargs, 10))
+	return (FtHybridOpGroupbyGroupby)(c)
+}
+
+func (c FtHybridOpGroupbyReduceNargs) Sortby(nargs int64) FtHybridOpSortbySortby {
+	c.cs.s = append(c.cs.s, "SORTBY", strconv.FormatInt(nargs, 10))
+	return (FtHybridOpSortbySortby)(c)
+}
+
+func (c FtHybridOpGroupbyReduceNargs) Filter(filter string) FtHybridOpFilter {
+	c.cs.s = append(c.cs.s, "FILTER", filter)
+	return (FtHybridOpFilter)(c)
+}
+
+func (c FtHybridOpGroupbyReduceNargs) Limit() FtHybridOpLimitLimit {
+	c.cs.s = append(c.cs.s, "LIMIT")
+	return (FtHybridOpLimitLimit)(c)
+}
+
+func (c FtHybridOpGroupbyReduceNargs) LoadAll() FtHybridOpLoadallLoadAll {
+	c.cs.s = append(c.cs.s, "LOAD", "*")
+	return (FtHybridOpLoadallLoadAll)(c)
+}
+
+func (c FtHybridOpGroupbyReduceNargs) Load(count int64) FtHybridOpLoadLoad {
+	c.cs.s = append(c.cs.s, "LOAD", strconv.FormatInt(count, 10))
+	return (FtHybridOpLoadLoad)(c)
+}
+
+func (c FtHybridOpGroupbyReduceNargs) Apply(expression string) FtHybridOpApplyApply {
+	c.cs.s = append(c.cs.s, "APPLY", expression)
+	return (FtHybridOpApplyApply)(c)
+}
+
+func (c FtHybridOpGroupbyReduceNargs) Withcursor() FtHybridCursorWithcursor {
+	c.cs.s = append(c.cs.s, "WITHCURSOR")
+	return (FtHybridCursorWithcursor)(c)
+}
+
+func (c FtHybridOpGroupbyReduceNargs) Params() FtHybridParamsParams {
+	c.cs.s = append(c.cs.s, "PARAMS")
+	return (FtHybridParamsParams)(c)
+}
+
+func (c FtHybridOpGroupbyReduceNargs) Dialect(dialect int64) FtHybridDialect {
+	c.cs.s = append(c.cs.s, "DIALECT", strconv.FormatInt(dialect, 10))
+	return (FtHybridDialect)(c)
+}
+
+func (c FtHybridOpGroupbyReduceNargs) Build() Completed {
+	c.cs.Build()
+	return Completed{cs: c.cs, cf: uint16(c.cf), ks: c.ks}
+}
+
+type FtHybridOpGroupbyReduceReduce Incomplete
+
+func (c FtHybridOpGroupbyReduceReduce) Nargs(nargs int64) FtHybridOpGroupbyReduceNargs {
+	c.cs.s = append(c.cs.s, strconv.FormatInt(nargs, 10))
+	return (FtHybridOpGroupbyReduceNargs)(c)
+}
+
+type FtHybridOpLimitLimit Incomplete
+
+func (c FtHybridOpLimitLimit) OffsetNum(offset int64, num int64) FtHybridOpLimitOffsetNum {
+	c.cs.s = append(c.cs.s, strconv.FormatInt(offset, 10), strconv.FormatInt(num, 10))
+	return (FtHybridOpLimitOffsetNum)(c)
+}
+
+type FtHybridOpLimitOffsetNum Incomplete
+
+func (c FtHybridOpLimitOffsetNum) LoadAll() FtHybridOpLoadallLoadAll {
+	c.cs.s = append(c.cs.s, "LOAD", "*")
+	return (FtHybridOpLoadallLoadAll)(c)
+}
+
+func (c FtHybridOpLimitOffsetNum) Load(count int64) FtHybridOpLoadLoad {
+	c.cs.s = append(c.cs.s, "LOAD", strconv.FormatInt(count, 10))
+	return (FtHybridOpLoadLoad)(c)
+}
+
+func (c FtHybridOpLimitOffsetNum) Apply(expression string) FtHybridOpApplyApply {
+	c.cs.s = append(c.cs.s, "APPLY", expression)
+	return (FtHybridOpApplyApply)(c)
+}
+
+func (c FtHybridOpLimitOffsetNum) Groupby(nargs int64) FtHybridOpGroupbyGroupby {
+	c.cs.s = append(c.cs.s, "GROUPBY", strconv.FormatInt(nargs, 10))
+	return (FtHybridOpGroupbyGroupby)(c)
+}
+
+func (c FtHybridOpLimitOffsetNum) Sortby(nargs int64) FtHybridOpSortbySortby {
+	c.cs.s = append(c.cs.s, "SORTBY", strconv.FormatInt(nargs, 10))
+	return (FtHybridOpSortbySortby)(c)
+}
+
+func (c FtHybridOpLimitOffsetNum) Filter(filter string) FtHybridOpFilter {
+	c.cs.s = append(c.cs.s, "FILTER", filter)
+	return (FtHybridOpFilter)(c)
+}
+
+func (c FtHybridOpLimitOffsetNum) Limit() FtHybridOpLimitLimit {
+	c.cs.s = append(c.cs.s, "LIMIT")
+	return (FtHybridOpLimitLimit)(c)
+}
+
+func (c FtHybridOpLimitOffsetNum) Withcursor() FtHybridCursorWithcursor {
+	c.cs.s = append(c.cs.s, "WITHCURSOR")
+	return (FtHybridCursorWithcursor)(c)
+}
+
+func (c FtHybridOpLimitOffsetNum) Params() FtHybridParamsParams {
+	c.cs.s = append(c.cs.s, "PARAMS")
+	return (FtHybridParamsParams)(c)
+}
+
+func (c FtHybridOpLimitOffsetNum) Dialect(dialect int64) FtHybridDialect {
+	c.cs.s = append(c.cs.s, "DIALECT", strconv.FormatInt(dialect, 10))
+	return (FtHybridDialect)(c)
+}
+
+func (c FtHybridOpLimitOffsetNum) Build() Completed {
+	c.cs.Build()
+	return Completed{cs: c.cs, cf: uint16(c.cf), ks: c.ks}
+}
+
+type FtHybridOpLoadAs Incomplete
+
+func (c FtHybridOpLoadAs) Field(field ...string) FtHybridOpLoadField {
+	c.cs.s = append(c.cs.s, field...)
+	return (FtHybridOpLoadField)(c)
+}
+
+func (c FtHybridOpLoadAs) Apply(expression string) FtHybridOpApplyApply {
+	c.cs.s = append(c.cs.s, "APPLY", expression)
+	return (FtHybridOpApplyApply)(c)
+}
+
+func (c FtHybridOpLoadAs) Groupby(nargs int64) FtHybridOpGroupbyGroupby {
+	c.cs.s = append(c.cs.s, "GROUPBY", strconv.FormatInt(nargs, 10))
+	return (FtHybridOpGroupbyGroupby)(c)
+}
+
+func (c FtHybridOpLoadAs) Sortby(nargs int64) FtHybridOpSortbySortby {
+	c.cs.s = append(c.cs.s, "SORTBY", strconv.FormatInt(nargs, 10))
+	return (FtHybridOpSortbySortby)(c)
+}
+
+func (c FtHybridOpLoadAs) Filter(filter string) FtHybridOpFilter {
+	c.cs.s = append(c.cs.s, "FILTER", filter)
+	return (FtHybridOpFilter)(c)
+}
+
+func (c FtHybridOpLoadAs) Limit() FtHybridOpLimitLimit {
+	c.cs.s = append(c.cs.s, "LIMIT")
+	return (FtHybridOpLimitLimit)(c)
+}
+
+func (c FtHybridOpLoadAs) LoadAll() FtHybridOpLoadallLoadAll {
+	c.cs.s = append(c.cs.s, "LOAD", "*")
+	return (FtHybridOpLoadallLoadAll)(c)
+}
+
+func (c FtHybridOpLoadAs) Load(count int64) FtHybridOpLoadLoad {
+	c.cs.s = append(c.cs.s, "LOAD", strconv.FormatInt(count, 10))
+	return (FtHybridOpLoadLoad)(c)
+}
+
+func (c FtHybridOpLoadAs) Withcursor() FtHybridCursorWithcursor {
+	c.cs.s = append(c.cs.s, "WITHCURSOR")
+	return (FtHybridCursorWithcursor)(c)
+}
+
+func (c FtHybridOpLoadAs) Params() FtHybridParamsParams {
+	c.cs.s = append(c.cs.s, "PARAMS")
+	return (FtHybridParamsParams)(c)
+}
+
+func (c FtHybridOpLoadAs) Dialect(dialect int64) FtHybridDialect {
+	c.cs.s = append(c.cs.s, "DIALECT", strconv.FormatInt(dialect, 10))
+	return (FtHybridDialect)(c)
+}
+
+func (c FtHybridOpLoadAs) Build() Completed {
+	c.cs.Build()
+	return Completed{cs: c.cs, cf: uint16(c.cf), ks: c.ks}
+}
+
+type FtHybridOpLoadField Incomplete
+
+func (c FtHybridOpLoadField) Field(field ...string) FtHybridOpLoadField {
+	c.cs.s = append(c.cs.s, field...)
+	return c
+}
+
+func (c FtHybridOpLoadField) As(alias string) FtHybridOpLoadAs {
+	c.cs.s = append(c.cs.s, "AS", alias)
+	return (FtHybridOpLoadAs)(c)
+}
+
+func (c FtHybridOpLoadField) Apply(expression string) FtHybridOpApplyApply {
+	c.cs.s = append(c.cs.s, "APPLY", expression)
+	return (FtHybridOpApplyApply)(c)
+}
+
+func (c FtHybridOpLoadField) Groupby(nargs int64) FtHybridOpGroupbyGroupby {
+	c.cs.s = append(c.cs.s, "GROUPBY", strconv.FormatInt(nargs, 10))
+	return (FtHybridOpGroupbyGroupby)(c)
+}
+
+func (c FtHybridOpLoadField) Sortby(nargs int64) FtHybridOpSortbySortby {
+	c.cs.s = append(c.cs.s, "SORTBY", strconv.FormatInt(nargs, 10))
+	return (FtHybridOpSortbySortby)(c)
+}
+
+func (c FtHybridOpLoadField) Filter(filter string) FtHybridOpFilter {
+	c.cs.s = append(c.cs.s, "FILTER", filter)
+	return (FtHybridOpFilter)(c)
+}
+
+func (c FtHybridOpLoadField) Limit() FtHybridOpLimitLimit {
+	c.cs.s = append(c.cs.s, "LIMIT")
+	return (FtHybridOpLimitLimit)(c)
+}
+
+func (c FtHybridOpLoadField) LoadAll() FtHybridOpLoadallLoadAll {
+	c.cs.s = append(c.cs.s, "LOAD", "*")
+	return (FtHybridOpLoadallLoadAll)(c)
+}
+
+func (c FtHybridOpLoadField) Load(count int64) FtHybridOpLoadLoad {
+	c.cs.s = append(c.cs.s, "LOAD", strconv.FormatInt(count, 10))
+	return (FtHybridOpLoadLoad)(c)
+}
+
+func (c FtHybridOpLoadField) Withcursor() FtHybridCursorWithcursor {
+	c.cs.s = append(c.cs.s, "WITHCURSOR")
+	return (FtHybridCursorWithcursor)(c)
+}
+
+func (c FtHybridOpLoadField) Params() FtHybridParamsParams {
+	c.cs.s = append(c.cs.s, "PARAMS")
+	return (FtHybridParamsParams)(c)
+}
+
+func (c FtHybridOpLoadField) Dialect(dialect int64) FtHybridDialect {
+	c.cs.s = append(c.cs.s, "DIALECT", strconv.FormatInt(dialect, 10))
+	return (FtHybridDialect)(c)
+}
+
+func (c FtHybridOpLoadField) Build() Completed {
+	c.cs.Build()
+	return Completed{cs: c.cs, cf: uint16(c.cf), ks: c.ks}
+}
+
+type FtHybridOpLoadLoad Incomplete
+
+func (c FtHybridOpLoadLoad) Field(field ...string) FtHybridOpLoadField {
+	c.cs.s = append(c.cs.s, field...)
+	return (FtHybridOpLoadField)(c)
+}
+
+type FtHybridOpLoadallLoadAll Incomplete
+
+func (c FtHybridOpLoadallLoadAll) Load(count int64) FtHybridOpLoadLoad {
+	c.cs.s = append(c.cs.s, "LOAD", strconv.FormatInt(count, 10))
+	return (FtHybridOpLoadLoad)(c)
+}
+
+func (c FtHybridOpLoadallLoadAll) Apply(expression string) FtHybridOpApplyApply {
+	c.cs.s = append(c.cs.s, "APPLY", expression)
+	return (FtHybridOpApplyApply)(c)
+}
+
+func (c FtHybridOpLoadallLoadAll) Groupby(nargs int64) FtHybridOpGroupbyGroupby {
+	c.cs.s = append(c.cs.s, "GROUPBY", strconv.FormatInt(nargs, 10))
+	return (FtHybridOpGroupbyGroupby)(c)
+}
+
+func (c FtHybridOpLoadallLoadAll) Sortby(nargs int64) FtHybridOpSortbySortby {
+	c.cs.s = append(c.cs.s, "SORTBY", strconv.FormatInt(nargs, 10))
+	return (FtHybridOpSortbySortby)(c)
+}
+
+func (c FtHybridOpLoadallLoadAll) Filter(filter string) FtHybridOpFilter {
+	c.cs.s = append(c.cs.s, "FILTER", filter)
+	return (FtHybridOpFilter)(c)
+}
+
+func (c FtHybridOpLoadallLoadAll) Limit() FtHybridOpLimitLimit {
+	c.cs.s = append(c.cs.s, "LIMIT")
+	return (FtHybridOpLimitLimit)(c)
+}
+
+func (c FtHybridOpLoadallLoadAll) LoadAll() FtHybridOpLoadallLoadAll {
+	c.cs.s = append(c.cs.s, "LOAD", "*")
+	return c
+}
+
+func (c FtHybridOpLoadallLoadAll) Withcursor() FtHybridCursorWithcursor {
+	c.cs.s = append(c.cs.s, "WITHCURSOR")
+	return (FtHybridCursorWithcursor)(c)
+}
+
+func (c FtHybridOpLoadallLoadAll) Params() FtHybridParamsParams {
+	c.cs.s = append(c.cs.s, "PARAMS")
+	return (FtHybridParamsParams)(c)
+}
+
+func (c FtHybridOpLoadallLoadAll) Dialect(dialect int64) FtHybridDialect {
+	c.cs.s = append(c.cs.s, "DIALECT", strconv.FormatInt(dialect, 10))
+	return (FtHybridDialect)(c)
+}
+
+func (c FtHybridOpLoadallLoadAll) Build() Completed {
+	c.cs.Build()
+	return Completed{cs: c.cs, cf: uint16(c.cf), ks: c.ks}
+}
+
+type FtHybridOpSortbyFieldsOrderAsc Incomplete
+
+func (c FtHybridOpSortbyFieldsOrderAsc) Property(property string) FtHybridOpSortbyFieldsProperty {
+	c.cs.s = append(c.cs.s, property)
+	return (FtHybridOpSortbyFieldsProperty)(c)
+}
+
+func (c FtHybridOpSortbyFieldsOrderAsc) Max(num int64) FtHybridOpSortbyMax {
+	c.cs.s = append(c.cs.s, "MAX", strconv.FormatInt(num, 10))
+	return (FtHybridOpSortbyMax)(c)
+}
+
+func (c FtHybridOpSortbyFieldsOrderAsc) Filter(filter string) FtHybridOpFilter {
+	c.cs.s = append(c.cs.s, "FILTER", filter)
+	return (FtHybridOpFilter)(c)
+}
+
+func (c FtHybridOpSortbyFieldsOrderAsc) Limit() FtHybridOpLimitLimit {
+	c.cs.s = append(c.cs.s, "LIMIT")
+	return (FtHybridOpLimitLimit)(c)
+}
+
+func (c FtHybridOpSortbyFieldsOrderAsc) LoadAll() FtHybridOpLoadallLoadAll {
+	c.cs.s = append(c.cs.s, "LOAD", "*")
+	return (FtHybridOpLoadallLoadAll)(c)
+}
+
+func (c FtHybridOpSortbyFieldsOrderAsc) Load(count int64) FtHybridOpLoadLoad {
+	c.cs.s = append(c.cs.s, "LOAD", strconv.FormatInt(count, 10))
+	return (FtHybridOpLoadLoad)(c)
+}
+
+func (c FtHybridOpSortbyFieldsOrderAsc) Apply(expression string) FtHybridOpApplyApply {
+	c.cs.s = append(c.cs.s, "APPLY", expression)
+	return (FtHybridOpApplyApply)(c)
+}
+
+func (c FtHybridOpSortbyFieldsOrderAsc) Groupby(nargs int64) FtHybridOpGroupbyGroupby {
+	c.cs.s = append(c.cs.s, "GROUPBY", strconv.FormatInt(nargs, 10))
+	return (FtHybridOpGroupbyGroupby)(c)
+}
+
+func (c FtHybridOpSortbyFieldsOrderAsc) Sortby(nargs int64) FtHybridOpSortbySortby {
+	c.cs.s = append(c.cs.s, "SORTBY", strconv.FormatInt(nargs, 10))
+	return (FtHybridOpSortbySortby)(c)
+}
+
+func (c FtHybridOpSortbyFieldsOrderAsc) Withcursor() FtHybridCursorWithcursor {
+	c.cs.s = append(c.cs.s, "WITHCURSOR")
+	return (FtHybridCursorWithcursor)(c)
+}
+
+func (c FtHybridOpSortbyFieldsOrderAsc) Params() FtHybridParamsParams {
+	c.cs.s = append(c.cs.s, "PARAMS")
+	return (FtHybridParamsParams)(c)
+}
+
+func (c FtHybridOpSortbyFieldsOrderAsc) Dialect(dialect int64) FtHybridDialect {
+	c.cs.s = append(c.cs.s, "DIALECT", strconv.FormatInt(dialect, 10))
+	return (FtHybridDialect)(c)
+}
+
+func (c FtHybridOpSortbyFieldsOrderAsc) Build() Completed {
+	c.cs.Build()
+	return Completed{cs: c.cs, cf: uint16(c.cf), ks: c.ks}
+}
+
+type FtHybridOpSortbyFieldsOrderDesc Incomplete
+
+func (c FtHybridOpSortbyFieldsOrderDesc) Property(property string) FtHybridOpSortbyFieldsProperty {
+	c.cs.s = append(c.cs.s, property)
+	return (FtHybridOpSortbyFieldsProperty)(c)
+}
+
+func (c FtHybridOpSortbyFieldsOrderDesc) Max(num int64) FtHybridOpSortbyMax {
+	c.cs.s = append(c.cs.s, "MAX", strconv.FormatInt(num, 10))
+	return (FtHybridOpSortbyMax)(c)
+}
+
+func (c FtHybridOpSortbyFieldsOrderDesc) Filter(filter string) FtHybridOpFilter {
+	c.cs.s = append(c.cs.s, "FILTER", filter)
+	return (FtHybridOpFilter)(c)
+}
+
+func (c FtHybridOpSortbyFieldsOrderDesc) Limit() FtHybridOpLimitLimit {
+	c.cs.s = append(c.cs.s, "LIMIT")
+	return (FtHybridOpLimitLimit)(c)
+}
+
+func (c FtHybridOpSortbyFieldsOrderDesc) LoadAll() FtHybridOpLoadallLoadAll {
+	c.cs.s = append(c.cs.s, "LOAD", "*")
+	return (FtHybridOpLoadallLoadAll)(c)
+}
+
+func (c FtHybridOpSortbyFieldsOrderDesc) Load(count int64) FtHybridOpLoadLoad {
+	c.cs.s = append(c.cs.s, "LOAD", strconv.FormatInt(count, 10))
+	return (FtHybridOpLoadLoad)(c)
+}
+
+func (c FtHybridOpSortbyFieldsOrderDesc) Apply(expression string) FtHybridOpApplyApply {
+	c.cs.s = append(c.cs.s, "APPLY", expression)
+	return (FtHybridOpApplyApply)(c)
+}
+
+func (c FtHybridOpSortbyFieldsOrderDesc) Groupby(nargs int64) FtHybridOpGroupbyGroupby {
+	c.cs.s = append(c.cs.s, "GROUPBY", strconv.FormatInt(nargs, 10))
+	return (FtHybridOpGroupbyGroupby)(c)
+}
+
+func (c FtHybridOpSortbyFieldsOrderDesc) Sortby(nargs int64) FtHybridOpSortbySortby {
+	c.cs.s = append(c.cs.s, "SORTBY", strconv.FormatInt(nargs, 10))
+	return (FtHybridOpSortbySortby)(c)
+}
+
+func (c FtHybridOpSortbyFieldsOrderDesc) Withcursor() FtHybridCursorWithcursor {
+	c.cs.s = append(c.cs.s, "WITHCURSOR")
+	return (FtHybridCursorWithcursor)(c)
+}
+
+func (c FtHybridOpSortbyFieldsOrderDesc) Params() FtHybridParamsParams {
+	c.cs.s = append(c.cs.s, "PARAMS")
+	return (FtHybridParamsParams)(c)
+}
+
+func (c FtHybridOpSortbyFieldsOrderDesc) Dialect(dialect int64) FtHybridDialect {
+	c.cs.s = append(c.cs.s, "DIALECT", strconv.FormatInt(dialect, 10))
+	return (FtHybridDialect)(c)
+}
+
+func (c FtHybridOpSortbyFieldsOrderDesc) Build() Completed {
+	c.cs.Build()
+	return Completed{cs: c.cs, cf: uint16(c.cf), ks: c.ks}
+}
+
+type FtHybridOpSortbyFieldsProperty Incomplete
+
+func (c FtHybridOpSortbyFieldsProperty) Asc() FtHybridOpSortbyFieldsOrderAsc {
+	c.cs.s = append(c.cs.s, "ASC")
+	return (FtHybridOpSortbyFieldsOrderAsc)(c)
+}
+
+func (c FtHybridOpSortbyFieldsProperty) Desc() FtHybridOpSortbyFieldsOrderDesc {
+	c.cs.s = append(c.cs.s, "DESC")
+	return (FtHybridOpSortbyFieldsOrderDesc)(c)
+}
+
+func (c FtHybridOpSortbyFieldsProperty) Property(property string) FtHybridOpSortbyFieldsProperty {
+	c.cs.s = append(c.cs.s, property)
+	return c
+}
+
+func (c FtHybridOpSortbyFieldsProperty) Max(num int64) FtHybridOpSortbyMax {
+	c.cs.s = append(c.cs.s, "MAX", strconv.FormatInt(num, 10))
+	return (FtHybridOpSortbyMax)(c)
+}
+
+func (c FtHybridOpSortbyFieldsProperty) Filter(filter string) FtHybridOpFilter {
+	c.cs.s = append(c.cs.s, "FILTER", filter)
+	return (FtHybridOpFilter)(c)
+}
+
+func (c FtHybridOpSortbyFieldsProperty) Limit() FtHybridOpLimitLimit {
+	c.cs.s = append(c.cs.s, "LIMIT")
+	return (FtHybridOpLimitLimit)(c)
+}
+
+func (c FtHybridOpSortbyFieldsProperty) LoadAll() FtHybridOpLoadallLoadAll {
+	c.cs.s = append(c.cs.s, "LOAD", "*")
+	return (FtHybridOpLoadallLoadAll)(c)
+}
+
+func (c FtHybridOpSortbyFieldsProperty) Load(count int64) FtHybridOpLoadLoad {
+	c.cs.s = append(c.cs.s, "LOAD", strconv.FormatInt(count, 10))
+	return (FtHybridOpLoadLoad)(c)
+}
+
+func (c FtHybridOpSortbyFieldsProperty) Apply(expression string) FtHybridOpApplyApply {
+	c.cs.s = append(c.cs.s, "APPLY", expression)
+	return (FtHybridOpApplyApply)(c)
+}
+
+func (c FtHybridOpSortbyFieldsProperty) Groupby(nargs int64) FtHybridOpGroupbyGroupby {
+	c.cs.s = append(c.cs.s, "GROUPBY", strconv.FormatInt(nargs, 10))
+	return (FtHybridOpGroupbyGroupby)(c)
+}
+
+func (c FtHybridOpSortbyFieldsProperty) Sortby(nargs int64) FtHybridOpSortbySortby {
+	c.cs.s = append(c.cs.s, "SORTBY", strconv.FormatInt(nargs, 10))
+	return (FtHybridOpSortbySortby)(c)
+}
+
+func (c FtHybridOpSortbyFieldsProperty) Withcursor() FtHybridCursorWithcursor {
+	c.cs.s = append(c.cs.s, "WITHCURSOR")
+	return (FtHybridCursorWithcursor)(c)
+}
+
+func (c FtHybridOpSortbyFieldsProperty) Params() FtHybridParamsParams {
+	c.cs.s = append(c.cs.s, "PARAMS")
+	return (FtHybridParamsParams)(c)
+}
+
+func (c FtHybridOpSortbyFieldsProperty) Dialect(dialect int64) FtHybridDialect {
+	c.cs.s = append(c.cs.s, "DIALECT", strconv.FormatInt(dialect, 10))
+	return (FtHybridDialect)(c)
+}
+
+func (c FtHybridOpSortbyFieldsProperty) Build() Completed {
+	c.cs.Build()
+	return Completed{cs: c.cs, cf: uint16(c.cf), ks: c.ks}
+}
+
+type FtHybridOpSortbyMax Incomplete
+
+func (c FtHybridOpSortbyMax) Filter(filter string) FtHybridOpFilter {
+	c.cs.s = append(c.cs.s, "FILTER", filter)
+	return (FtHybridOpFilter)(c)
+}
+
+func (c FtHybridOpSortbyMax) Limit() FtHybridOpLimitLimit {
+	c.cs.s = append(c.cs.s, "LIMIT")
+	return (FtHybridOpLimitLimit)(c)
+}
+
+func (c FtHybridOpSortbyMax) LoadAll() FtHybridOpLoadallLoadAll {
+	c.cs.s = append(c.cs.s, "LOAD", "*")
+	return (FtHybridOpLoadallLoadAll)(c)
+}
+
+func (c FtHybridOpSortbyMax) Load(count int64) FtHybridOpLoadLoad {
+	c.cs.s = append(c.cs.s, "LOAD", strconv.FormatInt(count, 10))
+	return (FtHybridOpLoadLoad)(c)
+}
+
+func (c FtHybridOpSortbyMax) Apply(expression string) FtHybridOpApplyApply {
+	c.cs.s = append(c.cs.s, "APPLY", expression)
+	return (FtHybridOpApplyApply)(c)
+}
+
+func (c FtHybridOpSortbyMax) Groupby(nargs int64) FtHybridOpGroupbyGroupby {
+	c.cs.s = append(c.cs.s, "GROUPBY", strconv.FormatInt(nargs, 10))
+	return (FtHybridOpGroupbyGroupby)(c)
+}
+
+func (c FtHybridOpSortbyMax) Sortby(nargs int64) FtHybridOpSortbySortby {
+	c.cs.s = append(c.cs.s, "SORTBY", strconv.FormatInt(nargs, 10))
+	return (FtHybridOpSortbySortby)(c)
+}
+
+func (c FtHybridOpSortbyMax) Withcursor() FtHybridCursorWithcursor {
+	c.cs.s = append(c.cs.s, "WITHCURSOR")
+	return (FtHybridCursorWithcursor)(c)
+}
+
+func (c FtHybridOpSortbyMax) Params() FtHybridParamsParams {
+	c.cs.s = append(c.cs.s, "PARAMS")
+	return (FtHybridParamsParams)(c)
+}
+
+func (c FtHybridOpSortbyMax) Dialect(dialect int64) FtHybridDialect {
+	c.cs.s = append(c.cs.s, "DIALECT", strconv.FormatInt(dialect, 10))
+	return (FtHybridDialect)(c)
+}
+
+func (c FtHybridOpSortbyMax) Build() Completed {
+	c.cs.Build()
+	return Completed{cs: c.cs, cf: uint16(c.cf), ks: c.ks}
+}
+
+type FtHybridOpSortbySortby Incomplete
+
+func (c FtHybridOpSortbySortby) Property(property string) FtHybridOpSortbyFieldsProperty {
+	c.cs.s = append(c.cs.s, property)
+	return (FtHybridOpSortbyFieldsProperty)(c)
+}
+
+type FtHybridParamsNameValue Incomplete
+
+func (c FtHybridParamsNameValue) NameValue(name string, value string) FtHybridParamsNameValue {
+	c.cs.s = append(c.cs.s, name, value)
+	return c
+}
+
+func (c FtHybridParamsNameValue) Dialect(dialect int64) FtHybridDialect {
+	c.cs.s = append(c.cs.s, "DIALECT", strconv.FormatInt(dialect, 10))
+	return (FtHybridDialect)(c)
+}
+
+func (c FtHybridParamsNameValue) Build() Completed {
+	c.cs.Build()
+	return Completed{cs: c.cs, cf: uint16(c.cf), ks: c.ks}
+}
+
+type FtHybridParamsNargs Incomplete
+
+func (c FtHybridParamsNargs) NameValue() FtHybridParamsNameValue {
+	return (FtHybridParamsNameValue)(c)
+}
+
+type FtHybridParamsParams Incomplete
+
+func (c FtHybridParamsParams) Nargs(nargs int64) FtHybridParamsNargs {
+	c.cs.s = append(c.cs.s, strconv.FormatInt(nargs, 10))
+	return (FtHybridParamsNargs)(c)
+}
+
+type FtHybridSearchScorer Incomplete
+
+func (c FtHybridSearchScorer) YieldScoreAs(yieldScoreAs string) FtHybridSearchYieldScoreAs {
+	c.cs.s = append(c.cs.s, "YIELD_SCORE_AS", yieldScoreAs)
+	return (FtHybridSearchYieldScoreAs)(c)
+}
+
+func (c FtHybridSearchScorer) Vsim(field string) FtHybridVsimVsim {
+	c.cs.s = append(c.cs.s, "VSIM", field)
+	return (FtHybridVsimVsim)(c)
+}
+
+type FtHybridSearchSearch Incomplete
+
+func (c FtHybridSearchSearch) Scorer(scorer string) FtHybridSearchScorer {
+	c.cs.s = append(c.cs.s, "SCORER", scorer)
+	return (FtHybridSearchScorer)(c)
+}
+
+func (c FtHybridSearchSearch) YieldScoreAs(yieldScoreAs string) FtHybridSearchYieldScoreAs {
+	c.cs.s = append(c.cs.s, "YIELD_SCORE_AS", yieldScoreAs)
+	return (FtHybridSearchYieldScoreAs)(c)
+}
+
+func (c FtHybridSearchSearch) Vsim(field string) FtHybridVsimVsim {
+	c.cs.s = append(c.cs.s, "VSIM", field)
+	return (FtHybridVsimVsim)(c)
+}
+
+type FtHybridSearchYieldScoreAs Incomplete
+
+func (c FtHybridSearchYieldScoreAs) Vsim(field string) FtHybridVsimVsim {
+	c.cs.s = append(c.cs.s, "VSIM", field)
+	return (FtHybridVsimVsim)(c)
+}
+
+type FtHybridTimeout Incomplete
+
+func (c FtHybridTimeout) LoadAll() FtHybridOpLoadallLoadAll {
+	c.cs.s = append(c.cs.s, "LOAD", "*")
+	return (FtHybridOpLoadallLoadAll)(c)
+}
+
+func (c FtHybridTimeout) Load(count int64) FtHybridOpLoadLoad {
+	c.cs.s = append(c.cs.s, "LOAD", strconv.FormatInt(count, 10))
+	return (FtHybridOpLoadLoad)(c)
+}
+
+func (c FtHybridTimeout) Apply(expression string) FtHybridOpApplyApply {
+	c.cs.s = append(c.cs.s, "APPLY", expression)
+	return (FtHybridOpApplyApply)(c)
+}
+
+func (c FtHybridTimeout) Groupby(nargs int64) FtHybridOpGroupbyGroupby {
+	c.cs.s = append(c.cs.s, "GROUPBY", strconv.FormatInt(nargs, 10))
+	return (FtHybridOpGroupbyGroupby)(c)
+}
+
+func (c FtHybridTimeout) Sortby(nargs int64) FtHybridOpSortbySortby {
+	c.cs.s = append(c.cs.s, "SORTBY", strconv.FormatInt(nargs, 10))
+	return (FtHybridOpSortbySortby)(c)
+}
+
+func (c FtHybridTimeout) Filter(filter string) FtHybridOpFilter {
+	c.cs.s = append(c.cs.s, "FILTER", filter)
+	return (FtHybridOpFilter)(c)
+}
+
+func (c FtHybridTimeout) Limit() FtHybridOpLimitLimit {
+	c.cs.s = append(c.cs.s, "LIMIT")
+	return (FtHybridOpLimitLimit)(c)
+}
+
+func (c FtHybridTimeout) Withcursor() FtHybridCursorWithcursor {
+	c.cs.s = append(c.cs.s, "WITHCURSOR")
+	return (FtHybridCursorWithcursor)(c)
+}
+
+func (c FtHybridTimeout) Params() FtHybridParamsParams {
+	c.cs.s = append(c.cs.s, "PARAMS")
+	return (FtHybridParamsParams)(c)
+}
+
+func (c FtHybridTimeout) Dialect(dialect int64) FtHybridDialect {
+	c.cs.s = append(c.cs.s, "DIALECT", strconv.FormatInt(dialect, 10))
+	return (FtHybridDialect)(c)
+}
+
+func (c FtHybridTimeout) Build() Completed {
+	c.cs.Build()
+	return Completed{cs: c.cs, cf: uint16(c.cf), ks: c.ks}
+}
+
+type FtHybridVsimKnnEfRuntime Incomplete
+
+func (c FtHybridVsimKnnEfRuntime) ShardKRatio(shardKRatio float64) FtHybridVsimKnnShardKRatio {
+	c.cs.s = append(c.cs.s, "SHARD_K_RATIO", strconv.FormatFloat(shardKRatio, 'f', -1, 64))
+	return (FtHybridVsimKnnShardKRatio)(c)
+}
+
+func (c FtHybridVsimKnnEfRuntime) FilterCount(filterCount int64) FtHybridVsimVsimFilterCountedFilterCount {
+	c.cs.s = append(c.cs.s, "FILTER", strconv.FormatInt(filterCount, 10))
+	return (FtHybridVsimVsimFilterCountedFilterCount)(c)
+}
+
+func (c FtHybridVsimKnnEfRuntime) Filter(filter string) FtHybridVsimVsimFilterFilter {
+	c.cs.s = append(c.cs.s, "FILTER", filter)
+	return (FtHybridVsimVsimFilterFilter)(c)
+}
+
+func (c FtHybridVsimKnnEfRuntime) YieldScoreAs(yieldScoreAs string) FtHybridVsimYieldScoreAs {
+	c.cs.s = append(c.cs.s, "YIELD_SCORE_AS", yieldScoreAs)
+	return (FtHybridVsimYieldScoreAs)(c)
+}
+
+func (c FtHybridVsimKnnEfRuntime) Combine() FtHybridCombineCombine {
+	c.cs.s = append(c.cs.s, "COMBINE")
+	return (FtHybridCombineCombine)(c)
+}
+
+func (c FtHybridVsimKnnEfRuntime) Localonly() FtHybridLocalonly {
+	c.cs.s = append(c.cs.s, "LOCALONLY")
+	return (FtHybridLocalonly)(c)
+}
+
+func (c FtHybridVsimKnnEfRuntime) Timeout(timeout int64) FtHybridTimeout {
+	c.cs.s = append(c.cs.s, "TIMEOUT", strconv.FormatInt(timeout, 10))
+	return (FtHybridTimeout)(c)
+}
+
+func (c FtHybridVsimKnnEfRuntime) LoadAll() FtHybridOpLoadallLoadAll {
+	c.cs.s = append(c.cs.s, "LOAD", "*")
+	return (FtHybridOpLoadallLoadAll)(c)
+}
+
+func (c FtHybridVsimKnnEfRuntime) Load(count int64) FtHybridOpLoadLoad {
+	c.cs.s = append(c.cs.s, "LOAD", strconv.FormatInt(count, 10))
+	return (FtHybridOpLoadLoad)(c)
+}
+
+func (c FtHybridVsimKnnEfRuntime) Apply(expression string) FtHybridOpApplyApply {
+	c.cs.s = append(c.cs.s, "APPLY", expression)
+	return (FtHybridOpApplyApply)(c)
+}
+
+func (c FtHybridVsimKnnEfRuntime) Groupby(nargs int64) FtHybridOpGroupbyGroupby {
+	c.cs.s = append(c.cs.s, "GROUPBY", strconv.FormatInt(nargs, 10))
+	return (FtHybridOpGroupbyGroupby)(c)
+}
+
+func (c FtHybridVsimKnnEfRuntime) Sortby(nargs int64) FtHybridOpSortbySortby {
+	c.cs.s = append(c.cs.s, "SORTBY", strconv.FormatInt(nargs, 10))
+	return (FtHybridOpSortbySortby)(c)
+}
+
+func (c FtHybridVsimKnnEfRuntime) Limit() FtHybridOpLimitLimit {
+	c.cs.s = append(c.cs.s, "LIMIT")
+	return (FtHybridOpLimitLimit)(c)
+}
+
+func (c FtHybridVsimKnnEfRuntime) Withcursor() FtHybridCursorWithcursor {
+	c.cs.s = append(c.cs.s, "WITHCURSOR")
+	return (FtHybridCursorWithcursor)(c)
+}
+
+func (c FtHybridVsimKnnEfRuntime) Params() FtHybridParamsParams {
+	c.cs.s = append(c.cs.s, "PARAMS")
+	return (FtHybridParamsParams)(c)
+}
+
+func (c FtHybridVsimKnnEfRuntime) Dialect(dialect int64) FtHybridDialect {
+	c.cs.s = append(c.cs.s, "DIALECT", strconv.FormatInt(dialect, 10))
+	return (FtHybridDialect)(c)
+}
+
+func (c FtHybridVsimKnnEfRuntime) Build() Completed {
+	c.cs.Build()
+	return Completed{cs: c.cs, cf: uint16(c.cf), ks: c.ks}
+}
+
+type FtHybridVsimKnnK Incomplete
+
+func (c FtHybridVsimKnnK) EfRuntime(efRuntime int64) FtHybridVsimKnnEfRuntime {
+	c.cs.s = append(c.cs.s, "EF_RUNTIME", strconv.FormatInt(efRuntime, 10))
+	return (FtHybridVsimKnnEfRuntime)(c)
+}
+
+func (c FtHybridVsimKnnK) ShardKRatio(shardKRatio float64) FtHybridVsimKnnShardKRatio {
+	c.cs.s = append(c.cs.s, "SHARD_K_RATIO", strconv.FormatFloat(shardKRatio, 'f', -1, 64))
+	return (FtHybridVsimKnnShardKRatio)(c)
+}
+
+func (c FtHybridVsimKnnK) FilterCount(filterCount int64) FtHybridVsimVsimFilterCountedFilterCount {
+	c.cs.s = append(c.cs.s, "FILTER", strconv.FormatInt(filterCount, 10))
+	return (FtHybridVsimVsimFilterCountedFilterCount)(c)
+}
+
+func (c FtHybridVsimKnnK) Filter(filter string) FtHybridVsimVsimFilterFilter {
+	c.cs.s = append(c.cs.s, "FILTER", filter)
+	return (FtHybridVsimVsimFilterFilter)(c)
+}
+
+func (c FtHybridVsimKnnK) YieldScoreAs(yieldScoreAs string) FtHybridVsimYieldScoreAs {
+	c.cs.s = append(c.cs.s, "YIELD_SCORE_AS", yieldScoreAs)
+	return (FtHybridVsimYieldScoreAs)(c)
+}
+
+func (c FtHybridVsimKnnK) Combine() FtHybridCombineCombine {
+	c.cs.s = append(c.cs.s, "COMBINE")
+	return (FtHybridCombineCombine)(c)
+}
+
+func (c FtHybridVsimKnnK) Localonly() FtHybridLocalonly {
+	c.cs.s = append(c.cs.s, "LOCALONLY")
+	return (FtHybridLocalonly)(c)
+}
+
+func (c FtHybridVsimKnnK) Timeout(timeout int64) FtHybridTimeout {
+	c.cs.s = append(c.cs.s, "TIMEOUT", strconv.FormatInt(timeout, 10))
+	return (FtHybridTimeout)(c)
+}
+
+func (c FtHybridVsimKnnK) LoadAll() FtHybridOpLoadallLoadAll {
+	c.cs.s = append(c.cs.s, "LOAD", "*")
+	return (FtHybridOpLoadallLoadAll)(c)
+}
+
+func (c FtHybridVsimKnnK) Load(count int64) FtHybridOpLoadLoad {
+	c.cs.s = append(c.cs.s, "LOAD", strconv.FormatInt(count, 10))
+	return (FtHybridOpLoadLoad)(c)
+}
+
+func (c FtHybridVsimKnnK) Apply(expression string) FtHybridOpApplyApply {
+	c.cs.s = append(c.cs.s, "APPLY", expression)
+	return (FtHybridOpApplyApply)(c)
+}
+
+func (c FtHybridVsimKnnK) Groupby(nargs int64) FtHybridOpGroupbyGroupby {
+	c.cs.s = append(c.cs.s, "GROUPBY", strconv.FormatInt(nargs, 10))
+	return (FtHybridOpGroupbyGroupby)(c)
+}
+
+func (c FtHybridVsimKnnK) Sortby(nargs int64) FtHybridOpSortbySortby {
+	c.cs.s = append(c.cs.s, "SORTBY", strconv.FormatInt(nargs, 10))
+	return (FtHybridOpSortbySortby)(c)
+}
+
+func (c FtHybridVsimKnnK) Limit() FtHybridOpLimitLimit {
+	c.cs.s = append(c.cs.s, "LIMIT")
+	return (FtHybridOpLimitLimit)(c)
+}
+
+func (c FtHybridVsimKnnK) Withcursor() FtHybridCursorWithcursor {
+	c.cs.s = append(c.cs.s, "WITHCURSOR")
+	return (FtHybridCursorWithcursor)(c)
+}
+
+func (c FtHybridVsimKnnK) Params() FtHybridParamsParams {
+	c.cs.s = append(c.cs.s, "PARAMS")
+	return (FtHybridParamsParams)(c)
+}
+
+func (c FtHybridVsimKnnK) Dialect(dialect int64) FtHybridDialect {
+	c.cs.s = append(c.cs.s, "DIALECT", strconv.FormatInt(dialect, 10))
+	return (FtHybridDialect)(c)
+}
+
+func (c FtHybridVsimKnnK) Build() Completed {
+	c.cs.Build()
+	return Completed{cs: c.cs, cf: uint16(c.cf), ks: c.ks}
+}
+
+type FtHybridVsimKnnKnn Incomplete
+
+func (c FtHybridVsimKnnKnn) K(k int64) FtHybridVsimKnnK {
+	c.cs.s = append(c.cs.s, "K", strconv.FormatInt(k, 10))
+	return (FtHybridVsimKnnK)(c)
+}
+
+func (c FtHybridVsimKnnKnn) EfRuntime(efRuntime int64) FtHybridVsimKnnEfRuntime {
+	c.cs.s = append(c.cs.s, "EF_RUNTIME", strconv.FormatInt(efRuntime, 10))
+	return (FtHybridVsimKnnEfRuntime)(c)
+}
+
+func (c FtHybridVsimKnnKnn) ShardKRatio(shardKRatio float64) FtHybridVsimKnnShardKRatio {
+	c.cs.s = append(c.cs.s, "SHARD_K_RATIO", strconv.FormatFloat(shardKRatio, 'f', -1, 64))
+	return (FtHybridVsimKnnShardKRatio)(c)
+}
+
+func (c FtHybridVsimKnnKnn) FilterCount(filterCount int64) FtHybridVsimVsimFilterCountedFilterCount {
+	c.cs.s = append(c.cs.s, "FILTER", strconv.FormatInt(filterCount, 10))
+	return (FtHybridVsimVsimFilterCountedFilterCount)(c)
+}
+
+func (c FtHybridVsimKnnKnn) Filter(filter string) FtHybridVsimVsimFilterFilter {
+	c.cs.s = append(c.cs.s, "FILTER", filter)
+	return (FtHybridVsimVsimFilterFilter)(c)
+}
+
+func (c FtHybridVsimKnnKnn) YieldScoreAs(yieldScoreAs string) FtHybridVsimYieldScoreAs {
+	c.cs.s = append(c.cs.s, "YIELD_SCORE_AS", yieldScoreAs)
+	return (FtHybridVsimYieldScoreAs)(c)
+}
+
+func (c FtHybridVsimKnnKnn) Combine() FtHybridCombineCombine {
+	c.cs.s = append(c.cs.s, "COMBINE")
+	return (FtHybridCombineCombine)(c)
+}
+
+func (c FtHybridVsimKnnKnn) Localonly() FtHybridLocalonly {
+	c.cs.s = append(c.cs.s, "LOCALONLY")
+	return (FtHybridLocalonly)(c)
+}
+
+func (c FtHybridVsimKnnKnn) Timeout(timeout int64) FtHybridTimeout {
+	c.cs.s = append(c.cs.s, "TIMEOUT", strconv.FormatInt(timeout, 10))
+	return (FtHybridTimeout)(c)
+}
+
+func (c FtHybridVsimKnnKnn) LoadAll() FtHybridOpLoadallLoadAll {
+	c.cs.s = append(c.cs.s, "LOAD", "*")
+	return (FtHybridOpLoadallLoadAll)(c)
+}
+
+func (c FtHybridVsimKnnKnn) Load(count int64) FtHybridOpLoadLoad {
+	c.cs.s = append(c.cs.s, "LOAD", strconv.FormatInt(count, 10))
+	return (FtHybridOpLoadLoad)(c)
+}
+
+func (c FtHybridVsimKnnKnn) Apply(expression string) FtHybridOpApplyApply {
+	c.cs.s = append(c.cs.s, "APPLY", expression)
+	return (FtHybridOpApplyApply)(c)
+}
+
+func (c FtHybridVsimKnnKnn) Groupby(nargs int64) FtHybridOpGroupbyGroupby {
+	c.cs.s = append(c.cs.s, "GROUPBY", strconv.FormatInt(nargs, 10))
+	return (FtHybridOpGroupbyGroupby)(c)
+}
+
+func (c FtHybridVsimKnnKnn) Sortby(nargs int64) FtHybridOpSortbySortby {
+	c.cs.s = append(c.cs.s, "SORTBY", strconv.FormatInt(nargs, 10))
+	return (FtHybridOpSortbySortby)(c)
+}
+
+func (c FtHybridVsimKnnKnn) Limit() FtHybridOpLimitLimit {
+	c.cs.s = append(c.cs.s, "LIMIT")
+	return (FtHybridOpLimitLimit)(c)
+}
+
+func (c FtHybridVsimKnnKnn) Withcursor() FtHybridCursorWithcursor {
+	c.cs.s = append(c.cs.s, "WITHCURSOR")
+	return (FtHybridCursorWithcursor)(c)
+}
+
+func (c FtHybridVsimKnnKnn) Params() FtHybridParamsParams {
+	c.cs.s = append(c.cs.s, "PARAMS")
+	return (FtHybridParamsParams)(c)
+}
+
+func (c FtHybridVsimKnnKnn) Dialect(dialect int64) FtHybridDialect {
+	c.cs.s = append(c.cs.s, "DIALECT", strconv.FormatInt(dialect, 10))
+	return (FtHybridDialect)(c)
+}
+
+func (c FtHybridVsimKnnKnn) Build() Completed {
+	c.cs.Build()
+	return Completed{cs: c.cs, cf: uint16(c.cf), ks: c.ks}
+}
+
+type FtHybridVsimKnnShardKRatio Incomplete
+
+func (c FtHybridVsimKnnShardKRatio) FilterCount(filterCount int64) FtHybridVsimVsimFilterCountedFilterCount {
+	c.cs.s = append(c.cs.s, "FILTER", strconv.FormatInt(filterCount, 10))
+	return (FtHybridVsimVsimFilterCountedFilterCount)(c)
+}
+
+func (c FtHybridVsimKnnShardKRatio) Filter(filter string) FtHybridVsimVsimFilterFilter {
+	c.cs.s = append(c.cs.s, "FILTER", filter)
+	return (FtHybridVsimVsimFilterFilter)(c)
+}
+
+func (c FtHybridVsimKnnShardKRatio) YieldScoreAs(yieldScoreAs string) FtHybridVsimYieldScoreAs {
+	c.cs.s = append(c.cs.s, "YIELD_SCORE_AS", yieldScoreAs)
+	return (FtHybridVsimYieldScoreAs)(c)
+}
+
+func (c FtHybridVsimKnnShardKRatio) Combine() FtHybridCombineCombine {
+	c.cs.s = append(c.cs.s, "COMBINE")
+	return (FtHybridCombineCombine)(c)
+}
+
+func (c FtHybridVsimKnnShardKRatio) Localonly() FtHybridLocalonly {
+	c.cs.s = append(c.cs.s, "LOCALONLY")
+	return (FtHybridLocalonly)(c)
+}
+
+func (c FtHybridVsimKnnShardKRatio) Timeout(timeout int64) FtHybridTimeout {
+	c.cs.s = append(c.cs.s, "TIMEOUT", strconv.FormatInt(timeout, 10))
+	return (FtHybridTimeout)(c)
+}
+
+func (c FtHybridVsimKnnShardKRatio) LoadAll() FtHybridOpLoadallLoadAll {
+	c.cs.s = append(c.cs.s, "LOAD", "*")
+	return (FtHybridOpLoadallLoadAll)(c)
+}
+
+func (c FtHybridVsimKnnShardKRatio) Load(count int64) FtHybridOpLoadLoad {
+	c.cs.s = append(c.cs.s, "LOAD", strconv.FormatInt(count, 10))
+	return (FtHybridOpLoadLoad)(c)
+}
+
+func (c FtHybridVsimKnnShardKRatio) Apply(expression string) FtHybridOpApplyApply {
+	c.cs.s = append(c.cs.s, "APPLY", expression)
+	return (FtHybridOpApplyApply)(c)
+}
+
+func (c FtHybridVsimKnnShardKRatio) Groupby(nargs int64) FtHybridOpGroupbyGroupby {
+	c.cs.s = append(c.cs.s, "GROUPBY", strconv.FormatInt(nargs, 10))
+	return (FtHybridOpGroupbyGroupby)(c)
+}
+
+func (c FtHybridVsimKnnShardKRatio) Sortby(nargs int64) FtHybridOpSortbySortby {
+	c.cs.s = append(c.cs.s, "SORTBY", strconv.FormatInt(nargs, 10))
+	return (FtHybridOpSortbySortby)(c)
+}
+
+func (c FtHybridVsimKnnShardKRatio) Limit() FtHybridOpLimitLimit {
+	c.cs.s = append(c.cs.s, "LIMIT")
+	return (FtHybridOpLimitLimit)(c)
+}
+
+func (c FtHybridVsimKnnShardKRatio) Withcursor() FtHybridCursorWithcursor {
+	c.cs.s = append(c.cs.s, "WITHCURSOR")
+	return (FtHybridCursorWithcursor)(c)
+}
+
+func (c FtHybridVsimKnnShardKRatio) Params() FtHybridParamsParams {
+	c.cs.s = append(c.cs.s, "PARAMS")
+	return (FtHybridParamsParams)(c)
+}
+
+func (c FtHybridVsimKnnShardKRatio) Dialect(dialect int64) FtHybridDialect {
+	c.cs.s = append(c.cs.s, "DIALECT", strconv.FormatInt(dialect, 10))
+	return (FtHybridDialect)(c)
+}
+
+func (c FtHybridVsimKnnShardKRatio) Build() Completed {
+	c.cs.Build()
+	return Completed{cs: c.cs, cf: uint16(c.cf), ks: c.ks}
+}
+
+type FtHybridVsimParam Incomplete
+
+func (c FtHybridVsimParam) Knn(count int64) FtHybridVsimKnnKnn {
+	c.cs.s = append(c.cs.s, "KNN", strconv.FormatInt(count, 10))
+	return (FtHybridVsimKnnKnn)(c)
+}
+
+func (c FtHybridVsimParam) FilterCount(filterCount int64) FtHybridVsimVsimFilterCountedFilterCount {
+	c.cs.s = append(c.cs.s, "FILTER", strconv.FormatInt(filterCount, 10))
+	return (FtHybridVsimVsimFilterCountedFilterCount)(c)
+}
+
+func (c FtHybridVsimParam) Filter(filter string) FtHybridVsimVsimFilterFilter {
+	c.cs.s = append(c.cs.s, "FILTER", filter)
+	return (FtHybridVsimVsimFilterFilter)(c)
+}
+
+func (c FtHybridVsimParam) YieldScoreAs(yieldScoreAs string) FtHybridVsimYieldScoreAs {
+	c.cs.s = append(c.cs.s, "YIELD_SCORE_AS", yieldScoreAs)
+	return (FtHybridVsimYieldScoreAs)(c)
+}
+
+func (c FtHybridVsimParam) Combine() FtHybridCombineCombine {
+	c.cs.s = append(c.cs.s, "COMBINE")
+	return (FtHybridCombineCombine)(c)
+}
+
+func (c FtHybridVsimParam) Localonly() FtHybridLocalonly {
+	c.cs.s = append(c.cs.s, "LOCALONLY")
+	return (FtHybridLocalonly)(c)
+}
+
+func (c FtHybridVsimParam) Timeout(timeout int64) FtHybridTimeout {
+	c.cs.s = append(c.cs.s, "TIMEOUT", strconv.FormatInt(timeout, 10))
+	return (FtHybridTimeout)(c)
+}
+
+func (c FtHybridVsimParam) LoadAll() FtHybridOpLoadallLoadAll {
+	c.cs.s = append(c.cs.s, "LOAD", "*")
+	return (FtHybridOpLoadallLoadAll)(c)
+}
+
+func (c FtHybridVsimParam) Load(count int64) FtHybridOpLoadLoad {
+	c.cs.s = append(c.cs.s, "LOAD", strconv.FormatInt(count, 10))
+	return (FtHybridOpLoadLoad)(c)
+}
+
+func (c FtHybridVsimParam) Apply(expression string) FtHybridOpApplyApply {
+	c.cs.s = append(c.cs.s, "APPLY", expression)
+	return (FtHybridOpApplyApply)(c)
+}
+
+func (c FtHybridVsimParam) Groupby(nargs int64) FtHybridOpGroupbyGroupby {
+	c.cs.s = append(c.cs.s, "GROUPBY", strconv.FormatInt(nargs, 10))
+	return (FtHybridOpGroupbyGroupby)(c)
+}
+
+func (c FtHybridVsimParam) Sortby(nargs int64) FtHybridOpSortbySortby {
+	c.cs.s = append(c.cs.s, "SORTBY", strconv.FormatInt(nargs, 10))
+	return (FtHybridOpSortbySortby)(c)
+}
+
+func (c FtHybridVsimParam) Limit() FtHybridOpLimitLimit {
+	c.cs.s = append(c.cs.s, "LIMIT")
+	return (FtHybridOpLimitLimit)(c)
+}
+
+func (c FtHybridVsimParam) Withcursor() FtHybridCursorWithcursor {
+	c.cs.s = append(c.cs.s, "WITHCURSOR")
+	return (FtHybridCursorWithcursor)(c)
+}
+
+func (c FtHybridVsimParam) Params() FtHybridParamsParams {
+	c.cs.s = append(c.cs.s, "PARAMS")
+	return (FtHybridParamsParams)(c)
+}
+
+func (c FtHybridVsimParam) Dialect(dialect int64) FtHybridDialect {
+	c.cs.s = append(c.cs.s, "DIALECT", strconv.FormatInt(dialect, 10))
+	return (FtHybridDialect)(c)
+}
+
+func (c FtHybridVsimParam) Build() Completed {
+	c.cs.Build()
+	return Completed{cs: c.cs, cf: uint16(c.cf), ks: c.ks}
+}
+
+type FtHybridVsimVsim Incomplete
+
+func (c FtHybridVsimVsim) Param(param string) FtHybridVsimParam {
+	c.cs.s = append(c.cs.s, param)
+	return (FtHybridVsimParam)(c)
+}
+
+type FtHybridVsimVsimFilterCountedExpression Incomplete
+
+func (c FtHybridVsimVsimFilterCountedExpression) Policy() FtHybridVsimVsimFilterCountedPolicyPolicy {
+	c.cs.s = append(c.cs.s, "POLICY")
+	return (FtHybridVsimVsimFilterCountedPolicyPolicy)(c)
+}
+
+func (c FtHybridVsimVsimFilterCountedExpression) YieldScoreAs(yieldScoreAs string) FtHybridVsimYieldScoreAs {
+	c.cs.s = append(c.cs.s, "YIELD_SCORE_AS", yieldScoreAs)
+	return (FtHybridVsimYieldScoreAs)(c)
+}
+
+func (c FtHybridVsimVsimFilterCountedExpression) Combine() FtHybridCombineCombine {
+	c.cs.s = append(c.cs.s, "COMBINE")
+	return (FtHybridCombineCombine)(c)
+}
+
+func (c FtHybridVsimVsimFilterCountedExpression) Localonly() FtHybridLocalonly {
+	c.cs.s = append(c.cs.s, "LOCALONLY")
+	return (FtHybridLocalonly)(c)
+}
+
+func (c FtHybridVsimVsimFilterCountedExpression) Timeout(timeout int64) FtHybridTimeout {
+	c.cs.s = append(c.cs.s, "TIMEOUT", strconv.FormatInt(timeout, 10))
+	return (FtHybridTimeout)(c)
+}
+
+func (c FtHybridVsimVsimFilterCountedExpression) LoadAll() FtHybridOpLoadallLoadAll {
+	c.cs.s = append(c.cs.s, "LOAD", "*")
+	return (FtHybridOpLoadallLoadAll)(c)
+}
+
+func (c FtHybridVsimVsimFilterCountedExpression) Load(count int64) FtHybridOpLoadLoad {
+	c.cs.s = append(c.cs.s, "LOAD", strconv.FormatInt(count, 10))
+	return (FtHybridOpLoadLoad)(c)
+}
+
+func (c FtHybridVsimVsimFilterCountedExpression) Apply(expression string) FtHybridOpApplyApply {
+	c.cs.s = append(c.cs.s, "APPLY", expression)
+	return (FtHybridOpApplyApply)(c)
+}
+
+func (c FtHybridVsimVsimFilterCountedExpression) Groupby(nargs int64) FtHybridOpGroupbyGroupby {
+	c.cs.s = append(c.cs.s, "GROUPBY", strconv.FormatInt(nargs, 10))
+	return (FtHybridOpGroupbyGroupby)(c)
+}
+
+func (c FtHybridVsimVsimFilterCountedExpression) Sortby(nargs int64) FtHybridOpSortbySortby {
+	c.cs.s = append(c.cs.s, "SORTBY", strconv.FormatInt(nargs, 10))
+	return (FtHybridOpSortbySortby)(c)
+}
+
+func (c FtHybridVsimVsimFilterCountedExpression) Filter(filter string) FtHybridOpFilter {
+	c.cs.s = append(c.cs.s, "FILTER", filter)
+	return (FtHybridOpFilter)(c)
+}
+
+func (c FtHybridVsimVsimFilterCountedExpression) Limit() FtHybridOpLimitLimit {
+	c.cs.s = append(c.cs.s, "LIMIT")
+	return (FtHybridOpLimitLimit)(c)
+}
+
+func (c FtHybridVsimVsimFilterCountedExpression) Withcursor() FtHybridCursorWithcursor {
+	c.cs.s = append(c.cs.s, "WITHCURSOR")
+	return (FtHybridCursorWithcursor)(c)
+}
+
+func (c FtHybridVsimVsimFilterCountedExpression) Params() FtHybridParamsParams {
+	c.cs.s = append(c.cs.s, "PARAMS")
+	return (FtHybridParamsParams)(c)
+}
+
+func (c FtHybridVsimVsimFilterCountedExpression) Dialect(dialect int64) FtHybridDialect {
+	c.cs.s = append(c.cs.s, "DIALECT", strconv.FormatInt(dialect, 10))
+	return (FtHybridDialect)(c)
+}
+
+func (c FtHybridVsimVsimFilterCountedExpression) Build() Completed {
+	c.cs.Build()
+	return Completed{cs: c.cs, cf: uint16(c.cf), ks: c.ks}
+}
+
+type FtHybridVsimVsimFilterCountedFilterCount Incomplete
+
+func (c FtHybridVsimVsimFilterCountedFilterCount) Expression(expression string) FtHybridVsimVsimFilterCountedExpression {
+	c.cs.s = append(c.cs.s, expression)
+	return (FtHybridVsimVsimFilterCountedExpression)(c)
+}
+
+type FtHybridVsimVsimFilterCountedPolicyModeAdhoc Incomplete
+
+func (c FtHybridVsimVsimFilterCountedPolicyModeAdhoc) YieldScoreAs(yieldScoreAs string) FtHybridVsimYieldScoreAs {
+	c.cs.s = append(c.cs.s, "YIELD_SCORE_AS", yieldScoreAs)
+	return (FtHybridVsimYieldScoreAs)(c)
+}
+
+func (c FtHybridVsimVsimFilterCountedPolicyModeAdhoc) Combine() FtHybridCombineCombine {
+	c.cs.s = append(c.cs.s, "COMBINE")
+	return (FtHybridCombineCombine)(c)
+}
+
+func (c FtHybridVsimVsimFilterCountedPolicyModeAdhoc) Localonly() FtHybridLocalonly {
+	c.cs.s = append(c.cs.s, "LOCALONLY")
+	return (FtHybridLocalonly)(c)
+}
+
+func (c FtHybridVsimVsimFilterCountedPolicyModeAdhoc) Timeout(timeout int64) FtHybridTimeout {
+	c.cs.s = append(c.cs.s, "TIMEOUT", strconv.FormatInt(timeout, 10))
+	return (FtHybridTimeout)(c)
+}
+
+func (c FtHybridVsimVsimFilterCountedPolicyModeAdhoc) LoadAll() FtHybridOpLoadallLoadAll {
+	c.cs.s = append(c.cs.s, "LOAD", "*")
+	return (FtHybridOpLoadallLoadAll)(c)
+}
+
+func (c FtHybridVsimVsimFilterCountedPolicyModeAdhoc) Load(count int64) FtHybridOpLoadLoad {
+	c.cs.s = append(c.cs.s, "LOAD", strconv.FormatInt(count, 10))
+	return (FtHybridOpLoadLoad)(c)
+}
+
+func (c FtHybridVsimVsimFilterCountedPolicyModeAdhoc) Apply(expression string) FtHybridOpApplyApply {
+	c.cs.s = append(c.cs.s, "APPLY", expression)
+	return (FtHybridOpApplyApply)(c)
+}
+
+func (c FtHybridVsimVsimFilterCountedPolicyModeAdhoc) Groupby(nargs int64) FtHybridOpGroupbyGroupby {
+	c.cs.s = append(c.cs.s, "GROUPBY", strconv.FormatInt(nargs, 10))
+	return (FtHybridOpGroupbyGroupby)(c)
+}
+
+func (c FtHybridVsimVsimFilterCountedPolicyModeAdhoc) Sortby(nargs int64) FtHybridOpSortbySortby {
+	c.cs.s = append(c.cs.s, "SORTBY", strconv.FormatInt(nargs, 10))
+	return (FtHybridOpSortbySortby)(c)
+}
+
+func (c FtHybridVsimVsimFilterCountedPolicyModeAdhoc) Filter(filter string) FtHybridOpFilter {
+	c.cs.s = append(c.cs.s, "FILTER", filter)
+	return (FtHybridOpFilter)(c)
+}
+
+func (c FtHybridVsimVsimFilterCountedPolicyModeAdhoc) Limit() FtHybridOpLimitLimit {
+	c.cs.s = append(c.cs.s, "LIMIT")
+	return (FtHybridOpLimitLimit)(c)
+}
+
+func (c FtHybridVsimVsimFilterCountedPolicyModeAdhoc) Withcursor() FtHybridCursorWithcursor {
+	c.cs.s = append(c.cs.s, "WITHCURSOR")
+	return (FtHybridCursorWithcursor)(c)
+}
+
+func (c FtHybridVsimVsimFilterCountedPolicyModeAdhoc) Params() FtHybridParamsParams {
+	c.cs.s = append(c.cs.s, "PARAMS")
+	return (FtHybridParamsParams)(c)
+}
+
+func (c FtHybridVsimVsimFilterCountedPolicyModeAdhoc) Dialect(dialect int64) FtHybridDialect {
+	c.cs.s = append(c.cs.s, "DIALECT", strconv.FormatInt(dialect, 10))
+	return (FtHybridDialect)(c)
+}
+
+func (c FtHybridVsimVsimFilterCountedPolicyModeAdhoc) Build() Completed {
+	c.cs.Build()
+	return Completed{cs: c.cs, cf: uint16(c.cf), ks: c.ks}
+}
+
+type FtHybridVsimVsimFilterCountedPolicyModeBatchesBatchSize Incomplete
+
+func (c FtHybridVsimVsimFilterCountedPolicyModeBatchesBatchSize) YieldScoreAs(yieldScoreAs string) FtHybridVsimYieldScoreAs {
+	c.cs.s = append(c.cs.s, "YIELD_SCORE_AS", yieldScoreAs)
+	return (FtHybridVsimYieldScoreAs)(c)
+}
+
+func (c FtHybridVsimVsimFilterCountedPolicyModeBatchesBatchSize) Combine() FtHybridCombineCombine {
+	c.cs.s = append(c.cs.s, "COMBINE")
+	return (FtHybridCombineCombine)(c)
+}
+
+func (c FtHybridVsimVsimFilterCountedPolicyModeBatchesBatchSize) Localonly() FtHybridLocalonly {
+	c.cs.s = append(c.cs.s, "LOCALONLY")
+	return (FtHybridLocalonly)(c)
+}
+
+func (c FtHybridVsimVsimFilterCountedPolicyModeBatchesBatchSize) Timeout(timeout int64) FtHybridTimeout {
+	c.cs.s = append(c.cs.s, "TIMEOUT", strconv.FormatInt(timeout, 10))
+	return (FtHybridTimeout)(c)
+}
+
+func (c FtHybridVsimVsimFilterCountedPolicyModeBatchesBatchSize) LoadAll() FtHybridOpLoadallLoadAll {
+	c.cs.s = append(c.cs.s, "LOAD", "*")
+	return (FtHybridOpLoadallLoadAll)(c)
+}
+
+func (c FtHybridVsimVsimFilterCountedPolicyModeBatchesBatchSize) Load(count int64) FtHybridOpLoadLoad {
+	c.cs.s = append(c.cs.s, "LOAD", strconv.FormatInt(count, 10))
+	return (FtHybridOpLoadLoad)(c)
+}
+
+func (c FtHybridVsimVsimFilterCountedPolicyModeBatchesBatchSize) Apply(expression string) FtHybridOpApplyApply {
+	c.cs.s = append(c.cs.s, "APPLY", expression)
+	return (FtHybridOpApplyApply)(c)
+}
+
+func (c FtHybridVsimVsimFilterCountedPolicyModeBatchesBatchSize) Groupby(nargs int64) FtHybridOpGroupbyGroupby {
+	c.cs.s = append(c.cs.s, "GROUPBY", strconv.FormatInt(nargs, 10))
+	return (FtHybridOpGroupbyGroupby)(c)
+}
+
+func (c FtHybridVsimVsimFilterCountedPolicyModeBatchesBatchSize) Sortby(nargs int64) FtHybridOpSortbySortby {
+	c.cs.s = append(c.cs.s, "SORTBY", strconv.FormatInt(nargs, 10))
+	return (FtHybridOpSortbySortby)(c)
+}
+
+func (c FtHybridVsimVsimFilterCountedPolicyModeBatchesBatchSize) Filter(filter string) FtHybridOpFilter {
+	c.cs.s = append(c.cs.s, "FILTER", filter)
+	return (FtHybridOpFilter)(c)
+}
+
+func (c FtHybridVsimVsimFilterCountedPolicyModeBatchesBatchSize) Limit() FtHybridOpLimitLimit {
+	c.cs.s = append(c.cs.s, "LIMIT")
+	return (FtHybridOpLimitLimit)(c)
+}
+
+func (c FtHybridVsimVsimFilterCountedPolicyModeBatchesBatchSize) Withcursor() FtHybridCursorWithcursor {
+	c.cs.s = append(c.cs.s, "WITHCURSOR")
+	return (FtHybridCursorWithcursor)(c)
+}
+
+func (c FtHybridVsimVsimFilterCountedPolicyModeBatchesBatchSize) Params() FtHybridParamsParams {
+	c.cs.s = append(c.cs.s, "PARAMS")
+	return (FtHybridParamsParams)(c)
+}
+
+func (c FtHybridVsimVsimFilterCountedPolicyModeBatchesBatchSize) Dialect(dialect int64) FtHybridDialect {
+	c.cs.s = append(c.cs.s, "DIALECT", strconv.FormatInt(dialect, 10))
+	return (FtHybridDialect)(c)
+}
+
+func (c FtHybridVsimVsimFilterCountedPolicyModeBatchesBatchSize) Build() Completed {
+	c.cs.Build()
+	return Completed{cs: c.cs, cf: uint16(c.cf), ks: c.ks}
+}
+
+type FtHybridVsimVsimFilterCountedPolicyModeBatchesBatches Incomplete
+
+func (c FtHybridVsimVsimFilterCountedPolicyModeBatchesBatches) BatchSize(batchSize int64) FtHybridVsimVsimFilterCountedPolicyModeBatchesBatchSize {
+	c.cs.s = append(c.cs.s, "BATCH_SIZE", strconv.FormatInt(batchSize, 10))
+	return (FtHybridVsimVsimFilterCountedPolicyModeBatchesBatchSize)(c)
+}
+
+func (c FtHybridVsimVsimFilterCountedPolicyModeBatchesBatches) YieldScoreAs(yieldScoreAs string) FtHybridVsimYieldScoreAs {
+	c.cs.s = append(c.cs.s, "YIELD_SCORE_AS", yieldScoreAs)
+	return (FtHybridVsimYieldScoreAs)(c)
+}
+
+func (c FtHybridVsimVsimFilterCountedPolicyModeBatchesBatches) Combine() FtHybridCombineCombine {
+	c.cs.s = append(c.cs.s, "COMBINE")
+	return (FtHybridCombineCombine)(c)
+}
+
+func (c FtHybridVsimVsimFilterCountedPolicyModeBatchesBatches) Localonly() FtHybridLocalonly {
+	c.cs.s = append(c.cs.s, "LOCALONLY")
+	return (FtHybridLocalonly)(c)
+}
+
+func (c FtHybridVsimVsimFilterCountedPolicyModeBatchesBatches) Timeout(timeout int64) FtHybridTimeout {
+	c.cs.s = append(c.cs.s, "TIMEOUT", strconv.FormatInt(timeout, 10))
+	return (FtHybridTimeout)(c)
+}
+
+func (c FtHybridVsimVsimFilterCountedPolicyModeBatchesBatches) LoadAll() FtHybridOpLoadallLoadAll {
+	c.cs.s = append(c.cs.s, "LOAD", "*")
+	return (FtHybridOpLoadallLoadAll)(c)
+}
+
+func (c FtHybridVsimVsimFilterCountedPolicyModeBatchesBatches) Load(count int64) FtHybridOpLoadLoad {
+	c.cs.s = append(c.cs.s, "LOAD", strconv.FormatInt(count, 10))
+	return (FtHybridOpLoadLoad)(c)
+}
+
+func (c FtHybridVsimVsimFilterCountedPolicyModeBatchesBatches) Apply(expression string) FtHybridOpApplyApply {
+	c.cs.s = append(c.cs.s, "APPLY", expression)
+	return (FtHybridOpApplyApply)(c)
+}
+
+func (c FtHybridVsimVsimFilterCountedPolicyModeBatchesBatches) Groupby(nargs int64) FtHybridOpGroupbyGroupby {
+	c.cs.s = append(c.cs.s, "GROUPBY", strconv.FormatInt(nargs, 10))
+	return (FtHybridOpGroupbyGroupby)(c)
+}
+
+func (c FtHybridVsimVsimFilterCountedPolicyModeBatchesBatches) Sortby(nargs int64) FtHybridOpSortbySortby {
+	c.cs.s = append(c.cs.s, "SORTBY", strconv.FormatInt(nargs, 10))
+	return (FtHybridOpSortbySortby)(c)
+}
+
+func (c FtHybridVsimVsimFilterCountedPolicyModeBatchesBatches) Filter(filter string) FtHybridOpFilter {
+	c.cs.s = append(c.cs.s, "FILTER", filter)
+	return (FtHybridOpFilter)(c)
+}
+
+func (c FtHybridVsimVsimFilterCountedPolicyModeBatchesBatches) Limit() FtHybridOpLimitLimit {
+	c.cs.s = append(c.cs.s, "LIMIT")
+	return (FtHybridOpLimitLimit)(c)
+}
+
+func (c FtHybridVsimVsimFilterCountedPolicyModeBatchesBatches) Withcursor() FtHybridCursorWithcursor {
+	c.cs.s = append(c.cs.s, "WITHCURSOR")
+	return (FtHybridCursorWithcursor)(c)
+}
+
+func (c FtHybridVsimVsimFilterCountedPolicyModeBatchesBatches) Params() FtHybridParamsParams {
+	c.cs.s = append(c.cs.s, "PARAMS")
+	return (FtHybridParamsParams)(c)
+}
+
+func (c FtHybridVsimVsimFilterCountedPolicyModeBatchesBatches) Dialect(dialect int64) FtHybridDialect {
+	c.cs.s = append(c.cs.s, "DIALECT", strconv.FormatInt(dialect, 10))
+	return (FtHybridDialect)(c)
+}
+
+func (c FtHybridVsimVsimFilterCountedPolicyModeBatchesBatches) Build() Completed {
+	c.cs.Build()
+	return Completed{cs: c.cs, cf: uint16(c.cf), ks: c.ks}
+}
+
+type FtHybridVsimVsimFilterCountedPolicyPolicy Incomplete
+
+func (c FtHybridVsimVsimFilterCountedPolicyPolicy) Adhoc() FtHybridVsimVsimFilterCountedPolicyModeAdhoc {
+	c.cs.s = append(c.cs.s, "ADHOC")
+	return (FtHybridVsimVsimFilterCountedPolicyModeAdhoc)(c)
+}
+
+func (c FtHybridVsimVsimFilterCountedPolicyPolicy) Batches() FtHybridVsimVsimFilterCountedPolicyModeBatchesBatches {
+	c.cs.s = append(c.cs.s, "BATCHES")
+	return (FtHybridVsimVsimFilterCountedPolicyModeBatchesBatches)(c)
+}
+
+type FtHybridVsimVsimFilterFilter Incomplete
+
+func (c FtHybridVsimVsimFilterFilter) YieldScoreAs(yieldScoreAs string) FtHybridVsimYieldScoreAs {
+	c.cs.s = append(c.cs.s, "YIELD_SCORE_AS", yieldScoreAs)
+	return (FtHybridVsimYieldScoreAs)(c)
+}
+
+func (c FtHybridVsimVsimFilterFilter) Combine() FtHybridCombineCombine {
+	c.cs.s = append(c.cs.s, "COMBINE")
+	return (FtHybridCombineCombine)(c)
+}
+
+func (c FtHybridVsimVsimFilterFilter) Localonly() FtHybridLocalonly {
+	c.cs.s = append(c.cs.s, "LOCALONLY")
+	return (FtHybridLocalonly)(c)
+}
+
+func (c FtHybridVsimVsimFilterFilter) Timeout(timeout int64) FtHybridTimeout {
+	c.cs.s = append(c.cs.s, "TIMEOUT", strconv.FormatInt(timeout, 10))
+	return (FtHybridTimeout)(c)
+}
+
+func (c FtHybridVsimVsimFilterFilter) LoadAll() FtHybridOpLoadallLoadAll {
+	c.cs.s = append(c.cs.s, "LOAD", "*")
+	return (FtHybridOpLoadallLoadAll)(c)
+}
+
+func (c FtHybridVsimVsimFilterFilter) Load(count int64) FtHybridOpLoadLoad {
+	c.cs.s = append(c.cs.s, "LOAD", strconv.FormatInt(count, 10))
+	return (FtHybridOpLoadLoad)(c)
+}
+
+func (c FtHybridVsimVsimFilterFilter) Apply(expression string) FtHybridOpApplyApply {
+	c.cs.s = append(c.cs.s, "APPLY", expression)
+	return (FtHybridOpApplyApply)(c)
+}
+
+func (c FtHybridVsimVsimFilterFilter) Groupby(nargs int64) FtHybridOpGroupbyGroupby {
+	c.cs.s = append(c.cs.s, "GROUPBY", strconv.FormatInt(nargs, 10))
+	return (FtHybridOpGroupbyGroupby)(c)
+}
+
+func (c FtHybridVsimVsimFilterFilter) Sortby(nargs int64) FtHybridOpSortbySortby {
+	c.cs.s = append(c.cs.s, "SORTBY", strconv.FormatInt(nargs, 10))
+	return (FtHybridOpSortbySortby)(c)
+}
+
+func (c FtHybridVsimVsimFilterFilter) Filter(filter string) FtHybridOpFilter {
+	c.cs.s = append(c.cs.s, "FILTER", filter)
+	return (FtHybridOpFilter)(c)
+}
+
+func (c FtHybridVsimVsimFilterFilter) Limit() FtHybridOpLimitLimit {
+	c.cs.s = append(c.cs.s, "LIMIT")
+	return (FtHybridOpLimitLimit)(c)
+}
+
+func (c FtHybridVsimVsimFilterFilter) Withcursor() FtHybridCursorWithcursor {
+	c.cs.s = append(c.cs.s, "WITHCURSOR")
+	return (FtHybridCursorWithcursor)(c)
+}
+
+func (c FtHybridVsimVsimFilterFilter) Params() FtHybridParamsParams {
+	c.cs.s = append(c.cs.s, "PARAMS")
+	return (FtHybridParamsParams)(c)
+}
+
+func (c FtHybridVsimVsimFilterFilter) Dialect(dialect int64) FtHybridDialect {
+	c.cs.s = append(c.cs.s, "DIALECT", strconv.FormatInt(dialect, 10))
+	return (FtHybridDialect)(c)
+}
+
+func (c FtHybridVsimVsimFilterFilter) Build() Completed {
+	c.cs.Build()
+	return Completed{cs: c.cs, cf: uint16(c.cf), ks: c.ks}
+}
+
+type FtHybridVsimYieldScoreAs Incomplete
+
+func (c FtHybridVsimYieldScoreAs) Combine() FtHybridCombineCombine {
+	c.cs.s = append(c.cs.s, "COMBINE")
+	return (FtHybridCombineCombine)(c)
+}
+
+func (c FtHybridVsimYieldScoreAs) Localonly() FtHybridLocalonly {
+	c.cs.s = append(c.cs.s, "LOCALONLY")
+	return (FtHybridLocalonly)(c)
+}
+
+func (c FtHybridVsimYieldScoreAs) Timeout(timeout int64) FtHybridTimeout {
+	c.cs.s = append(c.cs.s, "TIMEOUT", strconv.FormatInt(timeout, 10))
+	return (FtHybridTimeout)(c)
+}
+
+func (c FtHybridVsimYieldScoreAs) LoadAll() FtHybridOpLoadallLoadAll {
+	c.cs.s = append(c.cs.s, "LOAD", "*")
+	return (FtHybridOpLoadallLoadAll)(c)
+}
+
+func (c FtHybridVsimYieldScoreAs) Load(count int64) FtHybridOpLoadLoad {
+	c.cs.s = append(c.cs.s, "LOAD", strconv.FormatInt(count, 10))
+	return (FtHybridOpLoadLoad)(c)
+}
+
+func (c FtHybridVsimYieldScoreAs) Apply(expression string) FtHybridOpApplyApply {
+	c.cs.s = append(c.cs.s, "APPLY", expression)
+	return (FtHybridOpApplyApply)(c)
+}
+
+func (c FtHybridVsimYieldScoreAs) Groupby(nargs int64) FtHybridOpGroupbyGroupby {
+	c.cs.s = append(c.cs.s, "GROUPBY", strconv.FormatInt(nargs, 10))
+	return (FtHybridOpGroupbyGroupby)(c)
+}
+
+func (c FtHybridVsimYieldScoreAs) Sortby(nargs int64) FtHybridOpSortbySortby {
+	c.cs.s = append(c.cs.s, "SORTBY", strconv.FormatInt(nargs, 10))
+	return (FtHybridOpSortbySortby)(c)
+}
+
+func (c FtHybridVsimYieldScoreAs) Filter(filter string) FtHybridOpFilter {
+	c.cs.s = append(c.cs.s, "FILTER", filter)
+	return (FtHybridOpFilter)(c)
+}
+
+func (c FtHybridVsimYieldScoreAs) Limit() FtHybridOpLimitLimit {
+	c.cs.s = append(c.cs.s, "LIMIT")
+	return (FtHybridOpLimitLimit)(c)
+}
+
+func (c FtHybridVsimYieldScoreAs) Withcursor() FtHybridCursorWithcursor {
+	c.cs.s = append(c.cs.s, "WITHCURSOR")
+	return (FtHybridCursorWithcursor)(c)
+}
+
+func (c FtHybridVsimYieldScoreAs) Params() FtHybridParamsParams {
+	c.cs.s = append(c.cs.s, "PARAMS")
+	return (FtHybridParamsParams)(c)
+}
+
+func (c FtHybridVsimYieldScoreAs) Dialect(dialect int64) FtHybridDialect {
+	c.cs.s = append(c.cs.s, "DIALECT", strconv.FormatInt(dialect, 10))
+	return (FtHybridDialect)(c)
+}
+
+func (c FtHybridVsimYieldScoreAs) Build() Completed {
+	c.cs.Build()
+	return Completed{cs: c.cs, cf: uint16(c.cf), ks: c.ks}
+}
+
 type FtInfo Incomplete
 
 func (b Builder) FtInfo() (c FtInfo) {
-	c = FtInfo{cs: get(), ks: b.ks}
+	c = FtInfo{cs: get(), ks: b.ks, cf: int16(readonly)}
 	c.cs.s = append(c.cs.s, "FT.INFO")
 	return c
 }
@@ -4397,9 +8379,173 @@ func (c FtInfo) Index(index string) FtInfoIndex {
 	return (FtInfoIndex)(c)
 }
 
+type FtInfoConsistencyConsistent Incomplete
+
+func (c FtInfoConsistencyConsistent) Build() Completed {
+	c.cs.Build()
+	return Completed{cs: c.cs, cf: uint16(c.cf), ks: c.ks}
+}
+
+type FtInfoConsistencyInconsistent Incomplete
+
+func (c FtInfoConsistencyInconsistent) Build() Completed {
+	c.cs.Build()
+	return Completed{cs: c.cs, cf: uint16(c.cf), ks: c.ks}
+}
+
 type FtInfoIndex Incomplete
 
+func (c FtInfoIndex) Local() FtInfoScopeLocal {
+	c.cs.s = append(c.cs.s, "LOCAL")
+	return (FtInfoScopeLocal)(c)
+}
+
+func (c FtInfoIndex) Primary() FtInfoScopePrimary {
+	c.cs.s = append(c.cs.s, "PRIMARY")
+	return (FtInfoScopePrimary)(c)
+}
+
+func (c FtInfoIndex) Cluster() FtInfoScopeCluster {
+	c.cs.s = append(c.cs.s, "CLUSTER")
+	return (FtInfoScopeCluster)(c)
+}
+
+func (c FtInfoIndex) Allshards() FtInfoShardPolicyAllshards {
+	c.cs.s = append(c.cs.s, "ALLSHARDS")
+	return (FtInfoShardPolicyAllshards)(c)
+}
+
+func (c FtInfoIndex) Someshards() FtInfoShardPolicySomeshards {
+	c.cs.s = append(c.cs.s, "SOMESHARDS")
+	return (FtInfoShardPolicySomeshards)(c)
+}
+
+func (c FtInfoIndex) Consistent() FtInfoConsistencyConsistent {
+	c.cs.s = append(c.cs.s, "CONSISTENT")
+	return (FtInfoConsistencyConsistent)(c)
+}
+
+func (c FtInfoIndex) Inconsistent() FtInfoConsistencyInconsistent {
+	c.cs.s = append(c.cs.s, "INCONSISTENT")
+	return (FtInfoConsistencyInconsistent)(c)
+}
+
 func (c FtInfoIndex) Build() Completed {
+	c.cs.Build()
+	return Completed{cs: c.cs, cf: uint16(c.cf), ks: c.ks}
+}
+
+type FtInfoScopeCluster Incomplete
+
+func (c FtInfoScopeCluster) Allshards() FtInfoShardPolicyAllshards {
+	c.cs.s = append(c.cs.s, "ALLSHARDS")
+	return (FtInfoShardPolicyAllshards)(c)
+}
+
+func (c FtInfoScopeCluster) Someshards() FtInfoShardPolicySomeshards {
+	c.cs.s = append(c.cs.s, "SOMESHARDS")
+	return (FtInfoShardPolicySomeshards)(c)
+}
+
+func (c FtInfoScopeCluster) Consistent() FtInfoConsistencyConsistent {
+	c.cs.s = append(c.cs.s, "CONSISTENT")
+	return (FtInfoConsistencyConsistent)(c)
+}
+
+func (c FtInfoScopeCluster) Inconsistent() FtInfoConsistencyInconsistent {
+	c.cs.s = append(c.cs.s, "INCONSISTENT")
+	return (FtInfoConsistencyInconsistent)(c)
+}
+
+func (c FtInfoScopeCluster) Build() Completed {
+	c.cs.Build()
+	return Completed{cs: c.cs, cf: uint16(c.cf), ks: c.ks}
+}
+
+type FtInfoScopeLocal Incomplete
+
+func (c FtInfoScopeLocal) Allshards() FtInfoShardPolicyAllshards {
+	c.cs.s = append(c.cs.s, "ALLSHARDS")
+	return (FtInfoShardPolicyAllshards)(c)
+}
+
+func (c FtInfoScopeLocal) Someshards() FtInfoShardPolicySomeshards {
+	c.cs.s = append(c.cs.s, "SOMESHARDS")
+	return (FtInfoShardPolicySomeshards)(c)
+}
+
+func (c FtInfoScopeLocal) Consistent() FtInfoConsistencyConsistent {
+	c.cs.s = append(c.cs.s, "CONSISTENT")
+	return (FtInfoConsistencyConsistent)(c)
+}
+
+func (c FtInfoScopeLocal) Inconsistent() FtInfoConsistencyInconsistent {
+	c.cs.s = append(c.cs.s, "INCONSISTENT")
+	return (FtInfoConsistencyInconsistent)(c)
+}
+
+func (c FtInfoScopeLocal) Build() Completed {
+	c.cs.Build()
+	return Completed{cs: c.cs, cf: uint16(c.cf), ks: c.ks}
+}
+
+type FtInfoScopePrimary Incomplete
+
+func (c FtInfoScopePrimary) Allshards() FtInfoShardPolicyAllshards {
+	c.cs.s = append(c.cs.s, "ALLSHARDS")
+	return (FtInfoShardPolicyAllshards)(c)
+}
+
+func (c FtInfoScopePrimary) Someshards() FtInfoShardPolicySomeshards {
+	c.cs.s = append(c.cs.s, "SOMESHARDS")
+	return (FtInfoShardPolicySomeshards)(c)
+}
+
+func (c FtInfoScopePrimary) Consistent() FtInfoConsistencyConsistent {
+	c.cs.s = append(c.cs.s, "CONSISTENT")
+	return (FtInfoConsistencyConsistent)(c)
+}
+
+func (c FtInfoScopePrimary) Inconsistent() FtInfoConsistencyInconsistent {
+	c.cs.s = append(c.cs.s, "INCONSISTENT")
+	return (FtInfoConsistencyInconsistent)(c)
+}
+
+func (c FtInfoScopePrimary) Build() Completed {
+	c.cs.Build()
+	return Completed{cs: c.cs, cf: uint16(c.cf), ks: c.ks}
+}
+
+type FtInfoShardPolicyAllshards Incomplete
+
+func (c FtInfoShardPolicyAllshards) Consistent() FtInfoConsistencyConsistent {
+	c.cs.s = append(c.cs.s, "CONSISTENT")
+	return (FtInfoConsistencyConsistent)(c)
+}
+
+func (c FtInfoShardPolicyAllshards) Inconsistent() FtInfoConsistencyInconsistent {
+	c.cs.s = append(c.cs.s, "INCONSISTENT")
+	return (FtInfoConsistencyInconsistent)(c)
+}
+
+func (c FtInfoShardPolicyAllshards) Build() Completed {
+	c.cs.Build()
+	return Completed{cs: c.cs, cf: uint16(c.cf), ks: c.ks}
+}
+
+type FtInfoShardPolicySomeshards Incomplete
+
+func (c FtInfoShardPolicySomeshards) Consistent() FtInfoConsistencyConsistent {
+	c.cs.s = append(c.cs.s, "CONSISTENT")
+	return (FtInfoConsistencyConsistent)(c)
+}
+
+func (c FtInfoShardPolicySomeshards) Inconsistent() FtInfoConsistencyInconsistent {
+	c.cs.s = append(c.cs.s, "INCONSISTENT")
+	return (FtInfoConsistencyInconsistent)(c)
+}
+
+func (c FtInfoShardPolicySomeshards) Build() Completed {
 	c.cs.Build()
 	return Completed{cs: c.cs, cf: uint16(c.cf), ks: c.ks}
 }
@@ -4493,7 +8639,107 @@ func (c FtSearch) Index(index string) FtSearchIndex {
 	return (FtSearchIndex)(c)
 }
 
+type FtSearchConsistencyConsistent Incomplete
+
+func (c FtSearchConsistencyConsistent) Localonly() FtSearchLocalonly {
+	c.cs.s = append(c.cs.s, "LOCALONLY")
+	return (FtSearchLocalonly)(c)
+}
+
+func (c FtSearchConsistencyConsistent) Withcursor() FtSearchCursorWithcursor {
+	c.cs.s = append(c.cs.s, "WITHCURSOR")
+	return (FtSearchCursorWithcursor)(c)
+}
+
+func (c FtSearchConsistencyConsistent) Build() Completed {
+	c.cs.Build()
+	return Completed{cs: c.cs, cf: uint16(c.cf), ks: c.ks}
+}
+
+type FtSearchConsistencyInconsistent Incomplete
+
+func (c FtSearchConsistencyInconsistent) Localonly() FtSearchLocalonly {
+	c.cs.s = append(c.cs.s, "LOCALONLY")
+	return (FtSearchLocalonly)(c)
+}
+
+func (c FtSearchConsistencyInconsistent) Withcursor() FtSearchCursorWithcursor {
+	c.cs.s = append(c.cs.s, "WITHCURSOR")
+	return (FtSearchCursorWithcursor)(c)
+}
+
+func (c FtSearchConsistencyInconsistent) Build() Completed {
+	c.cs.Build()
+	return Completed{cs: c.cs, cf: uint16(c.cf), ks: c.ks}
+}
+
+type FtSearchCursorCount Incomplete
+
+func (c FtSearchCursorCount) Maxidle(idleTime int64) FtSearchCursorMaxidle {
+	c.cs.s = append(c.cs.s, "MAXIDLE", strconv.FormatInt(idleTime, 10))
+	return (FtSearchCursorMaxidle)(c)
+}
+
+func (c FtSearchCursorCount) Build() Completed {
+	c.cs.Build()
+	return Completed{cs: c.cs, cf: uint16(c.cf), ks: c.ks}
+}
+
+type FtSearchCursorMaxidle Incomplete
+
+func (c FtSearchCursorMaxidle) Build() Completed {
+	c.cs.Build()
+	return Completed{cs: c.cs, cf: uint16(c.cf), ks: c.ks}
+}
+
+type FtSearchCursorWithcursor Incomplete
+
+func (c FtSearchCursorWithcursor) Count(readSize int64) FtSearchCursorCount {
+	c.cs.s = append(c.cs.s, "COUNT", strconv.FormatInt(readSize, 10))
+	return (FtSearchCursorCount)(c)
+}
+
+func (c FtSearchCursorWithcursor) Maxidle(idleTime int64) FtSearchCursorMaxidle {
+	c.cs.s = append(c.cs.s, "MAXIDLE", strconv.FormatInt(idleTime, 10))
+	return (FtSearchCursorMaxidle)(c)
+}
+
+func (c FtSearchCursorWithcursor) Build() Completed {
+	c.cs.Build()
+	return Completed{cs: c.cs, cf: uint16(c.cf), ks: c.ks}
+}
+
 type FtSearchDialect Incomplete
+
+func (c FtSearchDialect) Allshards() FtSearchShardPolicyAllshards {
+	c.cs.s = append(c.cs.s, "ALLSHARDS")
+	return (FtSearchShardPolicyAllshards)(c)
+}
+
+func (c FtSearchDialect) Someshards() FtSearchShardPolicySomeshards {
+	c.cs.s = append(c.cs.s, "SOMESHARDS")
+	return (FtSearchShardPolicySomeshards)(c)
+}
+
+func (c FtSearchDialect) Consistent() FtSearchConsistencyConsistent {
+	c.cs.s = append(c.cs.s, "CONSISTENT")
+	return (FtSearchConsistencyConsistent)(c)
+}
+
+func (c FtSearchDialect) Inconsistent() FtSearchConsistencyInconsistent {
+	c.cs.s = append(c.cs.s, "INCONSISTENT")
+	return (FtSearchConsistencyInconsistent)(c)
+}
+
+func (c FtSearchDialect) Localonly() FtSearchLocalonly {
+	c.cs.s = append(c.cs.s, "LOCALONLY")
+	return (FtSearchLocalonly)(c)
+}
+
+func (c FtSearchDialect) Withcursor() FtSearchCursorWithcursor {
+	c.cs.s = append(c.cs.s, "WITHCURSOR")
+	return (FtSearchCursorWithcursor)(c)
+}
 
 func (c FtSearchDialect) Build() Completed {
 	c.cs.Build()
@@ -4537,6 +8783,36 @@ func (c FtSearchExpander) Dialect(dialect int64) FtSearchDialect {
 	return (FtSearchDialect)(c)
 }
 
+func (c FtSearchExpander) Allshards() FtSearchShardPolicyAllshards {
+	c.cs.s = append(c.cs.s, "ALLSHARDS")
+	return (FtSearchShardPolicyAllshards)(c)
+}
+
+func (c FtSearchExpander) Someshards() FtSearchShardPolicySomeshards {
+	c.cs.s = append(c.cs.s, "SOMESHARDS")
+	return (FtSearchShardPolicySomeshards)(c)
+}
+
+func (c FtSearchExpander) Consistent() FtSearchConsistencyConsistent {
+	c.cs.s = append(c.cs.s, "CONSISTENT")
+	return (FtSearchConsistencyConsistent)(c)
+}
+
+func (c FtSearchExpander) Inconsistent() FtSearchConsistencyInconsistent {
+	c.cs.s = append(c.cs.s, "INCONSISTENT")
+	return (FtSearchConsistencyInconsistent)(c)
+}
+
+func (c FtSearchExpander) Localonly() FtSearchLocalonly {
+	c.cs.s = append(c.cs.s, "LOCALONLY")
+	return (FtSearchLocalonly)(c)
+}
+
+func (c FtSearchExpander) Withcursor() FtSearchCursorWithcursor {
+	c.cs.s = append(c.cs.s, "WITHCURSOR")
+	return (FtSearchCursorWithcursor)(c)
+}
+
 func (c FtSearchExpander) Build() Completed {
 	c.cs.Build()
 	return Completed{cs: c.cs, cf: uint16(c.cf), ks: c.ks}
@@ -4567,6 +8843,36 @@ func (c FtSearchExplainscore) Params() FtSearchParamsParams {
 func (c FtSearchExplainscore) Dialect(dialect int64) FtSearchDialect {
 	c.cs.s = append(c.cs.s, "DIALECT", strconv.FormatInt(dialect, 10))
 	return (FtSearchDialect)(c)
+}
+
+func (c FtSearchExplainscore) Allshards() FtSearchShardPolicyAllshards {
+	c.cs.s = append(c.cs.s, "ALLSHARDS")
+	return (FtSearchShardPolicyAllshards)(c)
+}
+
+func (c FtSearchExplainscore) Someshards() FtSearchShardPolicySomeshards {
+	c.cs.s = append(c.cs.s, "SOMESHARDS")
+	return (FtSearchShardPolicySomeshards)(c)
+}
+
+func (c FtSearchExplainscore) Consistent() FtSearchConsistencyConsistent {
+	c.cs.s = append(c.cs.s, "CONSISTENT")
+	return (FtSearchConsistencyConsistent)(c)
+}
+
+func (c FtSearchExplainscore) Inconsistent() FtSearchConsistencyInconsistent {
+	c.cs.s = append(c.cs.s, "INCONSISTENT")
+	return (FtSearchConsistencyInconsistent)(c)
+}
+
+func (c FtSearchExplainscore) Localonly() FtSearchLocalonly {
+	c.cs.s = append(c.cs.s, "LOCALONLY")
+	return (FtSearchLocalonly)(c)
+}
+
+func (c FtSearchExplainscore) Withcursor() FtSearchCursorWithcursor {
+	c.cs.s = append(c.cs.s, "WITHCURSOR")
+	return (FtSearchCursorWithcursor)(c)
 }
 
 func (c FtSearchExplainscore) Build() Completed {
@@ -4676,6 +8982,36 @@ func (c FtSearchFilterMax) Params() FtSearchParamsParams {
 func (c FtSearchFilterMax) Dialect(dialect int64) FtSearchDialect {
 	c.cs.s = append(c.cs.s, "DIALECT", strconv.FormatInt(dialect, 10))
 	return (FtSearchDialect)(c)
+}
+
+func (c FtSearchFilterMax) Allshards() FtSearchShardPolicyAllshards {
+	c.cs.s = append(c.cs.s, "ALLSHARDS")
+	return (FtSearchShardPolicyAllshards)(c)
+}
+
+func (c FtSearchFilterMax) Someshards() FtSearchShardPolicySomeshards {
+	c.cs.s = append(c.cs.s, "SOMESHARDS")
+	return (FtSearchShardPolicySomeshards)(c)
+}
+
+func (c FtSearchFilterMax) Consistent() FtSearchConsistencyConsistent {
+	c.cs.s = append(c.cs.s, "CONSISTENT")
+	return (FtSearchConsistencyConsistent)(c)
+}
+
+func (c FtSearchFilterMax) Inconsistent() FtSearchConsistencyInconsistent {
+	c.cs.s = append(c.cs.s, "INCONSISTENT")
+	return (FtSearchConsistencyInconsistent)(c)
+}
+
+func (c FtSearchFilterMax) Localonly() FtSearchLocalonly {
+	c.cs.s = append(c.cs.s, "LOCALONLY")
+	return (FtSearchLocalonly)(c)
+}
+
+func (c FtSearchFilterMax) Withcursor() FtSearchCursorWithcursor {
+	c.cs.s = append(c.cs.s, "WITHCURSOR")
+	return (FtSearchCursorWithcursor)(c)
 }
 
 func (c FtSearchFilterMax) Build() Completed {
@@ -4825,6 +9161,36 @@ func (c FtSearchGeoFilterRadiusTypeFt) Dialect(dialect int64) FtSearchDialect {
 	return (FtSearchDialect)(c)
 }
 
+func (c FtSearchGeoFilterRadiusTypeFt) Allshards() FtSearchShardPolicyAllshards {
+	c.cs.s = append(c.cs.s, "ALLSHARDS")
+	return (FtSearchShardPolicyAllshards)(c)
+}
+
+func (c FtSearchGeoFilterRadiusTypeFt) Someshards() FtSearchShardPolicySomeshards {
+	c.cs.s = append(c.cs.s, "SOMESHARDS")
+	return (FtSearchShardPolicySomeshards)(c)
+}
+
+func (c FtSearchGeoFilterRadiusTypeFt) Consistent() FtSearchConsistencyConsistent {
+	c.cs.s = append(c.cs.s, "CONSISTENT")
+	return (FtSearchConsistencyConsistent)(c)
+}
+
+func (c FtSearchGeoFilterRadiusTypeFt) Inconsistent() FtSearchConsistencyInconsistent {
+	c.cs.s = append(c.cs.s, "INCONSISTENT")
+	return (FtSearchConsistencyInconsistent)(c)
+}
+
+func (c FtSearchGeoFilterRadiusTypeFt) Localonly() FtSearchLocalonly {
+	c.cs.s = append(c.cs.s, "LOCALONLY")
+	return (FtSearchLocalonly)(c)
+}
+
+func (c FtSearchGeoFilterRadiusTypeFt) Withcursor() FtSearchCursorWithcursor {
+	c.cs.s = append(c.cs.s, "WITHCURSOR")
+	return (FtSearchCursorWithcursor)(c)
+}
+
 func (c FtSearchGeoFilterRadiusTypeFt) Build() Completed {
 	c.cs.Build()
 	return Completed{cs: c.cs, cf: uint16(c.cf), ks: c.ks}
@@ -4920,6 +9286,36 @@ func (c FtSearchGeoFilterRadiusTypeKm) Params() FtSearchParamsParams {
 func (c FtSearchGeoFilterRadiusTypeKm) Dialect(dialect int64) FtSearchDialect {
 	c.cs.s = append(c.cs.s, "DIALECT", strconv.FormatInt(dialect, 10))
 	return (FtSearchDialect)(c)
+}
+
+func (c FtSearchGeoFilterRadiusTypeKm) Allshards() FtSearchShardPolicyAllshards {
+	c.cs.s = append(c.cs.s, "ALLSHARDS")
+	return (FtSearchShardPolicyAllshards)(c)
+}
+
+func (c FtSearchGeoFilterRadiusTypeKm) Someshards() FtSearchShardPolicySomeshards {
+	c.cs.s = append(c.cs.s, "SOMESHARDS")
+	return (FtSearchShardPolicySomeshards)(c)
+}
+
+func (c FtSearchGeoFilterRadiusTypeKm) Consistent() FtSearchConsistencyConsistent {
+	c.cs.s = append(c.cs.s, "CONSISTENT")
+	return (FtSearchConsistencyConsistent)(c)
+}
+
+func (c FtSearchGeoFilterRadiusTypeKm) Inconsistent() FtSearchConsistencyInconsistent {
+	c.cs.s = append(c.cs.s, "INCONSISTENT")
+	return (FtSearchConsistencyInconsistent)(c)
+}
+
+func (c FtSearchGeoFilterRadiusTypeKm) Localonly() FtSearchLocalonly {
+	c.cs.s = append(c.cs.s, "LOCALONLY")
+	return (FtSearchLocalonly)(c)
+}
+
+func (c FtSearchGeoFilterRadiusTypeKm) Withcursor() FtSearchCursorWithcursor {
+	c.cs.s = append(c.cs.s, "WITHCURSOR")
+	return (FtSearchCursorWithcursor)(c)
 }
 
 func (c FtSearchGeoFilterRadiusTypeKm) Build() Completed {
@@ -5019,6 +9415,36 @@ func (c FtSearchGeoFilterRadiusTypeM) Dialect(dialect int64) FtSearchDialect {
 	return (FtSearchDialect)(c)
 }
 
+func (c FtSearchGeoFilterRadiusTypeM) Allshards() FtSearchShardPolicyAllshards {
+	c.cs.s = append(c.cs.s, "ALLSHARDS")
+	return (FtSearchShardPolicyAllshards)(c)
+}
+
+func (c FtSearchGeoFilterRadiusTypeM) Someshards() FtSearchShardPolicySomeshards {
+	c.cs.s = append(c.cs.s, "SOMESHARDS")
+	return (FtSearchShardPolicySomeshards)(c)
+}
+
+func (c FtSearchGeoFilterRadiusTypeM) Consistent() FtSearchConsistencyConsistent {
+	c.cs.s = append(c.cs.s, "CONSISTENT")
+	return (FtSearchConsistencyConsistent)(c)
+}
+
+func (c FtSearchGeoFilterRadiusTypeM) Inconsistent() FtSearchConsistencyInconsistent {
+	c.cs.s = append(c.cs.s, "INCONSISTENT")
+	return (FtSearchConsistencyInconsistent)(c)
+}
+
+func (c FtSearchGeoFilterRadiusTypeM) Localonly() FtSearchLocalonly {
+	c.cs.s = append(c.cs.s, "LOCALONLY")
+	return (FtSearchLocalonly)(c)
+}
+
+func (c FtSearchGeoFilterRadiusTypeM) Withcursor() FtSearchCursorWithcursor {
+	c.cs.s = append(c.cs.s, "WITHCURSOR")
+	return (FtSearchCursorWithcursor)(c)
+}
+
 func (c FtSearchGeoFilterRadiusTypeM) Build() Completed {
 	c.cs.Build()
 	return Completed{cs: c.cs, cf: uint16(c.cf), ks: c.ks}
@@ -5116,6 +9542,36 @@ func (c FtSearchGeoFilterRadiusTypeMi) Dialect(dialect int64) FtSearchDialect {
 	return (FtSearchDialect)(c)
 }
 
+func (c FtSearchGeoFilterRadiusTypeMi) Allshards() FtSearchShardPolicyAllshards {
+	c.cs.s = append(c.cs.s, "ALLSHARDS")
+	return (FtSearchShardPolicyAllshards)(c)
+}
+
+func (c FtSearchGeoFilterRadiusTypeMi) Someshards() FtSearchShardPolicySomeshards {
+	c.cs.s = append(c.cs.s, "SOMESHARDS")
+	return (FtSearchShardPolicySomeshards)(c)
+}
+
+func (c FtSearchGeoFilterRadiusTypeMi) Consistent() FtSearchConsistencyConsistent {
+	c.cs.s = append(c.cs.s, "CONSISTENT")
+	return (FtSearchConsistencyConsistent)(c)
+}
+
+func (c FtSearchGeoFilterRadiusTypeMi) Inconsistent() FtSearchConsistencyInconsistent {
+	c.cs.s = append(c.cs.s, "INCONSISTENT")
+	return (FtSearchConsistencyInconsistent)(c)
+}
+
+func (c FtSearchGeoFilterRadiusTypeMi) Localonly() FtSearchLocalonly {
+	c.cs.s = append(c.cs.s, "LOCALONLY")
+	return (FtSearchLocalonly)(c)
+}
+
+func (c FtSearchGeoFilterRadiusTypeMi) Withcursor() FtSearchCursorWithcursor {
+	c.cs.s = append(c.cs.s, "WITHCURSOR")
+	return (FtSearchCursorWithcursor)(c)
+}
+
 func (c FtSearchGeoFilterRadiusTypeMi) Build() Completed {
 	c.cs.Build()
 	return Completed{cs: c.cs, cf: uint16(c.cf), ks: c.ks}
@@ -5191,6 +9647,36 @@ func (c FtSearchHighlightFieldsField) Params() FtSearchParamsParams {
 func (c FtSearchHighlightFieldsField) Dialect(dialect int64) FtSearchDialect {
 	c.cs.s = append(c.cs.s, "DIALECT", strconv.FormatInt(dialect, 10))
 	return (FtSearchDialect)(c)
+}
+
+func (c FtSearchHighlightFieldsField) Allshards() FtSearchShardPolicyAllshards {
+	c.cs.s = append(c.cs.s, "ALLSHARDS")
+	return (FtSearchShardPolicyAllshards)(c)
+}
+
+func (c FtSearchHighlightFieldsField) Someshards() FtSearchShardPolicySomeshards {
+	c.cs.s = append(c.cs.s, "SOMESHARDS")
+	return (FtSearchShardPolicySomeshards)(c)
+}
+
+func (c FtSearchHighlightFieldsField) Consistent() FtSearchConsistencyConsistent {
+	c.cs.s = append(c.cs.s, "CONSISTENT")
+	return (FtSearchConsistencyConsistent)(c)
+}
+
+func (c FtSearchHighlightFieldsField) Inconsistent() FtSearchConsistencyInconsistent {
+	c.cs.s = append(c.cs.s, "INCONSISTENT")
+	return (FtSearchConsistencyInconsistent)(c)
+}
+
+func (c FtSearchHighlightFieldsField) Localonly() FtSearchLocalonly {
+	c.cs.s = append(c.cs.s, "LOCALONLY")
+	return (FtSearchLocalonly)(c)
+}
+
+func (c FtSearchHighlightFieldsField) Withcursor() FtSearchCursorWithcursor {
+	c.cs.s = append(c.cs.s, "WITHCURSOR")
+	return (FtSearchCursorWithcursor)(c)
 }
 
 func (c FtSearchHighlightFieldsField) Build() Completed {
@@ -5277,6 +9763,36 @@ func (c FtSearchHighlightHighlight) Dialect(dialect int64) FtSearchDialect {
 	return (FtSearchDialect)(c)
 }
 
+func (c FtSearchHighlightHighlight) Allshards() FtSearchShardPolicyAllshards {
+	c.cs.s = append(c.cs.s, "ALLSHARDS")
+	return (FtSearchShardPolicyAllshards)(c)
+}
+
+func (c FtSearchHighlightHighlight) Someshards() FtSearchShardPolicySomeshards {
+	c.cs.s = append(c.cs.s, "SOMESHARDS")
+	return (FtSearchShardPolicySomeshards)(c)
+}
+
+func (c FtSearchHighlightHighlight) Consistent() FtSearchConsistencyConsistent {
+	c.cs.s = append(c.cs.s, "CONSISTENT")
+	return (FtSearchConsistencyConsistent)(c)
+}
+
+func (c FtSearchHighlightHighlight) Inconsistent() FtSearchConsistencyInconsistent {
+	c.cs.s = append(c.cs.s, "INCONSISTENT")
+	return (FtSearchConsistencyInconsistent)(c)
+}
+
+func (c FtSearchHighlightHighlight) Localonly() FtSearchLocalonly {
+	c.cs.s = append(c.cs.s, "LOCALONLY")
+	return (FtSearchLocalonly)(c)
+}
+
+func (c FtSearchHighlightHighlight) Withcursor() FtSearchCursorWithcursor {
+	c.cs.s = append(c.cs.s, "WITHCURSOR")
+	return (FtSearchCursorWithcursor)(c)
+}
+
 func (c FtSearchHighlightHighlight) Build() Completed {
 	c.cs.Build()
 	return Completed{cs: c.cs, cf: uint16(c.cf), ks: c.ks}
@@ -5342,6 +9858,36 @@ func (c FtSearchHighlightTagsOpenClose) Params() FtSearchParamsParams {
 func (c FtSearchHighlightTagsOpenClose) Dialect(dialect int64) FtSearchDialect {
 	c.cs.s = append(c.cs.s, "DIALECT", strconv.FormatInt(dialect, 10))
 	return (FtSearchDialect)(c)
+}
+
+func (c FtSearchHighlightTagsOpenClose) Allshards() FtSearchShardPolicyAllshards {
+	c.cs.s = append(c.cs.s, "ALLSHARDS")
+	return (FtSearchShardPolicyAllshards)(c)
+}
+
+func (c FtSearchHighlightTagsOpenClose) Someshards() FtSearchShardPolicySomeshards {
+	c.cs.s = append(c.cs.s, "SOMESHARDS")
+	return (FtSearchShardPolicySomeshards)(c)
+}
+
+func (c FtSearchHighlightTagsOpenClose) Consistent() FtSearchConsistencyConsistent {
+	c.cs.s = append(c.cs.s, "CONSISTENT")
+	return (FtSearchConsistencyConsistent)(c)
+}
+
+func (c FtSearchHighlightTagsOpenClose) Inconsistent() FtSearchConsistencyInconsistent {
+	c.cs.s = append(c.cs.s, "INCONSISTENT")
+	return (FtSearchConsistencyInconsistent)(c)
+}
+
+func (c FtSearchHighlightTagsOpenClose) Localonly() FtSearchLocalonly {
+	c.cs.s = append(c.cs.s, "LOCALONLY")
+	return (FtSearchLocalonly)(c)
+}
+
+func (c FtSearchHighlightTagsOpenClose) Withcursor() FtSearchCursorWithcursor {
+	c.cs.s = append(c.cs.s, "WITHCURSOR")
+	return (FtSearchCursorWithcursor)(c)
 }
 
 func (c FtSearchHighlightTagsOpenClose) Build() Completed {
@@ -5436,6 +9982,36 @@ func (c FtSearchInFieldsField) Params() FtSearchParamsParams {
 func (c FtSearchInFieldsField) Dialect(dialect int64) FtSearchDialect {
 	c.cs.s = append(c.cs.s, "DIALECT", strconv.FormatInt(dialect, 10))
 	return (FtSearchDialect)(c)
+}
+
+func (c FtSearchInFieldsField) Allshards() FtSearchShardPolicyAllshards {
+	c.cs.s = append(c.cs.s, "ALLSHARDS")
+	return (FtSearchShardPolicyAllshards)(c)
+}
+
+func (c FtSearchInFieldsField) Someshards() FtSearchShardPolicySomeshards {
+	c.cs.s = append(c.cs.s, "SOMESHARDS")
+	return (FtSearchShardPolicySomeshards)(c)
+}
+
+func (c FtSearchInFieldsField) Consistent() FtSearchConsistencyConsistent {
+	c.cs.s = append(c.cs.s, "CONSISTENT")
+	return (FtSearchConsistencyConsistent)(c)
+}
+
+func (c FtSearchInFieldsField) Inconsistent() FtSearchConsistencyInconsistent {
+	c.cs.s = append(c.cs.s, "INCONSISTENT")
+	return (FtSearchConsistencyInconsistent)(c)
+}
+
+func (c FtSearchInFieldsField) Localonly() FtSearchLocalonly {
+	c.cs.s = append(c.cs.s, "LOCALONLY")
+	return (FtSearchLocalonly)(c)
+}
+
+func (c FtSearchInFieldsField) Withcursor() FtSearchCursorWithcursor {
+	c.cs.s = append(c.cs.s, "WITHCURSOR")
+	return (FtSearchCursorWithcursor)(c)
 }
 
 func (c FtSearchInFieldsField) Build() Completed {
@@ -5544,6 +10120,36 @@ func (c FtSearchInKeysKey) Dialect(dialect int64) FtSearchDialect {
 	return (FtSearchDialect)(c)
 }
 
+func (c FtSearchInKeysKey) Allshards() FtSearchShardPolicyAllshards {
+	c.cs.s = append(c.cs.s, "ALLSHARDS")
+	return (FtSearchShardPolicyAllshards)(c)
+}
+
+func (c FtSearchInKeysKey) Someshards() FtSearchShardPolicySomeshards {
+	c.cs.s = append(c.cs.s, "SOMESHARDS")
+	return (FtSearchShardPolicySomeshards)(c)
+}
+
+func (c FtSearchInKeysKey) Consistent() FtSearchConsistencyConsistent {
+	c.cs.s = append(c.cs.s, "CONSISTENT")
+	return (FtSearchConsistencyConsistent)(c)
+}
+
+func (c FtSearchInKeysKey) Inconsistent() FtSearchConsistencyInconsistent {
+	c.cs.s = append(c.cs.s, "INCONSISTENT")
+	return (FtSearchConsistencyInconsistent)(c)
+}
+
+func (c FtSearchInKeysKey) Localonly() FtSearchLocalonly {
+	c.cs.s = append(c.cs.s, "LOCALONLY")
+	return (FtSearchLocalonly)(c)
+}
+
+func (c FtSearchInKeysKey) Withcursor() FtSearchCursorWithcursor {
+	c.cs.s = append(c.cs.s, "WITHCURSOR")
+	return (FtSearchCursorWithcursor)(c)
+}
+
 func (c FtSearchInKeysKey) Build() Completed {
 	c.cs.Build()
 	return Completed{cs: c.cs, cf: uint16(c.cf), ks: c.ks}
@@ -5598,6 +10204,36 @@ func (c FtSearchLanguage) Dialect(dialect int64) FtSearchDialect {
 	return (FtSearchDialect)(c)
 }
 
+func (c FtSearchLanguage) Allshards() FtSearchShardPolicyAllshards {
+	c.cs.s = append(c.cs.s, "ALLSHARDS")
+	return (FtSearchShardPolicyAllshards)(c)
+}
+
+func (c FtSearchLanguage) Someshards() FtSearchShardPolicySomeshards {
+	c.cs.s = append(c.cs.s, "SOMESHARDS")
+	return (FtSearchShardPolicySomeshards)(c)
+}
+
+func (c FtSearchLanguage) Consistent() FtSearchConsistencyConsistent {
+	c.cs.s = append(c.cs.s, "CONSISTENT")
+	return (FtSearchConsistencyConsistent)(c)
+}
+
+func (c FtSearchLanguage) Inconsistent() FtSearchConsistencyInconsistent {
+	c.cs.s = append(c.cs.s, "INCONSISTENT")
+	return (FtSearchConsistencyInconsistent)(c)
+}
+
+func (c FtSearchLanguage) Localonly() FtSearchLocalonly {
+	c.cs.s = append(c.cs.s, "LOCALONLY")
+	return (FtSearchLocalonly)(c)
+}
+
+func (c FtSearchLanguage) Withcursor() FtSearchCursorWithcursor {
+	c.cs.s = append(c.cs.s, "WITHCURSOR")
+	return (FtSearchCursorWithcursor)(c)
+}
+
 func (c FtSearchLanguage) Build() Completed {
 	c.cs.Build()
 	return Completed{cs: c.cs, cf: uint16(c.cf), ks: c.ks}
@@ -5622,7 +10258,49 @@ func (c FtSearchLimitOffsetNum) Dialect(dialect int64) FtSearchDialect {
 	return (FtSearchDialect)(c)
 }
 
+func (c FtSearchLimitOffsetNum) Allshards() FtSearchShardPolicyAllshards {
+	c.cs.s = append(c.cs.s, "ALLSHARDS")
+	return (FtSearchShardPolicyAllshards)(c)
+}
+
+func (c FtSearchLimitOffsetNum) Someshards() FtSearchShardPolicySomeshards {
+	c.cs.s = append(c.cs.s, "SOMESHARDS")
+	return (FtSearchShardPolicySomeshards)(c)
+}
+
+func (c FtSearchLimitOffsetNum) Consistent() FtSearchConsistencyConsistent {
+	c.cs.s = append(c.cs.s, "CONSISTENT")
+	return (FtSearchConsistencyConsistent)(c)
+}
+
+func (c FtSearchLimitOffsetNum) Inconsistent() FtSearchConsistencyInconsistent {
+	c.cs.s = append(c.cs.s, "INCONSISTENT")
+	return (FtSearchConsistencyInconsistent)(c)
+}
+
+func (c FtSearchLimitOffsetNum) Localonly() FtSearchLocalonly {
+	c.cs.s = append(c.cs.s, "LOCALONLY")
+	return (FtSearchLocalonly)(c)
+}
+
+func (c FtSearchLimitOffsetNum) Withcursor() FtSearchCursorWithcursor {
+	c.cs.s = append(c.cs.s, "WITHCURSOR")
+	return (FtSearchCursorWithcursor)(c)
+}
+
 func (c FtSearchLimitOffsetNum) Build() Completed {
+	c.cs.Build()
+	return Completed{cs: c.cs, cf: uint16(c.cf), ks: c.ks}
+}
+
+type FtSearchLocalonly Incomplete
+
+func (c FtSearchLocalonly) Withcursor() FtSearchCursorWithcursor {
+	c.cs.s = append(c.cs.s, "WITHCURSOR")
+	return (FtSearchCursorWithcursor)(c)
+}
+
+func (c FtSearchLocalonly) Build() Completed {
 	c.cs.Build()
 	return Completed{cs: c.cs, cf: uint16(c.cf), ks: c.ks}
 }
@@ -5749,6 +10427,36 @@ func (c FtSearchNocontent) Dialect(dialect int64) FtSearchDialect {
 	return (FtSearchDialect)(c)
 }
 
+func (c FtSearchNocontent) Allshards() FtSearchShardPolicyAllshards {
+	c.cs.s = append(c.cs.s, "ALLSHARDS")
+	return (FtSearchShardPolicyAllshards)(c)
+}
+
+func (c FtSearchNocontent) Someshards() FtSearchShardPolicySomeshards {
+	c.cs.s = append(c.cs.s, "SOMESHARDS")
+	return (FtSearchShardPolicySomeshards)(c)
+}
+
+func (c FtSearchNocontent) Consistent() FtSearchConsistencyConsistent {
+	c.cs.s = append(c.cs.s, "CONSISTENT")
+	return (FtSearchConsistencyConsistent)(c)
+}
+
+func (c FtSearchNocontent) Inconsistent() FtSearchConsistencyInconsistent {
+	c.cs.s = append(c.cs.s, "INCONSISTENT")
+	return (FtSearchConsistencyInconsistent)(c)
+}
+
+func (c FtSearchNocontent) Localonly() FtSearchLocalonly {
+	c.cs.s = append(c.cs.s, "LOCALONLY")
+	return (FtSearchLocalonly)(c)
+}
+
+func (c FtSearchNocontent) Withcursor() FtSearchCursorWithcursor {
+	c.cs.s = append(c.cs.s, "WITHCURSOR")
+	return (FtSearchCursorWithcursor)(c)
+}
+
 func (c FtSearchNocontent) Build() Completed {
 	c.cs.Build()
 	return Completed{cs: c.cs, cf: uint16(c.cf), ks: c.ks}
@@ -5866,6 +10574,36 @@ func (c FtSearchNostopwords) Dialect(dialect int64) FtSearchDialect {
 	return (FtSearchDialect)(c)
 }
 
+func (c FtSearchNostopwords) Allshards() FtSearchShardPolicyAllshards {
+	c.cs.s = append(c.cs.s, "ALLSHARDS")
+	return (FtSearchShardPolicyAllshards)(c)
+}
+
+func (c FtSearchNostopwords) Someshards() FtSearchShardPolicySomeshards {
+	c.cs.s = append(c.cs.s, "SOMESHARDS")
+	return (FtSearchShardPolicySomeshards)(c)
+}
+
+func (c FtSearchNostopwords) Consistent() FtSearchConsistencyConsistent {
+	c.cs.s = append(c.cs.s, "CONSISTENT")
+	return (FtSearchConsistencyConsistent)(c)
+}
+
+func (c FtSearchNostopwords) Inconsistent() FtSearchConsistencyInconsistent {
+	c.cs.s = append(c.cs.s, "INCONSISTENT")
+	return (FtSearchConsistencyInconsistent)(c)
+}
+
+func (c FtSearchNostopwords) Localonly() FtSearchLocalonly {
+	c.cs.s = append(c.cs.s, "LOCALONLY")
+	return (FtSearchLocalonly)(c)
+}
+
+func (c FtSearchNostopwords) Withcursor() FtSearchCursorWithcursor {
+	c.cs.s = append(c.cs.s, "WITHCURSOR")
+	return (FtSearchCursorWithcursor)(c)
+}
+
 func (c FtSearchNostopwords) Build() Completed {
 	c.cs.Build()
 	return Completed{cs: c.cs, cf: uint16(c.cf), ks: c.ks}
@@ -5881,6 +10619,36 @@ func (c FtSearchParamsNameValue) NameValue(name string, value string) FtSearchPa
 func (c FtSearchParamsNameValue) Dialect(dialect int64) FtSearchDialect {
 	c.cs.s = append(c.cs.s, "DIALECT", strconv.FormatInt(dialect, 10))
 	return (FtSearchDialect)(c)
+}
+
+func (c FtSearchParamsNameValue) Allshards() FtSearchShardPolicyAllshards {
+	c.cs.s = append(c.cs.s, "ALLSHARDS")
+	return (FtSearchShardPolicyAllshards)(c)
+}
+
+func (c FtSearchParamsNameValue) Someshards() FtSearchShardPolicySomeshards {
+	c.cs.s = append(c.cs.s, "SOMESHARDS")
+	return (FtSearchShardPolicySomeshards)(c)
+}
+
+func (c FtSearchParamsNameValue) Consistent() FtSearchConsistencyConsistent {
+	c.cs.s = append(c.cs.s, "CONSISTENT")
+	return (FtSearchConsistencyConsistent)(c)
+}
+
+func (c FtSearchParamsNameValue) Inconsistent() FtSearchConsistencyInconsistent {
+	c.cs.s = append(c.cs.s, "INCONSISTENT")
+	return (FtSearchConsistencyInconsistent)(c)
+}
+
+func (c FtSearchParamsNameValue) Localonly() FtSearchLocalonly {
+	c.cs.s = append(c.cs.s, "LOCALONLY")
+	return (FtSearchLocalonly)(c)
+}
+
+func (c FtSearchParamsNameValue) Withcursor() FtSearchCursorWithcursor {
+	c.cs.s = append(c.cs.s, "WITHCURSOR")
+	return (FtSearchCursorWithcursor)(c)
 }
 
 func (c FtSearchParamsNameValue) Build() Completed {
@@ -5921,6 +10689,36 @@ func (c FtSearchPayload) Params() FtSearchParamsParams {
 func (c FtSearchPayload) Dialect(dialect int64) FtSearchDialect {
 	c.cs.s = append(c.cs.s, "DIALECT", strconv.FormatInt(dialect, 10))
 	return (FtSearchDialect)(c)
+}
+
+func (c FtSearchPayload) Allshards() FtSearchShardPolicyAllshards {
+	c.cs.s = append(c.cs.s, "ALLSHARDS")
+	return (FtSearchShardPolicyAllshards)(c)
+}
+
+func (c FtSearchPayload) Someshards() FtSearchShardPolicySomeshards {
+	c.cs.s = append(c.cs.s, "SOMESHARDS")
+	return (FtSearchShardPolicySomeshards)(c)
+}
+
+func (c FtSearchPayload) Consistent() FtSearchConsistencyConsistent {
+	c.cs.s = append(c.cs.s, "CONSISTENT")
+	return (FtSearchConsistencyConsistent)(c)
+}
+
+func (c FtSearchPayload) Inconsistent() FtSearchConsistencyInconsistent {
+	c.cs.s = append(c.cs.s, "INCONSISTENT")
+	return (FtSearchConsistencyInconsistent)(c)
+}
+
+func (c FtSearchPayload) Localonly() FtSearchLocalonly {
+	c.cs.s = append(c.cs.s, "LOCALONLY")
+	return (FtSearchLocalonly)(c)
+}
+
+func (c FtSearchPayload) Withcursor() FtSearchCursorWithcursor {
+	c.cs.s = append(c.cs.s, "WITHCURSOR")
+	return (FtSearchCursorWithcursor)(c)
 }
 
 func (c FtSearchPayload) Build() Completed {
@@ -6055,6 +10853,36 @@ func (c FtSearchQuery) Dialect(dialect int64) FtSearchDialect {
 	return (FtSearchDialect)(c)
 }
 
+func (c FtSearchQuery) Allshards() FtSearchShardPolicyAllshards {
+	c.cs.s = append(c.cs.s, "ALLSHARDS")
+	return (FtSearchShardPolicyAllshards)(c)
+}
+
+func (c FtSearchQuery) Someshards() FtSearchShardPolicySomeshards {
+	c.cs.s = append(c.cs.s, "SOMESHARDS")
+	return (FtSearchShardPolicySomeshards)(c)
+}
+
+func (c FtSearchQuery) Consistent() FtSearchConsistencyConsistent {
+	c.cs.s = append(c.cs.s, "CONSISTENT")
+	return (FtSearchConsistencyConsistent)(c)
+}
+
+func (c FtSearchQuery) Inconsistent() FtSearchConsistencyInconsistent {
+	c.cs.s = append(c.cs.s, "INCONSISTENT")
+	return (FtSearchConsistencyInconsistent)(c)
+}
+
+func (c FtSearchQuery) Localonly() FtSearchLocalonly {
+	c.cs.s = append(c.cs.s, "LOCALONLY")
+	return (FtSearchLocalonly)(c)
+}
+
+func (c FtSearchQuery) Withcursor() FtSearchCursorWithcursor {
+	c.cs.s = append(c.cs.s, "WITHCURSOR")
+	return (FtSearchCursorWithcursor)(c)
+}
+
 func (c FtSearchQuery) Build() Completed {
 	c.cs.Build()
 	return Completed{cs: c.cs, cf: uint16(c.cf), ks: c.ks}
@@ -6135,6 +10963,36 @@ func (c FtSearchReturnIdentifiersAs) Params() FtSearchParamsParams {
 func (c FtSearchReturnIdentifiersAs) Dialect(dialect int64) FtSearchDialect {
 	c.cs.s = append(c.cs.s, "DIALECT", strconv.FormatInt(dialect, 10))
 	return (FtSearchDialect)(c)
+}
+
+func (c FtSearchReturnIdentifiersAs) Allshards() FtSearchShardPolicyAllshards {
+	c.cs.s = append(c.cs.s, "ALLSHARDS")
+	return (FtSearchShardPolicyAllshards)(c)
+}
+
+func (c FtSearchReturnIdentifiersAs) Someshards() FtSearchShardPolicySomeshards {
+	c.cs.s = append(c.cs.s, "SOMESHARDS")
+	return (FtSearchShardPolicySomeshards)(c)
+}
+
+func (c FtSearchReturnIdentifiersAs) Consistent() FtSearchConsistencyConsistent {
+	c.cs.s = append(c.cs.s, "CONSISTENT")
+	return (FtSearchConsistencyConsistent)(c)
+}
+
+func (c FtSearchReturnIdentifiersAs) Inconsistent() FtSearchConsistencyInconsistent {
+	c.cs.s = append(c.cs.s, "INCONSISTENT")
+	return (FtSearchConsistencyInconsistent)(c)
+}
+
+func (c FtSearchReturnIdentifiersAs) Localonly() FtSearchLocalonly {
+	c.cs.s = append(c.cs.s, "LOCALONLY")
+	return (FtSearchLocalonly)(c)
+}
+
+func (c FtSearchReturnIdentifiersAs) Withcursor() FtSearchCursorWithcursor {
+	c.cs.s = append(c.cs.s, "WITHCURSOR")
+	return (FtSearchCursorWithcursor)(c)
 }
 
 func (c FtSearchReturnIdentifiersAs) Build() Completed {
@@ -6224,6 +11082,36 @@ func (c FtSearchReturnIdentifiersIdentifier) Dialect(dialect int64) FtSearchDial
 	return (FtSearchDialect)(c)
 }
 
+func (c FtSearchReturnIdentifiersIdentifier) Allshards() FtSearchShardPolicyAllshards {
+	c.cs.s = append(c.cs.s, "ALLSHARDS")
+	return (FtSearchShardPolicyAllshards)(c)
+}
+
+func (c FtSearchReturnIdentifiersIdentifier) Someshards() FtSearchShardPolicySomeshards {
+	c.cs.s = append(c.cs.s, "SOMESHARDS")
+	return (FtSearchShardPolicySomeshards)(c)
+}
+
+func (c FtSearchReturnIdentifiersIdentifier) Consistent() FtSearchConsistencyConsistent {
+	c.cs.s = append(c.cs.s, "CONSISTENT")
+	return (FtSearchConsistencyConsistent)(c)
+}
+
+func (c FtSearchReturnIdentifiersIdentifier) Inconsistent() FtSearchConsistencyInconsistent {
+	c.cs.s = append(c.cs.s, "INCONSISTENT")
+	return (FtSearchConsistencyInconsistent)(c)
+}
+
+func (c FtSearchReturnIdentifiersIdentifier) Localonly() FtSearchLocalonly {
+	c.cs.s = append(c.cs.s, "LOCALONLY")
+	return (FtSearchLocalonly)(c)
+}
+
+func (c FtSearchReturnIdentifiersIdentifier) Withcursor() FtSearchCursorWithcursor {
+	c.cs.s = append(c.cs.s, "WITHCURSOR")
+	return (FtSearchCursorWithcursor)(c)
+}
+
 func (c FtSearchReturnIdentifiersIdentifier) Build() Completed {
 	c.cs.Build()
 	return Completed{cs: c.cs, cf: uint16(c.cf), ks: c.ks}
@@ -6268,7 +11156,91 @@ func (c FtSearchScorer) Dialect(dialect int64) FtSearchDialect {
 	return (FtSearchDialect)(c)
 }
 
+func (c FtSearchScorer) Allshards() FtSearchShardPolicyAllshards {
+	c.cs.s = append(c.cs.s, "ALLSHARDS")
+	return (FtSearchShardPolicyAllshards)(c)
+}
+
+func (c FtSearchScorer) Someshards() FtSearchShardPolicySomeshards {
+	c.cs.s = append(c.cs.s, "SOMESHARDS")
+	return (FtSearchShardPolicySomeshards)(c)
+}
+
+func (c FtSearchScorer) Consistent() FtSearchConsistencyConsistent {
+	c.cs.s = append(c.cs.s, "CONSISTENT")
+	return (FtSearchConsistencyConsistent)(c)
+}
+
+func (c FtSearchScorer) Inconsistent() FtSearchConsistencyInconsistent {
+	c.cs.s = append(c.cs.s, "INCONSISTENT")
+	return (FtSearchConsistencyInconsistent)(c)
+}
+
+func (c FtSearchScorer) Localonly() FtSearchLocalonly {
+	c.cs.s = append(c.cs.s, "LOCALONLY")
+	return (FtSearchLocalonly)(c)
+}
+
+func (c FtSearchScorer) Withcursor() FtSearchCursorWithcursor {
+	c.cs.s = append(c.cs.s, "WITHCURSOR")
+	return (FtSearchCursorWithcursor)(c)
+}
+
 func (c FtSearchScorer) Build() Completed {
+	c.cs.Build()
+	return Completed{cs: c.cs, cf: uint16(c.cf), ks: c.ks}
+}
+
+type FtSearchShardPolicyAllshards Incomplete
+
+func (c FtSearchShardPolicyAllshards) Consistent() FtSearchConsistencyConsistent {
+	c.cs.s = append(c.cs.s, "CONSISTENT")
+	return (FtSearchConsistencyConsistent)(c)
+}
+
+func (c FtSearchShardPolicyAllshards) Inconsistent() FtSearchConsistencyInconsistent {
+	c.cs.s = append(c.cs.s, "INCONSISTENT")
+	return (FtSearchConsistencyInconsistent)(c)
+}
+
+func (c FtSearchShardPolicyAllshards) Localonly() FtSearchLocalonly {
+	c.cs.s = append(c.cs.s, "LOCALONLY")
+	return (FtSearchLocalonly)(c)
+}
+
+func (c FtSearchShardPolicyAllshards) Withcursor() FtSearchCursorWithcursor {
+	c.cs.s = append(c.cs.s, "WITHCURSOR")
+	return (FtSearchCursorWithcursor)(c)
+}
+
+func (c FtSearchShardPolicyAllshards) Build() Completed {
+	c.cs.Build()
+	return Completed{cs: c.cs, cf: uint16(c.cf), ks: c.ks}
+}
+
+type FtSearchShardPolicySomeshards Incomplete
+
+func (c FtSearchShardPolicySomeshards) Consistent() FtSearchConsistencyConsistent {
+	c.cs.s = append(c.cs.s, "CONSISTENT")
+	return (FtSearchConsistencyConsistent)(c)
+}
+
+func (c FtSearchShardPolicySomeshards) Inconsistent() FtSearchConsistencyInconsistent {
+	c.cs.s = append(c.cs.s, "INCONSISTENT")
+	return (FtSearchConsistencyInconsistent)(c)
+}
+
+func (c FtSearchShardPolicySomeshards) Localonly() FtSearchLocalonly {
+	c.cs.s = append(c.cs.s, "LOCALONLY")
+	return (FtSearchLocalonly)(c)
+}
+
+func (c FtSearchShardPolicySomeshards) Withcursor() FtSearchCursorWithcursor {
+	c.cs.s = append(c.cs.s, "WITHCURSOR")
+	return (FtSearchCursorWithcursor)(c)
+}
+
+func (c FtSearchShardPolicySomeshards) Build() Completed {
 	c.cs.Build()
 	return Completed{cs: c.cs, cf: uint16(c.cf), ks: c.ks}
 }
@@ -6330,6 +11302,36 @@ func (c FtSearchSlop) Dialect(dialect int64) FtSearchDialect {
 	return (FtSearchDialect)(c)
 }
 
+func (c FtSearchSlop) Allshards() FtSearchShardPolicyAllshards {
+	c.cs.s = append(c.cs.s, "ALLSHARDS")
+	return (FtSearchShardPolicyAllshards)(c)
+}
+
+func (c FtSearchSlop) Someshards() FtSearchShardPolicySomeshards {
+	c.cs.s = append(c.cs.s, "SOMESHARDS")
+	return (FtSearchShardPolicySomeshards)(c)
+}
+
+func (c FtSearchSlop) Consistent() FtSearchConsistencyConsistent {
+	c.cs.s = append(c.cs.s, "CONSISTENT")
+	return (FtSearchConsistencyConsistent)(c)
+}
+
+func (c FtSearchSlop) Inconsistent() FtSearchConsistencyInconsistent {
+	c.cs.s = append(c.cs.s, "INCONSISTENT")
+	return (FtSearchConsistencyInconsistent)(c)
+}
+
+func (c FtSearchSlop) Localonly() FtSearchLocalonly {
+	c.cs.s = append(c.cs.s, "LOCALONLY")
+	return (FtSearchLocalonly)(c)
+}
+
+func (c FtSearchSlop) Withcursor() FtSearchCursorWithcursor {
+	c.cs.s = append(c.cs.s, "WITHCURSOR")
+	return (FtSearchCursorWithcursor)(c)
+}
+
 func (c FtSearchSlop) Build() Completed {
 	c.cs.Build()
 	return Completed{cs: c.cs, cf: uint16(c.cf), ks: c.ks}
@@ -6357,6 +11359,36 @@ func (c FtSearchSortbyOrderAsc) Dialect(dialect int64) FtSearchDialect {
 	return (FtSearchDialect)(c)
 }
 
+func (c FtSearchSortbyOrderAsc) Allshards() FtSearchShardPolicyAllshards {
+	c.cs.s = append(c.cs.s, "ALLSHARDS")
+	return (FtSearchShardPolicyAllshards)(c)
+}
+
+func (c FtSearchSortbyOrderAsc) Someshards() FtSearchShardPolicySomeshards {
+	c.cs.s = append(c.cs.s, "SOMESHARDS")
+	return (FtSearchShardPolicySomeshards)(c)
+}
+
+func (c FtSearchSortbyOrderAsc) Consistent() FtSearchConsistencyConsistent {
+	c.cs.s = append(c.cs.s, "CONSISTENT")
+	return (FtSearchConsistencyConsistent)(c)
+}
+
+func (c FtSearchSortbyOrderAsc) Inconsistent() FtSearchConsistencyInconsistent {
+	c.cs.s = append(c.cs.s, "INCONSISTENT")
+	return (FtSearchConsistencyInconsistent)(c)
+}
+
+func (c FtSearchSortbyOrderAsc) Localonly() FtSearchLocalonly {
+	c.cs.s = append(c.cs.s, "LOCALONLY")
+	return (FtSearchLocalonly)(c)
+}
+
+func (c FtSearchSortbyOrderAsc) Withcursor() FtSearchCursorWithcursor {
+	c.cs.s = append(c.cs.s, "WITHCURSOR")
+	return (FtSearchCursorWithcursor)(c)
+}
+
 func (c FtSearchSortbyOrderAsc) Build() Completed {
 	c.cs.Build()
 	return Completed{cs: c.cs, cf: uint16(c.cf), ks: c.ks}
@@ -6382,6 +11414,36 @@ func (c FtSearchSortbyOrderDesc) Params() FtSearchParamsParams {
 func (c FtSearchSortbyOrderDesc) Dialect(dialect int64) FtSearchDialect {
 	c.cs.s = append(c.cs.s, "DIALECT", strconv.FormatInt(dialect, 10))
 	return (FtSearchDialect)(c)
+}
+
+func (c FtSearchSortbyOrderDesc) Allshards() FtSearchShardPolicyAllshards {
+	c.cs.s = append(c.cs.s, "ALLSHARDS")
+	return (FtSearchShardPolicyAllshards)(c)
+}
+
+func (c FtSearchSortbyOrderDesc) Someshards() FtSearchShardPolicySomeshards {
+	c.cs.s = append(c.cs.s, "SOMESHARDS")
+	return (FtSearchShardPolicySomeshards)(c)
+}
+
+func (c FtSearchSortbyOrderDesc) Consistent() FtSearchConsistencyConsistent {
+	c.cs.s = append(c.cs.s, "CONSISTENT")
+	return (FtSearchConsistencyConsistent)(c)
+}
+
+func (c FtSearchSortbyOrderDesc) Inconsistent() FtSearchConsistencyInconsistent {
+	c.cs.s = append(c.cs.s, "INCONSISTENT")
+	return (FtSearchConsistencyInconsistent)(c)
+}
+
+func (c FtSearchSortbyOrderDesc) Localonly() FtSearchLocalonly {
+	c.cs.s = append(c.cs.s, "LOCALONLY")
+	return (FtSearchLocalonly)(c)
+}
+
+func (c FtSearchSortbyOrderDesc) Withcursor() FtSearchCursorWithcursor {
+	c.cs.s = append(c.cs.s, "WITHCURSOR")
+	return (FtSearchCursorWithcursor)(c)
 }
 
 func (c FtSearchSortbyOrderDesc) Build() Completed {
@@ -6421,6 +11483,36 @@ func (c FtSearchSortbySortby) Dialect(dialect int64) FtSearchDialect {
 	return (FtSearchDialect)(c)
 }
 
+func (c FtSearchSortbySortby) Allshards() FtSearchShardPolicyAllshards {
+	c.cs.s = append(c.cs.s, "ALLSHARDS")
+	return (FtSearchShardPolicyAllshards)(c)
+}
+
+func (c FtSearchSortbySortby) Someshards() FtSearchShardPolicySomeshards {
+	c.cs.s = append(c.cs.s, "SOMESHARDS")
+	return (FtSearchShardPolicySomeshards)(c)
+}
+
+func (c FtSearchSortbySortby) Consistent() FtSearchConsistencyConsistent {
+	c.cs.s = append(c.cs.s, "CONSISTENT")
+	return (FtSearchConsistencyConsistent)(c)
+}
+
+func (c FtSearchSortbySortby) Inconsistent() FtSearchConsistencyInconsistent {
+	c.cs.s = append(c.cs.s, "INCONSISTENT")
+	return (FtSearchConsistencyInconsistent)(c)
+}
+
+func (c FtSearchSortbySortby) Localonly() FtSearchLocalonly {
+	c.cs.s = append(c.cs.s, "LOCALONLY")
+	return (FtSearchLocalonly)(c)
+}
+
+func (c FtSearchSortbySortby) Withcursor() FtSearchCursorWithcursor {
+	c.cs.s = append(c.cs.s, "WITHCURSOR")
+	return (FtSearchCursorWithcursor)(c)
+}
+
 func (c FtSearchSortbySortby) Build() Completed {
 	c.cs.Build()
 	return Completed{cs: c.cs, cf: uint16(c.cf), ks: c.ks}
@@ -6441,6 +11533,36 @@ func (c FtSearchSortbyWithcount) Params() FtSearchParamsParams {
 func (c FtSearchSortbyWithcount) Dialect(dialect int64) FtSearchDialect {
 	c.cs.s = append(c.cs.s, "DIALECT", strconv.FormatInt(dialect, 10))
 	return (FtSearchDialect)(c)
+}
+
+func (c FtSearchSortbyWithcount) Allshards() FtSearchShardPolicyAllshards {
+	c.cs.s = append(c.cs.s, "ALLSHARDS")
+	return (FtSearchShardPolicyAllshards)(c)
+}
+
+func (c FtSearchSortbyWithcount) Someshards() FtSearchShardPolicySomeshards {
+	c.cs.s = append(c.cs.s, "SOMESHARDS")
+	return (FtSearchShardPolicySomeshards)(c)
+}
+
+func (c FtSearchSortbyWithcount) Consistent() FtSearchConsistencyConsistent {
+	c.cs.s = append(c.cs.s, "CONSISTENT")
+	return (FtSearchConsistencyConsistent)(c)
+}
+
+func (c FtSearchSortbyWithcount) Inconsistent() FtSearchConsistencyInconsistent {
+	c.cs.s = append(c.cs.s, "INCONSISTENT")
+	return (FtSearchConsistencyInconsistent)(c)
+}
+
+func (c FtSearchSortbyWithcount) Localonly() FtSearchLocalonly {
+	c.cs.s = append(c.cs.s, "LOCALONLY")
+	return (FtSearchLocalonly)(c)
+}
+
+func (c FtSearchSortbyWithcount) Withcursor() FtSearchCursorWithcursor {
+	c.cs.s = append(c.cs.s, "WITHCURSOR")
+	return (FtSearchCursorWithcursor)(c)
 }
 
 func (c FtSearchSortbyWithcount) Build() Completed {
@@ -6535,6 +11657,36 @@ func (c FtSearchSummarizeFieldsField) Dialect(dialect int64) FtSearchDialect {
 	return (FtSearchDialect)(c)
 }
 
+func (c FtSearchSummarizeFieldsField) Allshards() FtSearchShardPolicyAllshards {
+	c.cs.s = append(c.cs.s, "ALLSHARDS")
+	return (FtSearchShardPolicyAllshards)(c)
+}
+
+func (c FtSearchSummarizeFieldsField) Someshards() FtSearchShardPolicySomeshards {
+	c.cs.s = append(c.cs.s, "SOMESHARDS")
+	return (FtSearchShardPolicySomeshards)(c)
+}
+
+func (c FtSearchSummarizeFieldsField) Consistent() FtSearchConsistencyConsistent {
+	c.cs.s = append(c.cs.s, "CONSISTENT")
+	return (FtSearchConsistencyConsistent)(c)
+}
+
+func (c FtSearchSummarizeFieldsField) Inconsistent() FtSearchConsistencyInconsistent {
+	c.cs.s = append(c.cs.s, "INCONSISTENT")
+	return (FtSearchConsistencyInconsistent)(c)
+}
+
+func (c FtSearchSummarizeFieldsField) Localonly() FtSearchLocalonly {
+	c.cs.s = append(c.cs.s, "LOCALONLY")
+	return (FtSearchLocalonly)(c)
+}
+
+func (c FtSearchSummarizeFieldsField) Withcursor() FtSearchCursorWithcursor {
+	c.cs.s = append(c.cs.s, "WITHCURSOR")
+	return (FtSearchCursorWithcursor)(c)
+}
+
 func (c FtSearchSummarizeFieldsField) Build() Completed {
 	c.cs.Build()
 	return Completed{cs: c.cs, cf: uint16(c.cf), ks: c.ks}
@@ -6624,6 +11776,36 @@ func (c FtSearchSummarizeFrags) Dialect(dialect int64) FtSearchDialect {
 	return (FtSearchDialect)(c)
 }
 
+func (c FtSearchSummarizeFrags) Allshards() FtSearchShardPolicyAllshards {
+	c.cs.s = append(c.cs.s, "ALLSHARDS")
+	return (FtSearchShardPolicyAllshards)(c)
+}
+
+func (c FtSearchSummarizeFrags) Someshards() FtSearchShardPolicySomeshards {
+	c.cs.s = append(c.cs.s, "SOMESHARDS")
+	return (FtSearchShardPolicySomeshards)(c)
+}
+
+func (c FtSearchSummarizeFrags) Consistent() FtSearchConsistencyConsistent {
+	c.cs.s = append(c.cs.s, "CONSISTENT")
+	return (FtSearchConsistencyConsistent)(c)
+}
+
+func (c FtSearchSummarizeFrags) Inconsistent() FtSearchConsistencyInconsistent {
+	c.cs.s = append(c.cs.s, "INCONSISTENT")
+	return (FtSearchConsistencyInconsistent)(c)
+}
+
+func (c FtSearchSummarizeFrags) Localonly() FtSearchLocalonly {
+	c.cs.s = append(c.cs.s, "LOCALONLY")
+	return (FtSearchLocalonly)(c)
+}
+
+func (c FtSearchSummarizeFrags) Withcursor() FtSearchCursorWithcursor {
+	c.cs.s = append(c.cs.s, "WITHCURSOR")
+	return (FtSearchCursorWithcursor)(c)
+}
+
 func (c FtSearchSummarizeFrags) Build() Completed {
 	c.cs.Build()
 	return Completed{cs: c.cs, cf: uint16(c.cf), ks: c.ks}
@@ -6701,6 +11883,36 @@ func (c FtSearchSummarizeLen) Dialect(dialect int64) FtSearchDialect {
 	return (FtSearchDialect)(c)
 }
 
+func (c FtSearchSummarizeLen) Allshards() FtSearchShardPolicyAllshards {
+	c.cs.s = append(c.cs.s, "ALLSHARDS")
+	return (FtSearchShardPolicyAllshards)(c)
+}
+
+func (c FtSearchSummarizeLen) Someshards() FtSearchShardPolicySomeshards {
+	c.cs.s = append(c.cs.s, "SOMESHARDS")
+	return (FtSearchShardPolicySomeshards)(c)
+}
+
+func (c FtSearchSummarizeLen) Consistent() FtSearchConsistencyConsistent {
+	c.cs.s = append(c.cs.s, "CONSISTENT")
+	return (FtSearchConsistencyConsistent)(c)
+}
+
+func (c FtSearchSummarizeLen) Inconsistent() FtSearchConsistencyInconsistent {
+	c.cs.s = append(c.cs.s, "INCONSISTENT")
+	return (FtSearchConsistencyInconsistent)(c)
+}
+
+func (c FtSearchSummarizeLen) Localonly() FtSearchLocalonly {
+	c.cs.s = append(c.cs.s, "LOCALONLY")
+	return (FtSearchLocalonly)(c)
+}
+
+func (c FtSearchSummarizeLen) Withcursor() FtSearchCursorWithcursor {
+	c.cs.s = append(c.cs.s, "WITHCURSOR")
+	return (FtSearchCursorWithcursor)(c)
+}
+
 func (c FtSearchSummarizeLen) Build() Completed {
 	c.cs.Build()
 	return Completed{cs: c.cs, cf: uint16(c.cf), ks: c.ks}
@@ -6771,6 +11983,36 @@ func (c FtSearchSummarizeSeparator) Params() FtSearchParamsParams {
 func (c FtSearchSummarizeSeparator) Dialect(dialect int64) FtSearchDialect {
 	c.cs.s = append(c.cs.s, "DIALECT", strconv.FormatInt(dialect, 10))
 	return (FtSearchDialect)(c)
+}
+
+func (c FtSearchSummarizeSeparator) Allshards() FtSearchShardPolicyAllshards {
+	c.cs.s = append(c.cs.s, "ALLSHARDS")
+	return (FtSearchShardPolicyAllshards)(c)
+}
+
+func (c FtSearchSummarizeSeparator) Someshards() FtSearchShardPolicySomeshards {
+	c.cs.s = append(c.cs.s, "SOMESHARDS")
+	return (FtSearchShardPolicySomeshards)(c)
+}
+
+func (c FtSearchSummarizeSeparator) Consistent() FtSearchConsistencyConsistent {
+	c.cs.s = append(c.cs.s, "CONSISTENT")
+	return (FtSearchConsistencyConsistent)(c)
+}
+
+func (c FtSearchSummarizeSeparator) Inconsistent() FtSearchConsistencyInconsistent {
+	c.cs.s = append(c.cs.s, "INCONSISTENT")
+	return (FtSearchConsistencyInconsistent)(c)
+}
+
+func (c FtSearchSummarizeSeparator) Localonly() FtSearchLocalonly {
+	c.cs.s = append(c.cs.s, "LOCALONLY")
+	return (FtSearchLocalonly)(c)
+}
+
+func (c FtSearchSummarizeSeparator) Withcursor() FtSearchCursorWithcursor {
+	c.cs.s = append(c.cs.s, "WITHCURSOR")
+	return (FtSearchCursorWithcursor)(c)
 }
 
 func (c FtSearchSummarizeSeparator) Build() Completed {
@@ -6865,6 +12107,36 @@ func (c FtSearchSummarizeSummarize) Dialect(dialect int64) FtSearchDialect {
 	return (FtSearchDialect)(c)
 }
 
+func (c FtSearchSummarizeSummarize) Allshards() FtSearchShardPolicyAllshards {
+	c.cs.s = append(c.cs.s, "ALLSHARDS")
+	return (FtSearchShardPolicyAllshards)(c)
+}
+
+func (c FtSearchSummarizeSummarize) Someshards() FtSearchShardPolicySomeshards {
+	c.cs.s = append(c.cs.s, "SOMESHARDS")
+	return (FtSearchShardPolicySomeshards)(c)
+}
+
+func (c FtSearchSummarizeSummarize) Consistent() FtSearchConsistencyConsistent {
+	c.cs.s = append(c.cs.s, "CONSISTENT")
+	return (FtSearchConsistencyConsistent)(c)
+}
+
+func (c FtSearchSummarizeSummarize) Inconsistent() FtSearchConsistencyInconsistent {
+	c.cs.s = append(c.cs.s, "INCONSISTENT")
+	return (FtSearchConsistencyInconsistent)(c)
+}
+
+func (c FtSearchSummarizeSummarize) Localonly() FtSearchLocalonly {
+	c.cs.s = append(c.cs.s, "LOCALONLY")
+	return (FtSearchLocalonly)(c)
+}
+
+func (c FtSearchSummarizeSummarize) Withcursor() FtSearchCursorWithcursor {
+	c.cs.s = append(c.cs.s, "WITHCURSOR")
+	return (FtSearchCursorWithcursor)(c)
+}
+
 func (c FtSearchSummarizeSummarize) Build() Completed {
 	c.cs.Build()
 	return Completed{cs: c.cs, cf: uint16(c.cf), ks: c.ks}
@@ -6915,6 +12187,36 @@ func (c FtSearchTagsInorder) Params() FtSearchParamsParams {
 func (c FtSearchTagsInorder) Dialect(dialect int64) FtSearchDialect {
 	c.cs.s = append(c.cs.s, "DIALECT", strconv.FormatInt(dialect, 10))
 	return (FtSearchDialect)(c)
+}
+
+func (c FtSearchTagsInorder) Allshards() FtSearchShardPolicyAllshards {
+	c.cs.s = append(c.cs.s, "ALLSHARDS")
+	return (FtSearchShardPolicyAllshards)(c)
+}
+
+func (c FtSearchTagsInorder) Someshards() FtSearchShardPolicySomeshards {
+	c.cs.s = append(c.cs.s, "SOMESHARDS")
+	return (FtSearchShardPolicySomeshards)(c)
+}
+
+func (c FtSearchTagsInorder) Consistent() FtSearchConsistencyConsistent {
+	c.cs.s = append(c.cs.s, "CONSISTENT")
+	return (FtSearchConsistencyConsistent)(c)
+}
+
+func (c FtSearchTagsInorder) Inconsistent() FtSearchConsistencyInconsistent {
+	c.cs.s = append(c.cs.s, "INCONSISTENT")
+	return (FtSearchConsistencyInconsistent)(c)
+}
+
+func (c FtSearchTagsInorder) Localonly() FtSearchLocalonly {
+	c.cs.s = append(c.cs.s, "LOCALONLY")
+	return (FtSearchLocalonly)(c)
+}
+
+func (c FtSearchTagsInorder) Withcursor() FtSearchCursorWithcursor {
+	c.cs.s = append(c.cs.s, "WITHCURSOR")
+	return (FtSearchCursorWithcursor)(c)
 }
 
 func (c FtSearchTagsInorder) Build() Completed {
@@ -6972,6 +12274,36 @@ func (c FtSearchTimeout) Params() FtSearchParamsParams {
 func (c FtSearchTimeout) Dialect(dialect int64) FtSearchDialect {
 	c.cs.s = append(c.cs.s, "DIALECT", strconv.FormatInt(dialect, 10))
 	return (FtSearchDialect)(c)
+}
+
+func (c FtSearchTimeout) Allshards() FtSearchShardPolicyAllshards {
+	c.cs.s = append(c.cs.s, "ALLSHARDS")
+	return (FtSearchShardPolicyAllshards)(c)
+}
+
+func (c FtSearchTimeout) Someshards() FtSearchShardPolicySomeshards {
+	c.cs.s = append(c.cs.s, "SOMESHARDS")
+	return (FtSearchShardPolicySomeshards)(c)
+}
+
+func (c FtSearchTimeout) Consistent() FtSearchConsistencyConsistent {
+	c.cs.s = append(c.cs.s, "CONSISTENT")
+	return (FtSearchConsistencyConsistent)(c)
+}
+
+func (c FtSearchTimeout) Inconsistent() FtSearchConsistencyInconsistent {
+	c.cs.s = append(c.cs.s, "INCONSISTENT")
+	return (FtSearchConsistencyInconsistent)(c)
+}
+
+func (c FtSearchTimeout) Localonly() FtSearchLocalonly {
+	c.cs.s = append(c.cs.s, "LOCALONLY")
+	return (FtSearchLocalonly)(c)
+}
+
+func (c FtSearchTimeout) Withcursor() FtSearchCursorWithcursor {
+	c.cs.s = append(c.cs.s, "WITHCURSOR")
+	return (FtSearchCursorWithcursor)(c)
 }
 
 func (c FtSearchTimeout) Build() Completed {
@@ -7096,6 +12428,36 @@ func (c FtSearchVerbatim) Dialect(dialect int64) FtSearchDialect {
 	return (FtSearchDialect)(c)
 }
 
+func (c FtSearchVerbatim) Allshards() FtSearchShardPolicyAllshards {
+	c.cs.s = append(c.cs.s, "ALLSHARDS")
+	return (FtSearchShardPolicyAllshards)(c)
+}
+
+func (c FtSearchVerbatim) Someshards() FtSearchShardPolicySomeshards {
+	c.cs.s = append(c.cs.s, "SOMESHARDS")
+	return (FtSearchShardPolicySomeshards)(c)
+}
+
+func (c FtSearchVerbatim) Consistent() FtSearchConsistencyConsistent {
+	c.cs.s = append(c.cs.s, "CONSISTENT")
+	return (FtSearchConsistencyConsistent)(c)
+}
+
+func (c FtSearchVerbatim) Inconsistent() FtSearchConsistencyInconsistent {
+	c.cs.s = append(c.cs.s, "INCONSISTENT")
+	return (FtSearchConsistencyInconsistent)(c)
+}
+
+func (c FtSearchVerbatim) Localonly() FtSearchLocalonly {
+	c.cs.s = append(c.cs.s, "LOCALONLY")
+	return (FtSearchLocalonly)(c)
+}
+
+func (c FtSearchVerbatim) Withcursor() FtSearchCursorWithcursor {
+	c.cs.s = append(c.cs.s, "WITHCURSOR")
+	return (FtSearchCursorWithcursor)(c)
+}
+
 func (c FtSearchVerbatim) Build() Completed {
 	c.cs.Build()
 	return Completed{cs: c.cs, cf: uint16(c.cf), ks: c.ks}
@@ -7201,6 +12563,36 @@ func (c FtSearchWithpayloads) Params() FtSearchParamsParams {
 func (c FtSearchWithpayloads) Dialect(dialect int64) FtSearchDialect {
 	c.cs.s = append(c.cs.s, "DIALECT", strconv.FormatInt(dialect, 10))
 	return (FtSearchDialect)(c)
+}
+
+func (c FtSearchWithpayloads) Allshards() FtSearchShardPolicyAllshards {
+	c.cs.s = append(c.cs.s, "ALLSHARDS")
+	return (FtSearchShardPolicyAllshards)(c)
+}
+
+func (c FtSearchWithpayloads) Someshards() FtSearchShardPolicySomeshards {
+	c.cs.s = append(c.cs.s, "SOMESHARDS")
+	return (FtSearchShardPolicySomeshards)(c)
+}
+
+func (c FtSearchWithpayloads) Consistent() FtSearchConsistencyConsistent {
+	c.cs.s = append(c.cs.s, "CONSISTENT")
+	return (FtSearchConsistencyConsistent)(c)
+}
+
+func (c FtSearchWithpayloads) Inconsistent() FtSearchConsistencyInconsistent {
+	c.cs.s = append(c.cs.s, "INCONSISTENT")
+	return (FtSearchConsistencyInconsistent)(c)
+}
+
+func (c FtSearchWithpayloads) Localonly() FtSearchLocalonly {
+	c.cs.s = append(c.cs.s, "LOCALONLY")
+	return (FtSearchLocalonly)(c)
+}
+
+func (c FtSearchWithpayloads) Withcursor() FtSearchCursorWithcursor {
+	c.cs.s = append(c.cs.s, "WITHCURSOR")
+	return (FtSearchCursorWithcursor)(c)
 }
 
 func (c FtSearchWithpayloads) Build() Completed {
@@ -7315,6 +12707,36 @@ func (c FtSearchWithscores) Dialect(dialect int64) FtSearchDialect {
 	return (FtSearchDialect)(c)
 }
 
+func (c FtSearchWithscores) Allshards() FtSearchShardPolicyAllshards {
+	c.cs.s = append(c.cs.s, "ALLSHARDS")
+	return (FtSearchShardPolicyAllshards)(c)
+}
+
+func (c FtSearchWithscores) Someshards() FtSearchShardPolicySomeshards {
+	c.cs.s = append(c.cs.s, "SOMESHARDS")
+	return (FtSearchShardPolicySomeshards)(c)
+}
+
+func (c FtSearchWithscores) Consistent() FtSearchConsistencyConsistent {
+	c.cs.s = append(c.cs.s, "CONSISTENT")
+	return (FtSearchConsistencyConsistent)(c)
+}
+
+func (c FtSearchWithscores) Inconsistent() FtSearchConsistencyInconsistent {
+	c.cs.s = append(c.cs.s, "INCONSISTENT")
+	return (FtSearchConsistencyInconsistent)(c)
+}
+
+func (c FtSearchWithscores) Localonly() FtSearchLocalonly {
+	c.cs.s = append(c.cs.s, "LOCALONLY")
+	return (FtSearchLocalonly)(c)
+}
+
+func (c FtSearchWithscores) Withcursor() FtSearchCursorWithcursor {
+	c.cs.s = append(c.cs.s, "WITHCURSOR")
+	return (FtSearchCursorWithcursor)(c)
+}
+
 func (c FtSearchWithscores) Build() Completed {
 	c.cs.Build()
 	return Completed{cs: c.cs, cf: uint16(c.cf), ks: c.ks}
@@ -7415,6 +12837,36 @@ func (c FtSearchWithsortkeys) Params() FtSearchParamsParams {
 func (c FtSearchWithsortkeys) Dialect(dialect int64) FtSearchDialect {
 	c.cs.s = append(c.cs.s, "DIALECT", strconv.FormatInt(dialect, 10))
 	return (FtSearchDialect)(c)
+}
+
+func (c FtSearchWithsortkeys) Allshards() FtSearchShardPolicyAllshards {
+	c.cs.s = append(c.cs.s, "ALLSHARDS")
+	return (FtSearchShardPolicyAllshards)(c)
+}
+
+func (c FtSearchWithsortkeys) Someshards() FtSearchShardPolicySomeshards {
+	c.cs.s = append(c.cs.s, "SOMESHARDS")
+	return (FtSearchShardPolicySomeshards)(c)
+}
+
+func (c FtSearchWithsortkeys) Consistent() FtSearchConsistencyConsistent {
+	c.cs.s = append(c.cs.s, "CONSISTENT")
+	return (FtSearchConsistencyConsistent)(c)
+}
+
+func (c FtSearchWithsortkeys) Inconsistent() FtSearchConsistencyInconsistent {
+	c.cs.s = append(c.cs.s, "INCONSISTENT")
+	return (FtSearchConsistencyInconsistent)(c)
+}
+
+func (c FtSearchWithsortkeys) Localonly() FtSearchLocalonly {
+	c.cs.s = append(c.cs.s, "LOCALONLY")
+	return (FtSearchLocalonly)(c)
+}
+
+func (c FtSearchWithsortkeys) Withcursor() FtSearchCursorWithcursor {
+	c.cs.s = append(c.cs.s, "WITHCURSOR")
+	return (FtSearchCursorWithcursor)(c)
 }
 
 func (c FtSearchWithsortkeys) Build() Completed {
